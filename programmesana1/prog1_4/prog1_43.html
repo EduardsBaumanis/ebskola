@@ -78,7 +78,7 @@
 <div class="logic-box">
 <p>Python valodā jebkurš fails ar <code>.py</code> paplašinājumu ir <i>Module (Modulis)</i>. Koda dalīšana moduļos padara to lasāmu, novērš viena milzīga faila veidošanos un ļauj komandai strādāt vienlaicīgi pie dažādām projekta daļām.</p>
 <ul>
-<li><b>Absolute Import (<i>Pilnā importēšana</i>):</b> Izmanto <code>import fails</code>. Ielādē visu moduli. Izsaucot funkciju, obligāti jānorāda moduļa nosaukums.
+<li><b>Module Import (<i>Moduļa importēšana</i>):</b> Izmanto <code>import fails</code>. Ielādē visu moduli. Izsaucot funkciju, obligāti jānorāda moduļa nosaukums.
             <pre><code class="language-python"># Importē visu moduli
 import ieroci
 
@@ -95,6 +95,7 @@ saut()</code></pre>
 </ul>
 <p>Visiem Tavas spēles moduļiem jāatrodas vienā <i>Directory (Mapē)</i>, lai dators varētu tos automātiski atrast bez sarežģītas ceļu konfigurēšanas.</p>
 <p><b>Moduļa faila nosaukums nedrīkst sākties ar ciparu.</b> Failu <code>43.py</code> var palaist, bet rindu <code>import 43_punkti</code> Python nesaprot un uzreiz izmet <code>SyntaxError</code>. Tāpēc failiem, kurus importēsi, stundas numuru raksti nosaukuma beigās: <code>punkti_43.py</code>.</p>
+<p>Pēc pirmā importa mapē parādīsies mape <code>__pycache__</code>. Tajā Python saglabā moduļa sagatavotu kopiju, lai nākamreiz to ielādētu ātrāk. Tā nav jāatver un nav jāsūta uz GitHub: 1. tēmā tu to ieliki failā <code>.gitignore</code>.</p>
 <details class="course-help"><summary>Pašpārbaude: kur jāatrodas moduļa failam, lai import strādātu?</summary><p>Vienā mapē ar galveno skriptu. Citādi Python failu neatradīs un izmetīs ModuleNotFoundError.</p></details>
 </div>
 </section><section class="logic-box lesson-task" id="uzdevums-1">
@@ -105,7 +106,7 @@ saut()</code></pre>
 <li><b>Ieraksti</b> tajā funkciju <code class="language-python">def aprekinat_bonusus(riks):</code>, kas atgriež 15 marķierim un 5 pārējiem.</li>
 <li><b>Izveido</b> otru failu <code>43.py</code> tajā pašā mapē.</li>
 <li><b>Pārliecinies</b>, ka abi faili ir vienā mapē, nevis dažādās.</li>
-<li><b>Palaid</b> <code>punkti_43.py</code> un pieraksti, ko tas izdrukā.</li>
+<li><b>Uzmini</b>, ko izdrukās <code>punkti_43.py</code>, tad palaid to un pārbaudi.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> abi faili ir vienā mapē, un <code>punkti_43.py</code> palaižot neizdrukā neko, jo tajā ir tikai definīcija.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
@@ -115,7 +116,7 @@ saut()</code></pre>
 <li><b>Ieraksti</b> failā <code>43.py</code> pirmajā rindā <code class="language-python">import punkti_43</code>.</li>
 <li><b>Ieraksti</b> <code class="language-python">rezultats = punkti_43.aprekinat_bonusus("marķieris")</code>.</li>
 <li><b>Izdrukā</b> rezultātu un palaid <code>43.py</code>.</li>
-<li><b>Izdzēs</b> vārdu <code>punkti_43.</code> no izsaukuma un palaid vēlreiz.</li>
+<li><b>Izdzēs</b> vārdu <code>punkti_43.</code> no izsaukuma. Uzmini, vai Python funkciju atradīs pats, tad palaid vēlreiz.</li>
 <li><b>Pieraksti</b>, kā sauc kļūdu, kas parādījās.</li>
 <li><b>Ieliec</b> prefiksu atpakaļ un pārliecinies, ka kods atkal strādā.</li>
 </ol>
@@ -127,8 +128,8 @@ saut()</code></pre>
 <li><b>Nomaini</b> pirmo rindu uz <code class="language-python">from punkti_43 import aprekinat_bonusus</code>.</li>
 <li><b>Izdzēs</b> prefiksu <code>punkti_43.</code> no izsaukuma.</li>
 <li><b>Palaid</b> un pārliecinies, ka rezultāts nav mainījies.</li>
-<li><b>Pievieno</b> <code>punkti_43.py</code> otru funkciju, piemēram <code>aprekinat_sodu</code>.</li>
-<li><b>Mēģini</b> to izsaukt, neko nepievienojot importa rindai, un izlasi kļūdu.</li>
+<li><b>Pievieno</b> failā <code>punkti_43.py</code> otru funkciju <code class="language-python">def aprekinat_sodu():</code>, kas atgriež 10.</li>
+<li><b>Uzmini</b>, vai importa rinda to jau ieveda, tad izsauc <code class="language-python">aprekinat_sodu()</code> failā <code>43.py</code> un izlasi kļūdu.</li>
 <li><b>Papildini</b> importa rindu ar otro funkciju aiz komata.</li>
 <li><b>Pieraksti</b> vienu secinājumu: kad ērtāks ir <code>import</code> un kad — <code>from import</code>.</li>
 </ol>
@@ -144,7 +145,10 @@ saut()</code></pre>
 <li><b>Pārbaudi</b>, ka <code>43.py</code> vairs nesatur nevienu <code>print</code> izsaukumu.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> <code>43.py</code> tikai savieno moduļus, bet aprēķini un izdruka dzīvo atsevišķos failos.</p>
-</details><section>
+</details><section class="lesson-wrapup" id="stundas-beigas">
+<h2>Stundas beigās</h2>
+<p>Ieraksti secinājumus failā <code>README.md</code> zem <code>## Piezīmes</code> virsrakstā <code>### 4.3 Moduļi</code>, tad <b>Commit to main</b> ar ziņu <code>Pievieno 4.3 darbu</code> un <b>Push origin</b>.</p>
+</section><section>
 <h2>Biežākās kļūdas (un kā tās labot):</h2>
 <div class="logic-box">
 <ul>
@@ -162,10 +166,10 @@ import 43_punkti
 # Labi (fails pārsaukts par punkti_43.py):
 import punkti_43</code></pre>
 </li>
-<li><b>Circular Import (<i>Cikliskais imports</i>):</b> Fails A importē B, bet fails B tajā pašā laikā importē A. Programma iesprūst bezgalīgā cilpā un izmet kļūdu.
-            <pre><code class="language-python"># Slikti: 
-# (Failā punkti_43.py): import kauja_43
-# (Failā kauja_43.py): import punkti_43
+<li><b>Circular Import (<i>Cikliskais imports</i>):</b> Fails A importē B, bet fails B importē A. Python sāk lādēt A, pie importa rindas pārslēdzas uz B, un B saņem vēl nepabeigtu A. Ja B prasa funkciju, kas A vēl nav ielādēta, rodas <code>ImportError</code> ar vārdiem <i>partially initialized module</i>.
+            <pre><code class="language-python"># Slikti:
+# (Failā punkti_43.py): from kauja_43 import uzbrukt
+# (Failā kauja_43.py): from punkti_43 import aprekinat_bonusus
 
 # Labi: 
 # Atstāj galveno loģiku 43.py, bet palīgmoduļi tikai veic aprēķinus

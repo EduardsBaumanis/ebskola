@@ -88,13 +88,15 @@
     return "trāpīts"</code></pre>
 <div class="result">Funkcija saņem datus, atgriež rezultātu un nelasa ievadi pati.</div>
 </div>
+<p>4.5 stundā <code>viens_meginajums()</code> gan nolasīja ievadi, gan salīdzināja. Šeit tie ir divi atsevišķi darbi: <code>salidzina()</code> var pārbaudīt ar <code>salidzina(5, 10)</code>, neko neievadot no tastatūras, bet ievadi nolasa <code>spele()</code>.</p>
+<p><b>Padziļinātam līmenim:</b> <i>Type hints (Tipu norādes)</i> pasaka, kāda tipa dati funkcijā ienāk un kāds iznāk. Python tos nepārbauda, bet tie palīdz lasītājam un VS Code: <code class="language-python">def salidzina(minetais: int, patiesais: int) -&gt; str:</code></p>
 <details class="course-help"><summary>Pašpārbaude: kāpēc salidzina() izmanto return, nevis print?</summary><p>Jo mājienu vajag nodot tālāk spēles ciklam, kur to var saglabāt un pārbaudīt. print() tikai parādītu tekstu, bet neatdotu vērtību.</p></details>
 </section><section id="darba-gaita">
 <h2>Darba uzdevuma gaita</h2>
 <div class="logic-box">
 <h3>1. solis: Funkciju projektēšana (1. līmenis)</h3>
 <ol>
-<li><b>Izveido</b> failu <code class="language-python">46.py</code>.</li>
+<li><b>Izveido</b> vienā mapē failus <code class="language-python">spele_46.py</code> (visas spēles funkcijas) un <code class="language-python">46.py</code> (palaiž spēli).</li>
 <li><b>Definē</b> funkciju <code class="language-python">izveido_skaitli()</code>, kas ar <code class="language-python">random.randint(1, 100)</code> izveido un <b>atgriež</b> nejaušu skaitli.</li>
 <li><b>Definē</b> funkciju <code class="language-python">salidzina(minetais, patiesais)</code>, kas atgriež teksta mājienu — <code>"par lielu"</code>, <code>"par mazu"</code> vai <code>"trāpīts"</code>.</li>
 <li><b>Definē</b> galveno funkciju <code class="language-python">spele()</code>, kas izsauc abas iepriekšējās funkcijas un izvada mājienu.</li>
@@ -112,7 +114,7 @@
 <div class="logic-box">
 <h3>3. solis: Modularitāte un PEP 8 (3. līmenis)</h3>
 <ol>
-<li><b>Sadali</b> kodu divos failos: <code class="language-python">46.py</code> (palaiž spēli) un <code class="language-python">spele_46.py</code> (visas spēles funkcijas).</li>
+<li><b>Pārbaudi</b>, ka visas funkcijas ir failā <code class="language-python">spele_46.py</code>, nevis <code class="language-python">46.py</code>.</li>
 <li>Failā <code class="language-python">46.py</code> <b>izmanto</b> <code class="language-python">from spele_46 import spele</code> un izsauc <code class="language-python">spele()</code>.</li>
 <li><b>Pievieno</b> katrai funkcijai īsu <i>docstring</i>, kas paskaidro tās mērķi.</li>
 <li><b>Pārbaudi</b> kodu pret <b>PEP 8</b>: atstarpes, mainīgo nosaukumi <i>snake_case</i>, atkāpes 4 atstarpes.</li>
@@ -120,42 +122,42 @@
 </ol>
 </div>
 </section><section class="logic-box lesson-task" id="uzdevums-1">
-<p class="task-number">1. uzdevums - </p><h2>Uzraksti salidzina() funkciju</h2>
-<p>Beigās viena funkcija pateiks, vai minējums ir par lielu, par mazu vai trāpīts.</p>
+<p class="task-number">1. uzdevums - </p><h2>Uzraksti spēles funkcijas modulī</h2>
+<p>Beigās modulis <code>spele_46.py</code> izvēlēsies skaitli un pateiks, vai minējums ir par lielu, par mazu vai trāpīts.</p>
 <ol class="step-list">
-<li><b>Izveido</b> failu <code>46.py</code> savā krātuvē.</li>
-<li><b>Ieraksti</b> <code class="language-python">def salidzina(minetais, patiesais):</code>.</li>
-<li><b>Pievieno</b> <code class="language-python">if minetais &lt; patiesais:</code> un <code class="language-python">return "par mazu"</code>.</li>
-<li><b>Pievieno</b> <code class="language-python">if minetais &gt; patiesais:</code> un <code class="language-python">return "par lielu"</code>.</li>
-<li><b>Pievieno</b> beigās <code class="language-python">return "trāpīts"</code>.</li>
-<li><b>Pārbaudi</b> funkciju ar trim izsaukumiem: <code>salidzina(5, 10)</code>, <code>salidzina(15, 10)</code>, <code>salidzina(10, 10)</code>.</li>
+<li><b>Izveido</b> savā krātuvē vienā mapē failus <code>spele_46.py</code> un <code>46.py</code>.</li>
+<li><b>Ieraksti</b> failā <code>spele_46.py</code> <code class="language-python">import random</code> un funkciju <code class="language-python">def izveido_skaitli():</code>, kas atgriež <code class="language-python">random.randint(1, 100)</code>.</li>
+<li><b>Ieraksti</b> zem tās funkciju <code class="language-python">salidzina(minetais, patiesais)</code> no teorijas parauga.</li>
+<li><b>Pievieno</b> katrai funkcijai docstring, piemēram <code class="language-python">"""Atgriež mājienu: par mazu, par lielu vai trāpīts."""</code>.</li>
+<li><b>Ieraksti</b> failā <code>46.py</code> <code class="language-python">from spele_46 import salidzina</code> un izdrukā <code>salidzina(5, 10)</code>, <code>salidzina(15, 10)</code> un <code>salidzina(10, 10)</code>. Uzmini atbildes, tad palaid <code>46.py</code>.</li>
+<li><b>Veic</b> commit ar ziņu <code>Pievieno salidzina funkciju</code>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> trīs izsaukumi dod trīs dažādas atbildes, un neviens nedod <code>None</code>.</p>
+<p class="done-when"><b>Gatavs, kad:</b> trīs izsaukumi dod trīs dažādas atbildes, neviens nedod <code>None</code>, un pirmais commit ir izveidots.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
-<p class="task-number">2. uzdevums - </p><h2>Saliec spēles ciklu ar mājieniem</h2>
+<p class="task-number">2. uzdevums - </p><h2>Saliec spēles ciklu funkcijā spele()</h2>
 <p>Beigās spēle dos mājienus, līdz spēlētājs uzmin skaitli.</p>
 <ol class="step-list">
-<li><b>Ieraksti</b> <code class="language-python">import random</code> un <code class="language-python">patiesais = random.randint(1, 100)</code>.</li>
-<li><b>Uzraksti</b> <code class="language-python">while True:</code> ciklu.</li>
-<li><b>Nolasi</b> ciklā <code class="language-python">minetais = int(input("Min skaitli (1-100): "))</code>.</li>
-<li><b>Izsauc</b> <code class="language-python">atbilde = salidzina(minetais, patiesais)</code>.</li>
+<li><b>Uzraksti</b> failā <code>spele_46.py</code> funkciju <code class="language-python">def spele():</code> ar docstring.</li>
+<li><b>Ieraksti</b> tajā <code class="language-python">patiesais = izveido_skaitli()</code> un zem tā <code class="language-python">while True:</code> ciklu.</li>
+<li><b>Nolasi</b> ciklā <code class="language-python">minetais = int(input("Min skaitli (1-100): "))</code> un izsauc <code class="language-python">atbilde = salidzina(minetais, patiesais)</code>.</li>
 <li><b>Izdrukā</b> atbildi un pievieno <code>break</code>, ja tā ir <code>trāpīts</code>.</li>
-<li><b>Palaid</b> un izspēlē vienu pilnu spēli.</li>
+<li><b>Aizstāj</b> visu failā <code>46.py</code> ar divām rindām: <code class="language-python">from spele_46 import spele</code> un <code class="language-python">spele()</code>.</li>
+<li><b>Palaid</b> <code>46.py</code>, izspēlē vienu pilnu spēli un veic commit ar ziņu <code>Pievieno spēles ciklu</code>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> spēle dod mājienus pēc katra minējuma un beidzas tieši tad, kad uzmini.</p>
+<p class="done-when"><b>Gatavs, kad:</b> palaižot <code>46.py</code>, spēle dod mājienus pēc katra minējuma un beidzas tieši tad, kad uzmini.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
 <p class="task-number">3. uzdevums - </p><h2>Pievieno mēģinājumu skaitu un iesniedz GitHub</h2>
 <p>Beigās spēle pateiks, cik mēģinājumos tu tiki galā.</p>
 <ol class="step-list">
-<li><b>Ieraksti</b> pirms cikla <code class="language-python">meginajumi = 0</code>.</li>
-<li><b>Palielini</b> to par vienu katrā ciklā.</li>
-<li><b>Izdrukā</b> pēc <code>break</code> mēģinājumu skaitu ar f-string.</li>
-<li><b>Pievieno</b> ierobežojumu: pēc 10 mēģinājumiem spēle beidzas ar zaudējumu.</li>
-<li><b>Palaid</b> un pārbaudi abus scenārijus — uzvaru un zaudējumu.</li>
-<li><b>Veic</b> commit ar ziņu <code>Pievieno skaitlu minetaju</code> un push.</li>
+<li><b>Ieraksti</b> funkcijā <code>spele()</code> pirms cikla <code class="language-python">megi = 0</code> un palielini to par vienu pēc katra minējuma.</li>
+<li><b>Nomaini</b> <code class="language-python">while True:</code> uz <code class="language-python">while megi &lt; 10:</code>.</li>
+<li><b>Nomaini</b> <code>break</code> pie trāpījuma uz divām rindām: izdrukā mēģinājumu skaitu ar f-string un raksti <code>return</code>. <code>return</code> bez vērtības vienkārši beidz funkciju.</li>
+<li><b>Izdrukā</b> aiz cikla (vēl funkcijā) zaudējuma paziņojumu ar patieso skaitli.</li>
+<li><b>Pārbaudi</b> abus scenārijus — uzvaru un zaudējumu. Lai uzvaru pārbaudītu ātri, uz laiku izdrukā <code>patiesais</code> spēles sākumā, pēc tam šo rindu izdzēs.</li>
+<li><b>Pārbaudi</b> kodu pēc pašpārbaudes saraksta lapas beigās, tad veic commit ar ziņu <code>Pievieno mēģinājumu limitu</code> un <b>Push origin</b>.</li>
 <li><b>Iesniedz</b> krātuves saiti skolotājam.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> spēle beidzas gan uzminot, gan pēc 10 mēģinājumiem, un fails ir redzams GitHub.</p>
+<p class="done-when"><b>Gatavs, kad:</b> spēle beidzas gan uzminot, gan pēc 10 mēģinājumiem, un GitHub redzami abi faili un trīs tavi commit.</p>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Pasargā spēli no burtiem</summary>
 <p>Ja pamatdarbs ir gatavs, neļauj nepareizai ievadei spēli nogāzt.</p>

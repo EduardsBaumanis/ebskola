@@ -79,8 +79,8 @@
 <p>Reāli dati no lietotājiem gandrīz vienmēr ir "netīri" (drukas kļūdas, dīvaini joki, neatbilstošas tēmas). Programmētāja darbs ir atlasīt vērtīgo.</p>
 <h3>Kā mēs pārvēršam atbildes kodā?</h3>
 <ul>
-<li><b>Kvantitatīvie dati (Diagrammas):</b> Lielākie "pīrāga" gabali no <i>Multiple Choice</i> jautājumiem kļūst par Tava koda <b>saraksta (list)</b> elementiem. Tas ļauj spēlē automātiski piedāvāt populārākās izvēles.</li>
-<li><b>Kvalitatīvie dati (Teksts):</b> Brīvās teksta atbildes ir ideāli piemērotas <b>vārdnīcām (dict)</b>, kur mēs varam saglabāt saikni: <code class="language-python">"Autora vārds": "Viņa foršā ideja"</code>.</li>
+<li><b>Kvantitatīvie dati (Diagrammas):</b> Lielākie "pīrāga" gabali no <i>Multiple Choice</i> jautājumiem kļūst par Tava koda <b>saraksta (list)</b> elementiem secībā no populārākā. Tas ļauj spēlē automātiski piedāvāt populārākās izvēles.</li>
+<li><b>Kvalitatīvie dati (Teksts):</b> Brīvās teksta atbildes vispirms saliek <b>sarakstā</b> un iztīra. Ja jāzina, kurš respondents ko ieteica, lieto <b>vārdnīcu (dict)</b>: <code class="language-python">{"R1": "Viņa foršā ideja"}</code>.</li>
 </ul>
 <h3>Profesionāls padoms: "Troksnis" datos</h3>
 <p>Ja spēlētāji balsoja par "Kosmosa kuģi", bet Tava spēle ir par viduslaiku bruņiniekiem, Tev ir divas izvēles: vai nu ignorēt šo datu punktu kā "troksni", vai arī radoši to pielāgot (piemēram, pievienot lokāciju "Nogāzies dzelzs putns").</p>
@@ -90,10 +90,10 @@
 <p class="task-number">1. uzdevums - </p><h2>Atlasi derīgās atbildes</h2>
 <p>Beigās kodā paliks tikai tās atbildes, ko tiešām var izmantot.</p>
 <ol class="step-list">
-<li><b>Ieraksti</b> sarakstu ar 6 atbildēm, no kurām divas ir tukšas vai jokojošas.</li>
+<li><b>Izveido</b> failu <code>55.py</code> un ieraksti sarakstu <code>atbildes</code> ar 6 atbildēm no sava 5.4 aptaujas brīvā teksta jautājuma. Divas no tām aizstāj ar tukšām: <code>""</code> un <code>"  "</code>.</li>
 <li><b>Izveido</b> tukšu sarakstu <code class="language-python">derigas = []</code>.</li>
 <li><b>Uzraksti</b> ciklu, kas iet cauri visām atbildēm.</li>
-<li><b>Pievieno</b> nosacījumu, kas izlaiž tukšas atbildes.</li>
+<li><b>Pievieno</b> nosacījumu, kas izlaiž tukšas atbildes: <code class="language-python">if atbilde.strip() == "":</code> un zem tā <code>continue</code>.</li>
 <li><b>Pievieno</b> derīgās atbildes sarakstā <code>derigas</code> ar <code>append</code>.</li>
 <li><b>Izdrukā</b>, cik atbildes bija sākumā un cik palika.</li>
 </ol>
@@ -104,7 +104,7 @@
 <ol class="step-list">
 <li><b>Uzraksti</b> funkciju <code class="language-python">def paradit_veikalu(preces):</code>.</li>
 <li><b>Izdrukā</b> funkcijā virsrakstu <code>--- LIETOTĀJU IZVĒLĒTĀS PRECES ---</code>.</li>
-<li><b>Uzraksti</b> ciklu <code class="language-python">for nr, prece in enumerate(preces, 1):</code>.</li>
+<li><b>Uzraksti</b> ciklu <code class="language-python">for nr, prece in enumerate(preces, 1):</code>. <code>enumerate</code> katram elementam pieliek kārtas numuru, un <code>1</code> liek skaitīt no viena.</li>
 <li><b>Izdrukā</b> ciklā <code class="language-python">print(f"{nr}. {prece}")</code>.</li>
 <li><b>Izsauc</b> funkciju ar sarakstu <code>derigas</code>.</li>
 <li><b>Palaid</b> un pārbaudi, vai numerācija sākas ar 1.</li>
@@ -118,7 +118,7 @@
 <li><b>Pārvērs</b> numuru par indeksu, atņemot 1.</li>
 <li><b>Izdrukā</b> izvēlēto preci pēc indeksa.</li>
 <li><b>Palaid</b> un izvēlies pirmo preci.</li>
-<li><b>Palaid</b> un ievadi numuru, kas ir lielāks par preču skaitu.</li>
+<li><b>Uzmini</b>, kas notiks ar numuru, kas ir lielāks par preču skaitu, tad palaid un pārbaudi.</li>
 <li><b>Pievieno pārbaudi,</b> lai neesošs numurs nenogāztu programmu. Rindas ar izvēlētās preces izdruku vietā ieraksti:
 <pre><code class="language-python">if izvele &gt;= 1 and izvele &lt;= len(derigas):
     print(derigas[izvele - 1])
@@ -131,17 +131,20 @@ Palaid vēlreiz un ievadi pārāk lielu numuru. Terminālī jāparādās:
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> izvēloties 1, programma parāda pirmo preci, bet pārāk liels numurs vairs neizraisa <code>IndexError</code>.</p>
 </section><details class="course-help extra-task">
-<summary>Papildu uzdevums - Atrodi populārāko vārdu</summary>
-<p>Ja pamatdarbs ir gatavs, saskaiti, kurš vārds atbildēs parādās visbiežāk.</p>
+<summary>Papildu uzdevums - Atrodi biežāko atbildi</summary>
+<p>Ja pamatdarbs ir gatavs, saskaiti, kura atbilde parādās visbiežāk.</p>
 <ol class="step-list">
 <li><b>Izveido</b> tukšu vārdnīcu <code class="language-python">skaits = {}</code>.</li>
 <li><b>Uzraksti</b> ciklu, kas iet cauri visām derīgajām atbildēm.</li>
-<li><b>Palielini</b> vārdnīcā attiecīgā vārda skaitītāju ar <code>.get()</code>.</li>
+<li><b>Palielini</b> vārdnīcā atbildes skaitītāju: <code class="language-python">skaits[atbilde] = skaits.get(atbilde, 0) + 1</code>.</li>
 <li><b>Izdrukā</b> vārdnīcu ar <code>.items()</code>.</li>
 <li><b>Atrodi</b> lielāko vērtību un izdrukā tās atslēgu.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> programma nosauc vienu vārdu, kas atbildēs parādījies visbiežāk.</p>
-</details><section>
+<p class="done-when"><b>Gatavs, kad:</b> programma nosauc vienu atbildi, kas parādījusies visbiežāk.</p>
+</details><section class="lesson-wrapup" id="stundas-beigas">
+<h2>Stundas beigās</h2>
+<p>Ieraksti secinājumus failā <code>README.md</code> zem <code>## Piezīmes</code> virsrakstā <code>### 5.5 Datu analīze</code>, tad <b>Commit to main</b> ar ziņu <code>Pievieno 5.5 darbu</code> un <b>Push origin</b>.</p>
+</section><section>
 <h2>Koda piemērs</h2>
 <div class="code-example">
 <pre><code class="language-python"># Piemērs, kā aptaujas dati ietekmē spēles sarakstu

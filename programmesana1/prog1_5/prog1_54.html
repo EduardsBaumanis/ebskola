@@ -79,10 +79,17 @@
 <p>Programmētāji neraksta kodu vakuumā. Mēs veidojam produktus citiem cilvēkiem. Izpratni par to, ko lietotājs vēlas, sauc par <b>UX (User Experience)</b> jeb lietotāja pieredzi.</p>
 <h3>Datu veidi, ko mēs ievāksim:</h3>
 <ul>
-<li><b>Kvantitatīvie dati (Skaitļi/Izvēles):</b> Atbildes, kuras var saskaitīt un pārvērst procentos (piem., "60% izvēlējās zobenu"). Python kodā šie dati parasti pārtop par <b>sarakstiem</b> (List).</li>
-<li><b>Kvalitatīvie dati (Teksts/Viedokļi):</b> Brīvas teksta atbildes, kas sniedz jaunas idejas. Python kodā tie bieži kļūst par <b>vārdnīcu</b> (Dictionary) atslēgām vai vērtībām.</li>
+<li><b>Kvantitatīvie dati (Skaitļi/Izvēles):</b> Atbildes, kuras var saskaitīt un pārvērst procentos (piem., "60% izvēlējās zobenu").</li>
+<li><b>Kvalitatīvie dati (Teksts/Viedokļi):</b> Brīvas teksta atbildes, kas sniedz jaunas idejas.</li>
 </ul>
-<pre><code class="language-python"># Datu eksports no Google Forms uz Python
+<h3>Kurā struktūrā glabāt?</h3>
+<p>Struktūru izvēlas pēc tā, ko ar datiem darīsi, tāpat kā 5.2 stundā:</p>
+<ul>
+<li><b>Saraksts</b>, ja svarīga secība: trīs populārākās izvēles no pirmās līdz trešajai, visas teksta atbildes pēc kārtas.</li>
+<li><b>Vārdnīca</b>, ja katrai vērtībai vajag nosaukumu: balsu skaits katrai izvēlei <code class="language-python">{"zobens": 6, "loks": 3}</code> vai ieteikums katram respondentam <code class="language-python">{"R1": "Pievieno pūķi"}</code>.</li>
+</ul>
+<pre><code class="language-python"># Ieskats 6. tēmā (pagaidām nav jāraksta): tā Python nolasa atbildes no faila
+# 1. Forms → Atbildes → Skatīt izklājlapā
 # 1. Forms → Atbildes → Skatīt izklājlapā
 # 2. Lejupielādē kā CSV (File → Download → CSV)
 
@@ -91,7 +98,7 @@ with open("54_aptauja.csv", "r", encoding="utf-8") as f:
     reader = csv.DictReader(f)
     for rinda in reader:
         print(rinda["Vecums"], rinda["Vēlmes"])</code></pre>
-<details class="course-help"><summary>Pašpārbaude: kuri dati pārtop sarakstos, kuri vārdnīcās?</summary><p>Kvantitatīvie (skaitāmie) dati pārtop sarakstos, bet kvalitatīvie (teksts, viedokļi) — vārdnīcās ar nosaukumiem kā atslēgām.</p></details>
+<details class="course-help"><summary>Pašpārbaude: kurā struktūrā glabāt balsu skaitu katrai izvēlei?</summary><p>Vārdnīcā, jo katram skaitlim vajag nosaukumu: atslēga ir izvēle, vērtība — balsu skaits. Sarakstu ņem, ja svarīga tikai secība, piemēram TOP 3.</p></details>
 </div>
 </section><section class="logic-box lesson-task" id="uzdevums-1">
 <p class="task-number">1. uzdevums - </p><h2>Uzraksti aptaujas jautājumus</h2>
@@ -109,8 +116,8 @@ with open("54_aptauja.csv", "r", encoding="utf-8") as f:
 <p class="task-number">2. uzdevums - </p><h2>Izveido aptauju digitālā rīkā</h2>
 <p>Beigās tev būs saite, ko var nosūtīt klasesbiedriem.</p>
 <ol class="step-list">
-<li><b>Atver</b> aptauju rīku un izveido jaunu formu.</li>
-<li><b>Ieraksti</b> formas nosaukumu un vienu teikumu, kāpēc tu vāc datus.</li>
+<li><b>Atver</b> Google Forms (<code>forms.google.com</code>) un izveido jaunu formu.</li>
+<li><b>Ieraksti</b> formas nosaukumu un vienu teikumu, kāpēc tu vāc datus. Neprasi vārdu vai e-pastu, lai aptauja būtu anonīma.</li>
 <li><b>Pievieno</b> trīs izvēles jautājumus ar sagatavotajām atbildēm.</li>
 <li><b>Pievieno</b> divus brīvā teksta jautājumus.</li>
 <li><b>Pārbaudi</b> formu, aizpildot to pats vienu reizi.</li>
@@ -122,14 +129,14 @@ with open("54_aptauja.csv", "r", encoding="utf-8") as f:
 <p>Beigās reālie dati būs pārvērsti sarakstā un vārdnīcā.</p>
 <ol class="step-list">
 <li><b>Atver</b> atbilžu kopsavilkumu un pieraksti populārāko izvēli.</li>
-<li><b>Izveido</b> failu <code>54.py</code>.</li>
+<li><b>Atver</b> failu <code>54.py</code>. Jautājumu komentāri paliek augšā, kodu raksti zem tiem.</li>
 <li><b>Ieraksti</b> sarakstu <code class="language-python">popularakie_riki = [...]</code> ar trim populārākajām atbildēm.</li>
-<li><b>Ieraksti</b> vārdnīcu, kurā atslēga ir vārds, bet vērtība — viņa teksta ieteikums.</li>
+<li><b>Ieraksti</b> vārdnīcu, kurā atslēga ir respondenta numurs (<code>"R1"</code>, <code>"R2"</code>…), bet vērtība — viņa teksta ieteikums. Īstus vārdus neraksti, jo krātuve ir publiska.</li>
 <li><b>Izdrukā</b> sarakstu ar <code>for</code> ciklu.</li>
 <li><b>Izdrukā</b> vārdnīcu ar <code>.items()</code>.</li>
-<li><b>Pieraksti</b> vienu secinājumu: kāpēc izvēles atbildes der sarakstam, bet teksts — vārdnīcai.</li>
+<li><b>Pieraksti</b> vienu secinājumu: kāpēc TOP 3 der sarakstam, bet ieteikumi ar respondenta numuru — vārdnīcai.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> kods izdrukā gan trīs populārākos rīkus, gan vismaz divus nosauktus ieteikumus.</p>
+<p class="done-when"><b>Gatavs, kad:</b> kods izdrukā gan trīs populārākos rīkus, gan vismaz divus ieteikumus ar respondenta numuru.</p>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Izrēķini procentus</summary>
 <p>Ja pamatdarbs ir gatavs, pārvērs balsu skaitu procentos.</p>
@@ -141,7 +148,10 @@ with open("54_aptauja.csv", "r", encoding="utf-8") as f:
 <li><b>Pārbaudi</b>, vai visi procenti kopā dod aptuveni 100.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> izdrukātie procenti summējas aptuveni līdz 100.</p>
-</details><section>
+</details><section class="lesson-wrapup" id="stundas-beigas">
+<h2>Stundas beigās</h2>
+<p>Ieraksti secinājumus failā <code>README.md</code> zem <code>## Piezīmes</code> virsrakstā <code>### 5.4 Aptauja</code>, tad <b>Commit to main</b> ar ziņu <code>Pievieno 5.4 darbu</code> un <b>Push origin</b>. Aptauju neaizver: 5.5 stundā izmantosi tās atbildes.</p>
+</section><section>
 <h2>Biežākās kļūdas koplietošanā:</h2>
 <div class="logic-box">
 <blockquote>
@@ -160,12 +170,11 @@ popularakie_riki = ["Marķieris", "Taimeris", "Prezentācijas pults"]
 
 # Dati no Short Answer jautājuma (Kvalitatīvi):
 speletaju_ieteikumi = {
-    "Anna": "Pievieno punktu tabulu, kas neizskatās pēc Excel noguruma!",
-    "Marta": "Vajag pogu, kas parāda starpbrīža taimeri."
+    "R1": "Pievieno punktu tabulu, kas neizskatās pēc Excel noguruma!",
+    "R2": "Vajag pogu, kas parāda starpbrīža taimeri."
 }</code></pre>
 <div class="result">
-            Status: Gaidām datus no Google Forms...<br/>
-            Mērķis: Ievāktas 10/10 atbildes.
+            Šis kods neko neizdrukā: tas tikai saglabā datus sarakstā un vārdnīcā. 3. uzdevumā tu tos izdrukāsi ar <code>for</code> ciklu.
         </div>
 </div>
 </section><nav aria-label="Nodarbību navigācija" class="stundas-navigacija">

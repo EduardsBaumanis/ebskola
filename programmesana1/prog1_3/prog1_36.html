@@ -75,15 +75,17 @@
 <section id="teorija">
 <h2>Teorija: tiesnesis, cikls un validācija</h2>
 <p class="start-test" id="atkartojuma-tests"><a class="btn primary start-test-btn" href="/programmesana1/prog1_3/testi/prog1_36_test">Sākt testu →</a></p>
-<p>Spēlei vajadzīgas trīs pazīstamas daļas. Saraksts glabā atļautās izvēles, <code>random.choice()</code> izvēlas datora gājienu, bet <code>if/elif/else</code> salīdzina spēlētāja un datora izvēli. <code>while True</code> ļauj spēlēt vairākus raundus, bet <code>continue</code> pasargā spēli no nepareizas ievades.</p>
+<p>Saraksts glabā atļautās izvēles, <code>if/elif/else</code> salīdzina spēlētāja un datora izvēli, <code>while True</code> ļauj spēlēt vairākus raundus, bet <code>continue</code> pasargā spēli no nepareizas ievades. To visu jau proti.</p>
+<p><b>Jauns šajā stundā:</b> <code>import random</code> pievieno Python nejaušības rīkus, un <code>random.choice(varianti)</code> izvēlas vienu nejaušu elementu no saraksta. <code>.strip()</code> noņem atstarpes ievades sākumā un beigās, tāpēc <code>" akmens "</code> kļūst par <code>"akmens"</code>.</p>
 <div class="code-example">
 <pre><code class="language-python">varianti = ["akmens", "skeres", "papirs"]
 
-gajiens = input("Izvēlies: ").lower().strip()
-if gajiens not in varianti:
-    print("Nederīga izvēle.")
-    continue</code></pre>
-<div class="result">Iepriekš apgūts: saraksts, input, lower/strip, if un continue.</div>
+while True:
+    gajiens = input("Izvēlies: ").lower().strip()
+    if gajiens not in varianti:
+        print("Nederīga izvēle.")
+        continue</code></pre>
+<div class="result">Iepriekš apgūts: saraksts, input, lower, if, while un continue.</div>
 </div>
 <details class="course-help"><summary>Pašpārbaude: kāpēc ievadi apstrādā ar .lower().strip()?</summary><p>lower() pārvērš burtus mazajos, lai „AKMENS” un „akmens” būtu vienādi; strip() noņem liekās atstarpes malās.</p></details>
 </section><section class="logic-box lesson-task" id="uzdevums-1">
@@ -96,6 +98,7 @@ if gajiens not in varianti:
 <li><b>Ieraksti</b> <code class="language-python">datora_gajiens = random.choice(varianti)</code>.</li>
 <li><b>Izdrukā</b> datora gājienu un palaid programmu piecas reizes.</li>
 <li><b>Pieraksti</b>, vai katru reizi iznāca tas pats vārds.</li>
+<li><b>Veic</b> commit ar ziņu <code>Pievieno datora gajienu</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> palaižot programmu vairākas reizes, datora gājiens mainās, nevis paliek nemainīgs.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
@@ -104,23 +107,31 @@ if gajiens not in varianti:
 <ol class="step-list">
 <li><b>Ieraksti</b> <code class="language-python">gajiens = input("Izvēlies: ").lower().strip()</code>.</li>
 <li><b>Uzraksti</b> nosacījumu neizšķirtam: ja abi gājieni ir vienādi, izdrukā <code>Neizšķirts</code>.</li>
-<li><b>Uzraksti</b> uzvaras nosacījumu akmenim: akmens pret šķērēm.</li>
-<li><b>Pievieno</b> uzvaras nosacījumus arī šķērēm un papīram, izmantojot <code>or</code>.</li>
+<li><b>Uzraksti</b> <code>elif</code> ar tavu uzvaru, ja tu izvēlējies akmeni, bet dators šķēres: <code class="language-python">elif (gajiens == "akmens" and datora_gajiens == "skeres"):</code>. Iekavas grupē vienu uzvaras gadījumu, kā 3.2 stundā.</li>
+<li><b>Pievieno</b> tajā pašā <code>elif</code> rindā ar <code>or</code> vēl divus gadījumus: šķēres pret papīru un papīrs pret akmeni, katru savās iekavās.</li>
 <li><b>Pievieno</b> <code>else</code> zaru, kas paziņo par datora uzvaru.</li>
 <li><b>Palaid</b> un izspēlē vismaz trīs raundus.</li>
 <li><b>Pārbaudi</b> ar roku, vai tiesnesis nosprieda pareizi.</li>
+<li><b>Veic</b> commit ar ziņu <code>Pievieno tiesnesi</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> visos trīs raundos rezultāts sakrīt ar to, ko pats nospriestu pēc spēles noteikumiem.</p>
+<details class="course-help"><summary>Iestrēgi?</summary>
+<ul>
+<li><b>Dators uzvar arī tad, kad nevajadzētu.</b> Pārbaudi vārdus pēdiņās: sarakstā ir <code>"skeres"</code> un <code>"papirs"</code> bez garumzīmēm, un nosacījumos jābūt tieši tādiem pašiem.</li>
+<li><b>Ievadi <code>akmens</code>, bet nekas nesakrīt.</b> Vai rindas beigās ir <code>.lower().strip()</code>? Bez tā <code>"Akmens"</code> nav tas pats, kas <code>"akmens"</code>.</li>
+<li><b>Nesaproti, kur likt <code>or</code>.</b> Visi trīs tavas uzvaras gadījumi ir vienā <code>elif</code> rindā: <code>(A) or (B) or (C)</code>, kur katrs gadījums iekavās ir <code>gajiens == ... and datora_gajiens == ...</code>.</li>
+</ul>
+</details>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
 <p class="task-number">3. uzdevums - </p><h2>Pievieno ciklu, validāciju un iesniedz GitHub</h2>
 <p>Beigās spēli varēs spēlēt vairākas reizes, un nepareiza ievade to neizjauks.</p>
 <ol class="step-list">
-<li><b>Ieliec</b> visu spēli iekšā <code class="language-python">while True:</code> ciklā.</li>
-<li><b>Pievieno</b> izeju: ja ievadīts <code>stop</code>, izdrukā atvadas un <code>break</code>.</li>
-<li><b>Pievieno</b> validāciju <code class="language-python">if gajiens not in varianti:</code> ar <code>continue</code>.</li>
+<li><b>Ieliec</b> spēles raundu iekšā <code class="language-python">while True:</code> ciklā: ievadi, datora gājienu un tiesnesi. <code>import random</code> un sarakstu <code>varianti</code> atstāj virs cikla. Rindai <code>datora_gajiens = random.choice(varianti)</code> jābūt cikla iekšā, citādi dators visu spēli izvēlēsies vienu un to pašu.</li>
+<li><b>Pievieno</b> izeju uzreiz aiz ievades rindas: ja ievadīts <code>stop</code>, izdrukā atvadas un <code>break</code>.</li>
+<li><b>Pievieno</b> zem <code>stop</code> pārbaudes validāciju <code class="language-python">if gajiens not in varianti:</code> ar <code>continue</code>. Secība ir svarīga: <code>"stop"</code> nav sarakstā <code>varianti</code>, tāpēc, ja validācija būtu augstāk, spēli nevarētu apturēt.</li>
 <li><b>Palaid</b> un ievadi <code>banans</code> — spēlei jāturpinās, nevis jāavarē.</li>
 <li><b>Palaid</b> un ievadi tukšu rindu, tad <code>AKMENS</code> ar lielajiem burtiem.</li>
-<li><b>Veic</b> commit ar ziņu <code>Pievieno akmens-skeres-papirs speli</code> un push.</li>
+<li><b>Veic</b> commit ar ziņu <code>Pievieno spēles ciklu un validāciju</code> un nospied Push origin. Vēsturē tagad ir trīs commit, kas parāda, kā spēle auga.</li>
 <li><b>Iesniedz</b> krātuves saiti skolotājam.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> spēle iztur nederīgu ievadi, beidzas ar <code>stop</code>, un fails <code>36.py</code> ir redzams GitHub.</p>

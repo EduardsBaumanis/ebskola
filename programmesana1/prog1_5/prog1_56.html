@@ -77,7 +77,7 @@
 <h2>Teorija: spēles stāvoklis dzīvo datu struktūrās</h2>
 <p class="start-test" id="atkartojuma-tests"><a class="btn primary start-test-btn" href="/programmesana1/prog1_5/testi/prog1_56_test">Sākt testu →</a></p>
 <div class="logic-box">
-<p>Programma izveido 4×4 (16 kāršu) galdiņu ar 8 simbolu pāriem (piem., AABB...). Visas kārtis sākumā ir aizvērtas. Spēlētājs ievada divu kāršu pozīcijas (piem., <code>1A</code> un <code>3D</code>) — programma tās uz brīdi atklāj. Ja simboli sakrīt, kārtis paliek atvērtas; ja nē, tiek aizvērtas. Spēle beidzas, kad atrasti visi pāri. Beigās tiek izvadīts mēģinājumu skaits.</p>
+<p>Programma izveido 4×4 (16 kāršu) galdiņu ar 8 simbolu pāriem (piem., AABB...). Visas kārtis sākumā ir aizvērtas. Galdiņā aizvērtās kārtis rāda savu numuru no 1 līdz 16. Spēlētājs ievada divus numurus (piem., <code>1</code> un <code>16</code>) — programma šīs kārtis uz brīdi atklāj. Ja simboli sakrīt, kārtis paliek atvērtas; ja nē, tiek aizvērtas. Spēle beidzas, kad atrasti visi pāri. Beigās tiek izvadīts mēģinājumu skaits.</p>
 </div>
 <div class="code-example">
 <pre><code class="language-python">spele = {
@@ -103,8 +103,8 @@ klajs = ["A", "A", "B", "B"]</code></pre>
 <div class="logic-box">
 <h3>2. solis: Spēles cikls (2. līmenis)</h3>
 <ol>
-<li><b>Izveido</b> funkciju <code class="language-python">paradit_klaju(klajs, atvertas)</code>, kas ar <code class="language-python">for</code> ciklu izvada 4×4 režģi: atvērtās kārtis kā simbolu, slēgtās kā <code>?</code>.</li>
-<li><b>Izveido</b> funkciju <code class="language-python">izveles_apstrade(speletaja_ievade)</code>, kas pārvērš <code>"1A"</code> par saraksta indeksu.</li>
+<li><b>Izveido</b> funkciju <code class="language-python">paradit_klaju(klajs, atvertas)</code>, kas ar <code class="language-python">for</code> ciklu izvada 4×4 režģi: atvērtās kārtis kā simbolu, slēgtās kā to numuru.</li>
+<li><b>Pārvērs</b> spēlētāja ievadīto numuru par saraksta indeksu, atņemot 1. <i>Padziļināti:</i> funkcija <code class="language-python">izveles_apstrade(speletaja_ievade)</code>, kas pārvērš <code>"1A"</code> (rinda un kolonna) par indeksu.</li>
 <li>Galvenajā <code class="language-python">while</code> ciklā <b>lūdz</b> divu kāršu izvēli, atklāj tās un palielina <code>meginajumi</code>.</li>
 <li>Ja simboli sakrīt — <b>pievieno</b> indeksus <code>atvertas</code> sarakstam un palielini <code>atrasti_pari</code>.</li>
 <li>Cikls beidzas, kad <code>atrasti_pari == 8</code>.</li>
@@ -113,7 +113,7 @@ klajs = ["A", "A", "B", "B"]</code></pre>
 <div class="logic-box">
 <h3>3. solis: Modularitāte un Git (3. līmenis)</h3>
 <ol>
-<li><b>Sadali</b> kodu trīs failos: <code class="language-python">56.py</code> (palaiž spēli), <code class="language-python">engine_56.py</code> (loģika), <code class="language-python">data_56.py</code> (simboli un sākuma stāvoklis).</li>
+<li><b>Sadali</b> kodu trīs failos: <code class="language-python">56.py</code> (palaiž spēli), <code class="language-python">engine_56.py</code> (loģika), <code class="language-python">data_56.py</code> (simboli un klāja izveide).</li>
 <li><b>Pievieno</b> katrai funkcijai īsu <i>docstring</i>.</li>
 <li><b>Ievēro</b> PEP 8: <i>snake_case</i>, atstarpes ap operatoriem, 4 atstarpes atkāpei.</li>
 <li><b>Veic</b> vismaz 4 jēgpilnus <i>commit</i> ar skaidriem ziņojumiem.</li>
@@ -121,60 +121,70 @@ klajs = ["A", "A", "B", "B"]</code></pre>
 </ol>
 </div>
 </section><section class="logic-box lesson-task" id="uzdevums-1">
-<p class="task-number">1. uzdevums - </p><h2>Izveido klāju un spēles stāvokli</h2>
-<p>Beigās tev būs sajaukts kāršu klājs un vārdnīca, kas seko spēles gaitai.</p>
+<p class="task-number">1. uzdevums - </p><h2>Izveido klāju un galdiņu</h2>
+<p>Beigās tev būs sajaukts 16 kāršu klājs un funkcija, kas to parāda 4×4 režģī.</p>
 <ol class="step-list">
-<li><b>Izveido</b> failu <code>56.py</code> un ieraksti <code class="language-python">import random</code>.</li>
-<li><b>Ieraksti</b> <code class="language-python">klajs = ["A", "A", "B", "B"]</code>.</li>
-<li><b>Sajauc</b> to ar <code class="language-python">random.shuffle(klajs)</code> un izdrukā.</li>
-<li><b>Ieraksti</b> <code class="language-python">spele = {"meginajumi": 0, "atrasti_pari": 0, "atvertas": []}</code>.</li>
-<li><b>Izdrukā</b> vārdnīcu un pārbaudi visas trīs atslēgas.</li>
-<li><b>Palaid</b> divas reizes un pārbaudi, vai klāja secība mainās.</li>
+<li><b>Izveido</b> savā krātuvē vienā mapē failus <code>data_56.py</code>, <code>engine_56.py</code> un <code>56.py</code>.</li>
+<li><b>Ieraksti</b> failā <code>data_56.py</code> <code class="language-python">import random</code>, sarakstu <code class="language-python">simboli = ["A", "B", "C", "D", "E", "F", "G", "H"]</code> un funkciju <code class="language-python">def jauns_klajs():</code> ar docstring. Tā izveido <code class="language-python">klajs = simboli + simboli</code> (divi saraksti kopā = 16 kārtis), sajauc to ar <code class="language-python">random.shuffle(klajs)</code> un atgriež <code>klajs</code>.</li>
+<li><b>Ieraksti</b> failā <code>engine_56.py</code> galdiņa funkciju:
+<pre><code class="language-python">def paradit_klaju(klajs, atvertas):
+    """Izdrukā 4x4 galdiņu: atvērtās kārtis ar simbolu, aizvērtās ar numuru."""
+    for nr, simbols in enumerate(klajs, 1):
+        if nr - 1 in atvertas:
+            print(f"{simbols:&gt;3}", end="")
+        else:
+            print(f"{nr:&gt;3}", end="")
+        if nr % 4 == 0:
+            print()</code></pre>
+<code>:&gt;3</code> katrai kārtij atvēl 3 zīmes, lai kolonnas būtu taisnas. <code>end=""</code> neliek jaunu rindu, bet tukšais <code>print()</code> pēc katras ceturtās kārts to sāk.</li>
+<li><b>Ieraksti</b> failā <code>56.py</code> <code class="language-python">from data_56 import jauns_klajs</code>, <code class="language-python">from engine_56 import paradit_klaju</code> un <code class="language-python">klajs = jauns_klajs()</code>.</li>
+<li><b>Izsauc</b> <code class="language-python">paradit_klaju(klajs, [])</code> un <code class="language-python">paradit_klaju(klajs, [0, 5])</code>. Uzmini, kuras kārtis otrajā galdiņā būs atvērtas, tad palaid <code>56.py</code> divas reizes.</li>
+<li><b>Veic</b> commit ar ziņu <code>Pievieno klāju un galdiņu</code>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> klājs katrā palaišanā ir citā secībā, un vārdnīcā ir tieši trīs atslēgas.</p>
+<p class="done-when"><b>Gatavs, kad:</b> galdiņš ir 4 rindas pa 4 kārtīm, otrajā galdiņā atvērtas kārtis 1 un 6, un dažādās palaišanās tajās parasti ir citi simboli.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
-<p class="task-number">2. uzdevums - </p><h2>Uzraksti divu kāršu atvēršanu</h2>
-<p>Beigās spēlētājs varēs nosaukt divas pozīcijas un redzēt to simbolus.</p>
+<p class="task-number">2. uzdevums - </p><h2>Uzraksti spēles ciklu</h2>
+<p>Beigās spēlētājs varēs atvērt divas kārtis, un atrastais pāris paliks atvērts.</p>
 <ol class="step-list">
-<li><b>Uzraksti</b> <code class="language-python">while True:</code> ciklu.</li>
-<li><b>Nolasi</b> divas pozīcijas ar <code class="language-python">int(input(...))</code>.</li>
-<li><b>Pārvērs</b> abas par indeksiem, atņemot 1.</li>
-<li><b>Izdrukā</b> abus simbolus ar <code class="language-python">klajs[a]</code> un <code class="language-python">klajs[b]</code>.</li>
-<li><b>Palielini</b> <code class="language-python">spele["meginajumi"] += 1</code>.</li>
-<li><b>Pievieno</b> pagaidu <code>break</code>, lai cikls neietu bezgalīgi.</li>
-<li><b>Palaid</b> un izmēģini vienu gājienu.</li>
+<li><b>Uzraksti</b> failā <code>engine_56.py</code> funkciju <code class="language-python">def spelet(klajs):</code> ar docstring. Ieraksti tajā <code class="language-python">spele = {"meginajumi": 0, "atrasti_pari": 0, "atvertas": []}</code>.</li>
+<li><b>Pievieno</b> ciklu <code class="language-python">while spele["atrasti_pari"] &lt; 8:</code>, kas sākumā izsauc <code class="language-python">paradit_klaju(klajs, spele["atvertas"])</code>.</li>
+<li><b>Nolasi</b> ciklā <code class="language-python">a = int(input("Pirmā kārts (1-16): ")) - 1</code> un tāpat <code>b</code>. Izdrukā <code>klajs[a]</code> un <code>klajs[b]</code> un palielini <code class="language-python">spele["meginajumi"] += 1</code>.</li>
+<li><b>Pievieno</b> <code class="language-python">if klajs[a] == klajs[b]:</code> un tajā palielini <code class="language-python">spele["atrasti_pari"] += 1</code> un ar <code>append</code> pievieno <code>a</code> un <code>b</code> sarakstam <code class="language-python">spele["atvertas"]</code>.</li>
+<li><b>Aizstāj</b> failā <code>56.py</code> pārbaudes rindas ar <code class="language-python">from engine_56 import spelet</code> un <code class="language-python">spelet(jauns_klajs())</code>. Rinda <code class="language-python">from data_56 import jauns_klajs</code> paliek.</li>
+<li><b>Palaid</b> <code>56.py</code> un atrodi vismaz vienu pāri. Spēli var pārtraukt ar <b>Ctrl+C</b>. Veic commit ar ziņu <code>Pievieno spēles ciklu</code>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> programma parāda divus simbolus un mēģinājumu skaitītājs kļūst 1.</p>
+<p class="done-when"><b>Gatavs, kad:</b> atrastais pāris galdiņā paliek atvērts, bet nesakritušās kārtis nākamajā gājienā atkal rāda numuru.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
-<p class="task-number">3. uzdevums - </p><h2>Pievieno pāru pārbaudi un iesniedz GitHub</h2>
-<p>Beigās spēle beigsies, kad atrasti visi pāri.</p>
+<p class="task-number">3. uzdevums - </p><h2>Aizlāpi caurumus un iesniedz GitHub</h2>
+<p>Beigās spēli nevarēs uzvarēt ar viltību, un tā beigsies, kad atrasti visi pāri.</p>
 <ol class="step-list">
-<li><b>Pievieno</b> nosacījumu <code class="language-python">if klajs[a] == klajs[b]:</code>.</li>
-<li><b>Palielini</b> tajā <code class="language-python">spele["atrasti_pari"] += 1</code> un pievieno abus indeksus sarakstam <code>atvertas</code>.</li>
-<li><b>Izņem</b> pagaidu <code>break</code> un pievieno pareizo: cikls beidzas, kad atrasti visi pāri.</li>
-<li><b>Izdrukā</b> beigās mēģinājumu skaitu ar f-string.</li>
-<li><b>Palaid</b> un izspēlē spēli līdz galam.</li>
-<li><b>Veic</b> commit ar ziņu <code>Pievieno atminas speli</code> un push.</li>
+<li><b>Uzmini</b>, kas notiks, ja abas reizes ievadīsi vienu un to pašu numuru, tad palaid un pārbaudi.</li>
+<li><b>Pievieno</b> uzreiz pēc ievades pārbaudi: ja <code class="language-python">a == b or a in spele["atvertas"] or b in spele["atvertas"]</code>, izdrukā <code>Izvēlies divas dažādas aizvērtas kārtis.</code> un raksti <code>continue</code>. Veic commit ar ziņu <code>Aizliedz atkārtotu kārti</code>.</li>
+<li><b>Izdrukā</b> aiz cikla (vēl funkcijā) mēģinājumu skaitu ar f-string.</li>
+<li><b>Pārbaudi</b>, ka katrai funkcijai ir docstring, un pārbaudi kodu pēc pašpārbaudes saraksta lapas beigās.</li>
+<li><b>Izveido</b> mapē ar spēles failiem <code>README.md</code>: viens teikums par spēli un palaišanas komanda <code>python 56.py</code>.</li>
+<li><b>Izspēlē</b> spēli līdz galam, veic commit ar ziņu <code>Pievieno spēles beigas un README</code> un <b>Push origin</b>.</li>
 <li><b>Iesniedz</b> krātuves saiti skolotājam.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> spēle beidzas pati, kad atrasti abi pāri, un parāda, cik mēģinājumos tas izdevās.</p>
+<p class="done-when"><b>Gatavs, kad:</b> spēle beidzas pēc astoņiem pāriem, vienu kārti nevar izvēlēties divreiz, un GitHub redzami trīs faili, README un vismaz četri tavi commit.</p>
 </section><details class="course-help extra-task">
-<summary>Papildu uzdevums - Palielini klāju līdz 4x4</summary>
-<p>Ja pamatdarbs ir gatavs, pārej no 4 kārtīm uz 16.</p>
+<summary>Papildu uzdevums - Pasargā spēli no nederīgas ievades</summary>
+<p>Ja pamatdarbs ir gatavs, neļauj burtiem vai neesošiem numuriem spēli nogāzt.</p>
 <ol class="step-list">
-<li><b>Nomaini</b> klāju uz 8 simbolu pāriem, piemēram no <code>A</code> līdz <code>H</code>.</li>
-<li><b>Pārbaudi</b>, vai pāru skaits sanāk 8.</li>
-<li><b>Izdrukā</b> klāju kā 4 rindas pa 4 kārtīm.</li>
-<li><b>Pārliecinies</b>, ka spēles beigu nosacījums joprojām ir pareizs.</li>
-<li><b>Palaid</b> un izspēlē pilnu spēli.</li>
+<li><b>Ieliec</b> abu numuru nolasīšanu <code>try</code> blokā.</li>
+<li><b>Pievieno</b> <code class="language-python">except ValueError:</code> ar paziņojumu un <code>continue</code>.</li>
+<li><b>Pievieno</b> pārbaudi, ka abi indeksi ir no 0 līdz 15, citādi paziņojums un <code>continue</code>.</li>
+<li><b>Palaid</b> un ievadi <code>abc</code>, <code>0</code> un <code>17</code>.</li>
+<li><b>Pārliecinies</b>, ka nederīgs gājiens nepalielina mēģinājumu skaitu.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> spēle strādā ar 16 kārtīm un beidzas pēc astoņiem atrastiem pāriem.</p>
+<p class="done-when"><b>Gatavs, kad:</b> burti un numuri ārpus 1–16 dod paziņojumu, spēle turpinās, un mēģinājumu skaits nemainās.</p>
 </details><section>
 <h2>Biežākās kļūdas (un kā tās labot)</h2>
 <ul>
 <li><b>Atvērtās kārtis pazūd:</b> glabā atvērto indeksu sarakstu un izmanto to, drukājot galdiņu.</li>
 <li><b>Kārtis nav sajauktas:</b> izmanto <code>random.shuffle()</code> tikai pēc pāru saraksta izveides.</li>
-<li><b>Indekss neatbilst pozīcijai:</b> pieraksti formulu, kas no rindas/kolonnas iegūst saraksta indeksu.</li>
+<li><b>Klājs ir <code>None</code>:</b> <code>random.shuffle(klajs)</code> sajauc sarakstu uz vietas un neko neatgriež. Neraksti <code>return random.shuffle(klajs)</code>, bet vispirms sajauc un tad <code>return klajs</code>.</li>
+<li><b>Indekss neatbilst pozīcijai:</b> lietotājs ievada numuru 1–16, bet saraksta indeksi ir 0–15, tāpēc atņem 1.</li>
 <li><b>Spēle nebeidzas:</b> pārbaudi, vai <code>atrasti_pari</code> palielinās tikai tad, kad pāris tiešām sakrīt.</li>
 </ul>
 </section><section>
@@ -195,7 +205,7 @@ klajs = ["A", "A", "B", "B"]</code></pre>
 <td>Dati tiek glabāti atsevišķos mainīgajos.</td>
 <td>Lieto sarakstu, bet vārdnīca trūkst vai izmantota nepareizi.</td>
 <td>Lieto sarakstu kāršu klājam un vārdnīcu spēles statusam.</td>
-<td>Izmanto ligzdotas struktūras (piem., saraksts vārdnīcā) un papildu metadatus.</td>
+<td>Struktūrās glabā papildu datus (piem., labāko rezultātu vai spēlētāju vārdus) un izmanto tos izvadē.</td>
 </tr>
 <tr>
 <td><b>Cikli un iterācija</b></td>

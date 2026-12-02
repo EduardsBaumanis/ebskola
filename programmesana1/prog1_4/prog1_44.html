@@ -103,11 +103,11 @@ speletajs["punkti"] -= 10</code></pre>
 <p class="task-number">1. uzdevums - </p><h2>Pārbaudi, kur mainīgais ir redzams</h2>
 <p>Beigās tu zināsi, kāpēc funkcijas mainīgais ārpusē nav pieejams.</p>
 <ol class="step-list">
-<li><b>Ieraksti</b> ārpus funkcijas <code class="language-python">klases_punkti = 100</code>.</li>
+<li><b>Izveido</b> failu <code>44.py</code> un ieraksti ārpus funkcijas <code class="language-python">klases_punkti = 100</code>.</li>
 <li><b>Uzraksti</b> funkciju <code class="language-python">def parbaudit():</code>, kas izdrukā <code>klases_punkti</code>.</li>
 <li><b>Izsauc</b> funkciju un pārliecinies, ka izdrukā 100.</li>
 <li><b>Ieraksti</b> funkcijā jaunu mainīgo <code class="language-python">vietejais = 5</code>.</li>
-<li><b>Mēģini</b> izdrukāt <code>vietejais</code> ārpus funkcijas un izlasi kļūdu.</li>
+<li><b>Uzmini</b>, vai <code>vietejais</code> būs redzams ārpus funkcijas, tad mēģini to tur izdrukāt un izlasi kļūdu.</li>
 <li><b>Pieraksti</b>, kā sauc šo kļūdu.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> globālais mainīgais funkcijā ir redzams, bet lokālais ārpusē dod <code>NameError</code>.</p>
@@ -131,11 +131,12 @@ speletajs["punkti"] -= 10</code></pre>
 <li><b>Ieraksti</b> tajā <code class="language-python">ieraksts["hp"] = ieraksts["hp"] - cik</code>.</li>
 <li><b>Izsauc</b> to ar <code class="language-python">nonemt_punktus(speletajs, 30)</code>.</li>
 <li><b>Izdrukā</b> <code>speletajs</code> pēc izsaukuma un pieraksti HP vērtību.</li>
-<li><b>Uzraksti</b> otru funkciju, kas saņem skaitli un mēģina to samazināt.</li>
-<li><b>Pārbaudi</b>, vai skaitlis ārpusē mainījās.</li>
+<li><b>Uzraksti</b> otru funkciju <code class="language-python">def samazinat(skaitlis):</code> ar rindu <code class="language-python">skaitlis = skaitlis - 30</code>. Ārpus tās ieraksti <code class="language-python">hp = 100</code> un <code class="language-python">samazinat(hp)</code>.</li>
+<li><b>Uzmini</b>, vai <code>hp</code> tagad ir 70, tad izdrukā <code>hp</code> un pārbaudi.</li>
 <li><b>Pieraksti</b> vienu secinājumu: kāpēc vārdnīca mainījās, bet skaitlis ne.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> pēc funkcijas izsaukuma vārdnīcas HP ir 60, bet atsevišķais skaitlis palicis nemainīgs.</p>
+<p class="done-when"><b>Gatavs, kad:</b> pēc funkcijas izsaukuma vārdnīcas HP ir 60, bet <code>hp</code> joprojām ir 100.</p>
+<details class="course-help"><summary>Pārbaudi savu secinājumu</summary><p>Funkcija saņem to pašu vārdnīcu, kas ir ārpusē, tāpēc <code>ieraksts["hp"] = ...</code> maina oriģinālu. Rinda <code>skaitlis = skaitlis - 30</code> tikai piešķir lokālajam mainīgajam <code>skaitlis</code> jaunu vērtību, bet ārējais <code>hp</code> paliek 100. Lai skaitli mainītu, funkcija to atgriež: <code>return skaitlis - 30</code>, un izsaukumā raksti <code>hp = samazinat(hp)</code>.</p></details>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Ieliec sarakstu vārdnīcā</summary>
 <p>Ja pamatdarbs ir gatavs, glabā spēlētāja inventāru vārdnīcas iekšpusē.</p>
@@ -147,7 +148,10 @@ speletajs["punkti"] -= 10</code></pre>
 <li><b>Izdrukā</b> visas mantas ar <code>for</code> ciklu.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> vārdnīcā ir saraksts ar trim mantām, un cikls tās izdrukā pa vienai.</p>
-</details><section>
+</details><section class="lesson-wrapup" id="stundas-beigas">
+<h2>Stundas beigās</h2>
+<p>Ieraksti secinājumus failā <code>README.md</code> zem <code>## Piezīmes</code> virsrakstā <code>### 4.4 Tvērums un vārdnīcas</code>, tad <b>Commit to main</b> ar ziņu <code>Pievieno 4.4 darbu</code> un <b>Push origin</b>.</p>
+</section><section>
 <h2>Biežākās kļūdas (un kā tās labot):</h2>
 <div class="logic-box">
 <ul>
@@ -158,9 +162,16 @@ print(tels["HP"]) # Ja atslēga ir "hp" (mazie burti)
 # Labi:
 print(tels.get("HP", "Nav atrasts")) # .get() drošai piekļuvei</code></pre>
 </li>
-<li><b>Mainīgo jaukšana:</b> Mēģinājums funkcijas iekšienē izmantot mainīgo, kas definēts citā funkcijā.
-            <pre><code class="language-python"># Atceries:
-# Lokālie mainīgie pieder tikai tai funkcijai, kurā tie radīti!</code></pre>
+<li><b>UnboundLocalError (<i>Globālā mainīgā maiņa funkcijā</i>):</b> Funkcija globālo mainīgo var nolasīt, bet, ja tā mēģina to mainīt, Python uzskata to par jaunu lokālu mainīgo, kam vēl nav vērtības.
+            <pre><code class="language-python"># Slikti:
+punkti = 0
+def pieskaitit():
+    punkti += 10   # UnboundLocalError
+
+# Labi: padod vērtību funkcijai un saņem atpakaļ ar return
+def pieskaitit(punkti):
+    return punkti + 10
+punkti = pieskaitit(punkti)</code></pre>
 </li>
 <li><b>Pēdiņu trūkums atslēgās:</b> Definējot vai piekļūstot vārdnīcai, atslēgas (vārdi) vienmēr jāliek pēdiņās. Bez pēdiņām Python domās, ka tas ir mainīgais.</li>
 </ul>
@@ -171,13 +182,13 @@ print(tels.get("HP", "Nav atrasts")) # .get() drošai piekļuvei</code></pre>
 <pre><code class="language-python"># Globālie dati
 klases_trauceklis = {"tips": "Nokavēts zvans", "punkti": 50}
 
-def noņemt_punktus(ieraksts, punkti):
+def nonemt_punktus(ieraksts, punkti):
     """Samazina ieraksta punktus par norādīto skaitu."""
     ieraksts["punkti"] = ieraksts["punkti"] - punkti
     print(f"{ieraksts['tips']} samazināja punktus!")
 
 # Izsaukums
-noņemt_punktus(klases_trauceklis, 15)
+nonemt_punktus(klases_trauceklis, 15)
 print(f"Atlikušie punkti: {klases_trauceklis['punkti']}")</code></pre>
 <div class="result">
             Nokavēts zvans samazināja punktus!<br/>
