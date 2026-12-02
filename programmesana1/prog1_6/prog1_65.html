@@ -78,13 +78,14 @@
 <div class="logic-box">
 <p>Datu analīze nav tikai matemātika — tā ir spēja pieņemt lēmumus, balstoties uz reāliem faktiem. Programmēšanā mēs izmantojam divus galvenos jēdzienus:</p>
 <ul>
-<li><b>Agregācija:</b> Daudzu datu apvienošana vienā rādītājā (vidējais, summa, skaits). Vidējo vērtību aprēķina, izmantojot formulu:
-            $$\bar{x} = \frac{\sum \text{punkti}}{n}$$
-            </li>
+<li><b>Agregācija:</b> Daudzu datu apvienošana vienā rādītājā (vidējais, summa, skaits). Vidējo vērtību aprēķina tā:
+<pre><code class="language-python">videjais = punktu_summa / ierakstu_skaits</code></pre>
+</li>
 <li><b>Frekvence (Biežums):</b> Cik bieži konkrēts notikums (piemēram, "Game Over" lokācijā "Mežs") atkārtojas liela skaita spēlētāju vidū.</li>
 </ul>
 <h3>Kāpēc tas noder spēļu izstrādē?</h3>
-<p>Ja Tava statistika rāda, ka 90% spēlētāju izvēlas "ātro pogu", tas nozīmē, ka "prezentācijas pults" ir vai nu pārāk vāja, vai garlaicīga. Izmantojot šos datus, mēs veicam <b>Game Balancing</b> (spēles līdzsvarošanu).</p>
+<p>Ja Tava statistika rāda, ka 90% spēlētāju krustcelēs izvēlas vienu un to pašu ceļu, tas nozīmē, ka otrs ceļš ir vai nu pārāk bīstams, vai garlaicīgs. Izmantojot šos datus, mēs veicam <b>Game Balancing</b> (spēles līdzsvarošanu).</p>
+<p><b>Ieskats nākotnei:</b> profesionāļi diagrammas zīmē ar bibliotēku <code>matplotlib</code>. Tā nav iebūvēta Python, un šajā stundā to neuzstādīsim, tāpēc šis kods tavā datorā var nestrādāt. Stundas uzdevumos diagrammu zīmēsi terminālī ar simboliem.</p>
 <pre><code class="language-python">import matplotlib.pyplot as plt
 
 vardi = ["Anna", "Jānis", "Eva"]
@@ -100,14 +101,28 @@ plt.show()</code></pre>
 <p class="task-number">1. uzdevums - </p><h2>Izrēķini summu, vidējo un biežumu</h2>
 <p>Beigās tu no daudziem skaitļiem iegūsi trīs rādītājus.</p>
 <ol class="step-list">
-<li><b>Ielādē</b> <code>64_scores.json</code> (vai <code>65_scores.json</code>) sarakstā <code>top</code>.</li>
+<li><b>Izveido</b> failu <code>65_scores.json</code> ar šiem datiem un ielādē to sarakstā <code>top</code>, kā 6.4 stundā:
+<pre><code class="language-json">[
+    {"vards": "Anna", "punkti": 120},
+    {"vards": "Jānis", "punkti": 95},
+    {"vards": "Eva", "punkti": 145},
+    {"vards": "Anna", "punkti": 80},
+    {"vards": "Marta", "punkti": 60},
+    {"vards": "Jānis", "punkti": 110},
+    {"vards": "Anna", "punkti": 135},
+    {"vards": "Eva", "punkti": 70},
+    {"vards": "Asdf", "punkti": 0},
+    {"vards": "Marta", "punkti": 100}
+]</code></pre>
+</li>
 <li><b>Izrēķini</b> punktu summu ar ciklu un mainīgo <code>kopa</code>.</li>
 <li><b>Izrēķini</b> vidējo, dalot summu ar <code class="language-python">len(top)</code>.</li>
 <li><b>Izdrukā</b> vidējo ar <code>:.1f</code> formatējumu.</li>
 <li><b>Izveido</b> vārdnīcu, kas skaita, cik reižu katrs vārds parādās.</li>
 <li><b>Izdrukā</b> šo vārdnīcu ar <code>.items()</code>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> izdrukājas summa, vidējais ar vienu ciparu aiz punkta un katra vārda biežums.</p>
+<p class="done-when"><b>Gatavs, kad:</b> izdrukājas summa <code>915</code>, vidējais <code>91.5</code> un katra vārda biežums (piemēram, <code>Anna 3</code>).</p>
+<details class="course-help"><summary>Ko darīt ar ierakstu "Asdf"?</summary><p>Tas ir testa ieraksts, kas bojā statistiku (skat. "Biežākās kļūdas", 2. punkts). Ja to izlaid ar <code class="language-python">if</code> nosacījumu, summa paliek <code>915</code>, bet vidējais kļūst <code>101.7</code>. Salīdzini abus rezultātus.</p></details>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
 <p class="task-number">2. uzdevums - </p><h2>Uzzīmē stabiņu diagrammu ar simboliem</h2>
 <p>Beigās skaitļi kļūs par attēlu, ko var uzreiz nolasīt.</p>

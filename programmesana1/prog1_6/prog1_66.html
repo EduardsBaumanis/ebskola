@@ -130,27 +130,36 @@ with open("66_jautajumi.json", "r", encoding="utf-8") as fails:
 <p class="task-number">1. uzdevums - </p><h2>Ielādē jautājumus no JSON</h2>
 <p>Beigās tavi jautājumi dzīvos ārpus koda, atsevišķā failā.</p>
 <ol class="step-list">
-<li><b>Izveido</b> failu <code>66_jautajumi.json</code> ar sarakstu no 5 vārdnīcām.</li>
-<li><b>Ieraksti</b> katrā vārdnīcā atslēgas <code>teksts</code>, <code>varianti</code> un <code>pareizais</code>.</li>
+<li><b>Izveido</b> failu <code>66_jautajumi.json</code> ar sarakstu no 10 vārdnīcām (formātu skaties sadaļā "Darba uzdevuma gaita", 1. solis).</li>
+<li><b>Ieraksti</b> katrā vārdnīcā atslēgas <code>teksts</code>, <code>varianti</code> un <code>pareizais</code>. <code>pareizais</code> ir pareizā varianta indekss sarakstā, skaitot no 0.</li>
 <li><b>Uzraksti</b> failā <code>66.py</code> funkciju <code class="language-python">def ielade_jautajumus(fails="66_jautajumi.json"):</code>.</li>
 <li><b>Atgriez</b> tajā <code class="language-python">json.load(f)</code> rezultātu.</li>
-<li><b>Izsauc</b> funkciju un izdrukā <code class="language-python">len(jautajumi)</code>.</li>
-<li><b>Palaid</b> un pārbaudi, ka izdrukājas skaitlis 5.</li>
+<li><b>Izsauc</b> funkciju un izdrukā <code class="language-python">print(f"Ielādēti {len(jautajumi)} jautājumi.")</code>.</li>
+<li><b>Palaid</b> un pārbaudi, ka izdrukājas skaitlis 10.</li>
+<li><b>Veic</b> commit ar ziņu <code>Pievieno jautajumus JSON faila</code>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> programma izdrukā <code>Ielādēti 5 jautājumi.</code> un neizmet kļūdu par formātu.</p>
+<p class="done-when"><b>Gatavs, kad:</b> programma izdrukā <code>Ielādēti 10 jautājumi.</code> un neizmet kļūdu par formātu.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
 <p class="task-number">2. uzdevums - </p><h2>Uzraksti spēles ciklu ar punktiem</h2>
 <p>Beigās spēlētājs atbildēs uz jautājumiem un redzēs savu rezultātu.</p>
 <ol class="step-list">
 <li><b>Nolasi</b> spēlētāja vārdu ar <code>input()</code>.</li>
-<li><b>Izvēlies</b> 5 nejaušus jautājumus ar <code class="language-python">random.sample(jautajumi, 5)</code>.</li>
-<li><b>Uzraksti</b> ciklu, kas izdrukā jautājuma tekstu un numurētus variantus.</li>
-<li><b>Nolasi</b> atbildi un salīdzini to ar atslēgu <code>pareizais</code>.</li>
+<li><b>Izvēlies</b> 5 nejaušus jautājumus ar <code class="language-python">random.sample(jautajumi, 5)</code>. Faila sākumā vajag <code class="language-python">import random</code>.</li>
+<li><b>Uzraksti</b> ciklu, kas izdrukā jautājuma tekstu un variantus, numurētus no 1 (piemēram, ar <code class="language-python">enumerate(j["varianti"], 1)</code>).</li>
+<li><b>Nolasi</b> atbildi kā skaitli un atņem 1: <code class="language-python">atbilde = int(input("Atbilde: ")) - 1</code>. Spēlētājs numurē no 1, bet <code>pareizais</code> skaitās no 0. Tad salīdzini <code class="language-python">atbilde == j["pareizais"]</code>.</li>
 <li><b>Palielini</b> punktus par vienu pēc katras pareizas atbildes.</li>
 <li><b>Izdrukā</b> beigās kopējos punktus ar f-string.</li>
-<li><b>Palaid</b> un izspēlē vienu pilnu spēli.</li>
+<li><b>Palaid</b> un izspēlē vienu pilnu spēli. Vienreiz apzināti atbildi uz visiem pareizi un pārbaudi, ka iegūsti 5 punktus.</li>
+<li><b>Veic</b> commit ar ziņu <code>Pievieno speles ciklu</code>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> spēle uzdod 5 jautājumus un beigās parāda punktus no 0 līdz 5.</p>
+<p class="done-when"><b>Gatavs, kad:</b> spēle uzdod 5 jautājumus, beigās parāda punktus no 0 līdz 5, un visas pareizās atbildes dod 5 punktus.</p>
+<details class="course-help"><summary>Iestrēgi?</summary>
+<ul>
+<li><b>Punkti vienmēr ir 0.</b> <code>input()</code> atgriež tekstu, piemēram <code>"2"</code>, bet <code>pareizais</code> ir skaitlis, un <code>"2" == 1</code> nekad nav patiess. Pārvērt atbildi ar <code>int()</code> un atņem 1 (4. solis).</li>
+<li><b>Punktus dod par blakus esošo variantu.</b> Aizmirsts <code>- 1</code>: tu numurē no 1, bet saraksta indeksi sākas no 0.</li>
+<li><b><code>ValueError: Sample larger than population</code>.</b> Failā ir mazāk par 5 jautājumiem.</li>
+</ul>
+</details>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
 <p class="task-number">3. uzdevums - </p><h2>Saglabā rezultātu CSV un parādi TOP 5</h2>
 <p>Beigās rezultāti saglabāsies starp spēlēm.</p>
@@ -161,8 +170,11 @@ with open("66_jautajumi.json", "r", encoding="utf-8") as fails:
 <li><b>Nolasi</b> failu atpakaļ un sadali katru rindu ar <code class="language-python">rinda.strip().split(",")</code>.</li>
 <li><b>Sakārto</b> rezultātus pēc punktiem dilstoši.</li>
 <li><b>Izdrukā</b> TOP 5 ar numerāciju.</li>
-<li><b>Veic</b> commit ar ziņu <code>Pievieno quiz speli</code>, push un iesniedz saiti.</li>
+<li><b>Veic</b> commit ar ziņu <code>Pievieno highscore saglabasanu</code>.</li>
+<li><b>Pievieno</b> <code>README.md</code> ar palaišanas instrukciju un JSON formāta aprakstu un veic commit ar ziņu <code>Pievieno README</code>.</li>
+<li><b>Nospied</b> Push origin un iesniedz saiti.</li>
 </ol>
+<p>Modularitātes kritērijā vērtējumam 7-8 kods jāsadala vismaz 3 moduļos (piemēram, <code>data_66.py</code>, <code>spele_66.py</code>, <code>highscore_66.py</code>), ko <code>66.py</code> importē, tāpat kā 4. tēmā.</p>
 <p class="done-when"><b>Gatavs, kad:</b> pēc trim spēlēm CSV ir trīs rindas, un TOP saraksts sākas ar labāko rezultātu.</p>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Pievieno kategorijas</summary>

@@ -85,8 +85,13 @@
 </ol>
 <h3>Kārtošana ar Lambda</h3>
 <p>Kad sarakstā atrodas vārdnīcas, Python nezina, pēc kura "stabiņa" (atslēgas) veikt kārtošanu. Mums ir jādod instrukcija:</p>
-<p>$$key=lambda\ x:\ x['punkti']$$</p>
+<pre><code class="language-python">top.sort(key=lambda x: x["punkti"])</code></pre>
 <p>Tas pasaka: <i>"Apskati katru elementu (x) un kārtošanai izmanto tā vērtību pie atslēgas 'punkti'."</i></p>
+<p><code>lambda</code> ir īsa funkcija bez nosaukuma. Tas pats ar parastu funkciju, ko jau proti veidot ar <code>def</code>:</p>
+<pre><code class="language-python">def pec_punktiem(x):
+    return x["punkti"]
+
+top.sort(key=pec_punktiem)   # funkciju nodod bez iekavām - sort() to izsauks pats</code></pre>
 <details class="course-help"><summary>Pašpārbaude: ko dara key=lambda x: x['punkti']?</summary><p>Tas pasaka sort(), pēc kuras vērtības kārtot vārdnīcas — šajā gadījumā pēc atslēgas 'punkti'.</p></details>
 </div>
 </section><section class="logic-box lesson-task" id="uzdevums-1">
@@ -121,11 +126,12 @@
 <li><b>Izdrukā</b> pirmos piecus ar <code class="language-python">for ieraksts in top[:5]:</code>.</li>
 <li><b>Pievieno</b> numerāciju ar <code>enumerate</code>.</li>
 <li><b>Palaid</b> ar dažādiem punktu skaitiem un pārbaudi secību.</li>
-<li><b>Nomaini</b> <code>reverse=True</code> uz <code>False</code> un palaid vēlreiz.</li>
+<li><b>Uzmini,</b> kas mainīsies, ja <code>reverse=True</code> nomainīsi uz <code>False</code>. Nomaini, palaid un salīdzini ar minējumu.</li>
 <li><b>Ieliec</b> <code>True</code> atpakaļ.</li>
+<li><b>Saglabā</b> failā tikai labākos piecus: pēc kārtošanas ieraksti <code class="language-python">top = top[:5]</code> un tikai tad saglabā sarakstu, kā 2. uzdevumā.</li>
 <li><b>Pieraksti</b> vienu secinājumu: ko dara <code>[:5]</code>, ja ierakstu ir tikai trīs.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> saraksts sākas ar lielāko punktu skaitu, un ar trim ierakstiem <code>[:5]</code> neizraisa kļūdu.</p>
+<p class="done-when"><b>Gatavs, kad:</b> saraksts sākas ar lielāko punktu skaitu, failā <code>64_scores.json</code> nekad nav vairāk par 5 ierakstiem, un ar trim ierakstiem <code>[:5]</code> neizraisa kļūdu.</p>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Neļauj dublētiem vārdiem</summary>
 <p>Ja pamatdarbs ir gatavs, atjaunini esošo ierakstu, nevis pievieno jaunu.</p>
@@ -143,7 +149,8 @@
 <blockquote>
 <b>1. Datu pārrakstīšana:</b> Ja Tu aizmirsti vispirms nolasīt esošos datus (1. solis), katrs jauns spēlētājs izdzēsīs visus iepriekšējos, atstājot failā tikai vienu ierakstu.<br/>
 <b>2. Kārtošana kā tekstam:</b> Ja punktus saglabāsi kā tekstu (piem., <code class="language-python">"9"</code>), kārtojot tas tiks uzskatīts par "lielāku" nekā <code class="language-python">"100"</code> (jo 9 ir lielāks par 1 alfabētā). Vienmēr lieto <code class="language-python">int()</code>!<br/>
-<b>3. Neērti lasāms JSON:</b> Saglabājot failu, vienmēr lieto <code class="language-python">json.dump(dati, f, indent=4)</code>, lai fails būtu strukturēts un viegli pārbaudāms.
+<b>3. Neērti lasāms JSON:</b> Saglabājot failu, vienmēr lieto <code class="language-python">json.dump(dati, f, indent=4)</code>, lai fails būtu strukturēts un viegli pārbaudāms.<br/>
+<b>4. Tukšs vai bojāts JSON fails:</b> Ja fails eksistē, bet ir tukšs, <code class="language-python">json.load()</code> izmet <code class="language-python">json.JSONDecodeError</code>, nevis <code class="language-python">FileNotFoundError</code>. Noķer abas kļūdas vienā rindā: <code class="language-python">except (FileNotFoundError, json.JSONDecodeError):</code>
     </blockquote>
 </div>
 </section><section>
@@ -168,7 +175,11 @@ top_saraksts = top_saraksts[:5]
 
 # Saglabājam atpakaļ failā
 with open("64_scores.json", "w", encoding="utf-8") as f:
-    json.dump(top_saraksts, f, indent=4)</code></pre>
+    json.dump(top_saraksts, f, indent=4)
+
+print("Dati sakārtoti un saglabāti!")
+labakais = top_saraksts[0]
+print(f"TOP 1: {labakais['vards']} ({labakais['punkti']} punkti)")</code></pre>
 <div class="result">
             Dati sakārtoti un saglabāti!<br/>
             TOP 1: Drosmīgais (150 punkti)

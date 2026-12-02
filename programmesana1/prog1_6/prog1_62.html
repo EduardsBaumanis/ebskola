@@ -94,6 +94,11 @@
 <td>1</td>
 </tr>
 <tr>
+<td><code class="language-python">nosaukums</code></td>
+<td>Īss vietas nosaukums.</td>
+<td>Krustceles</td>
+</tr>
+<tr>
 <td><code class="language-python">teksts</code></td>
 <td>Kas notiek šajā vietā?</td>
 <td>Tu stāvi pie upes...</td>
@@ -117,8 +122,8 @@
 <p>Beigās tavs stāsts dzīvos tabulā, nevis Python kodā.</p>
 <ol class="step-list">
 <li><b>Izveido</b> jaunu Google Sheets izklājlapu.</li>
-<li><b>Ieraksti</b> pirmajā rindā galvenes: <code>id</code>, <code>teksts</code>, <code>izvele_a</code>, <code>merkis_a</code>.</li>
-<li><b>Aizpildi</b> pirmo lokāciju ar id <code>1</code> un īsu stāsta tekstu.</li>
+<li><b>Ieraksti</b> pirmajā rindā galvenes: <code>id</code>, <code>nosaukums</code>, <code>teksts</code>, <code>izvele_a</code>, <code>merkis_a</code>.</li>
+<li><b>Aizpildi</b> pirmo lokāciju ar id <code>1</code>, vietas nosaukumu un īsu stāsta tekstu.</li>
 <li><b>Ieraksti</b> izvēles nosaukumu un mērķa id, uz kuru tā ved.</li>
 <li><b>Pievieno</b> vēl divas lokācijas ar id <code>2</code> un <code>3</code>.</li>
 <li><b>Pārbaudi</b>, vai neviens id neatkārtojas.</li>
@@ -141,15 +146,23 @@
 <p class="task-number">3. uzdevums - </p><h2>Pārbaudi, vai visas saites ved uz esošām lokācijām</h2>
 <p>Beigās tu zināsi, vai spēlētājs var iekrist tukšumā.</p>
 <ol class="step-list">
+<li><b>Ielādē</b> visas rindas sarakstā: <code class="language-python">with</code> blokā ieraksti <code class="language-python">rindas = list(csv.DictReader(f))</code>. <code>DictReader</code> var izstaigāt tikai vienu reizi, bet sarakstu - cik reizes vajag.</li>
 <li><b>Izveido</b> tukšu sarakstu <code class="language-python">visi_id = []</code>.</li>
-<li><b>Pievieno</b> ciklā katras rindas <code>id</code> šim sarakstam.</li>
-<li><b>Uzraksti</b> otru ciklu, kas pārbauda katras rindas <code>merkis_a</code>.</li>
+<li><b>Pievieno</b> ciklā <code class="language-python">for rinda in rindas:</code> katras rindas <code>id</code> šim sarakstam.</li>
+<li><b>Uzraksti</b> otru ciklu pa to pašu sarakstu <code>rindas</code>, kas pārbauda katras rindas <code>merkis_a</code>.</li>
 <li><b>Izdrukā</b> brīdinājumu, ja mērķis nav sarakstā <code>visi_id</code>.</li>
 <li><b>Ieraksti</b> tabulā apzinātu kļūdu — mērķi <code>99</code>.</li>
 <li><b>Eksportē</b> CSV vēlreiz un palaid pārbaudi.</li>
 <li><b>Salabo</b> kļūdu un pārliecinies, ka brīdinājums pazūd.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> programma pamana mērķi <code>99</code> kā nederīgu, bet pēc labojuma brīdinājumu vairs nerāda.</p>
+<details class="course-help"><summary>Iestrēgi?</summary>
+<ul>
+<li><b>Brīdinājums neparādās arī ar mērķi 99.</b> Visticamāk otrais cikls iet pa <code>csv.DictReader(f)</code>, kas pirmajā ciklā jau ir izlasīts līdz galam, tāpēc otrais cikls neizpildās ne reizi. Cikliem jāiet pa sarakstu <code>rindas</code> (1. solis).</li>
+<li><b>Izmaiņas tabulā neparādās Python.</b> Pārlūks jauno lejupielādi varēja nosaukt <code>62_pasaule (1).csv</code>. Izdzēs veco failu un pārsauc jauno par <code>62_pasaule.csv</code>.</li>
+<li><b><code>KeyError: 'merkis_a'</code>.</b> Galvene tabulā uzrakstīta citādi. Salīdzini to ar kodu burtu pa burtam.</li>
+</ul>
+</details>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Pievieno otro izvēli</summary>
 <p>Ja pamatdarbs ir gatavs, ļauj spēlētājam izvēlēties starp diviem ceļiem.</p>

@@ -89,7 +89,7 @@
 <tr>
 <td><code class="language-python">.strip()</code></td>
 <td>Noņem tukšās atstarpes no teksta sākuma un beigām.</td>
-<td>Izlabo Excel eksporta kļūdas (piem., <code class="language-python">" 1 "</code> kļūst par <code class="language-python">"1"</code>).</td>
+<td>Liekas atstarpes no tabulas (piem., <code class="language-python">" 1 "</code> kļūst par <code class="language-python">"1"</code>). Bez tā <code class="language-python">" 1 " == "1"</code> ir <code>False</code>, un teksta salīdzināšana vai meklēšana sarakstā neizdodas.</td>
 </tr>
 <tr>
 <td><code class="language-python">int(teksts)</code></td>
@@ -109,14 +109,14 @@
 <p class="task-number">1. uzdevums - </p><h2>Notīri datus ar strip un int</h2>
 <p>Beigās tavi dati būs tīri, arī ja tabulā iekļuvušas liekas atstarpes.</p>
 <ol class="step-list">
-<li><b>Ieraksti</b> izklājlapā vienam id lieku atstarpi, piemēram <code> 2 </code>, un eksportē CSV no jauna kā <code>63_pasaule.csv</code>.</li>
+<li><b>Nokopē</b> failu <code>62_pasaule.csv</code> un nosauc kopiju <code>63_pasaule.csv</code>. Atver kopiju VS Code un rindā, kas sākas ar <code>2,</code>, pieliec atstarpes ap id, lai rinda sāktos ar <code> 2 ,</code>, un saglabā. (Izklājlapa atstarpes ap skaitli parasti nodzēš pati, tāpēc labo tieši CSV failā.)</li>
 <li><b>Nolasi</b> failu ar <code>DictReader</code> un izdrukā <code class="language-python">repr(rinda['id'])</code>.</li>
 <li><b>Pieraksti</b>, vai izdrukā redzamas atstarpes.</li>
 <li><b>Pievieno</b> <code class="language-python">rinda['id'].strip()</code> un izdrukā vēlreiz.</li>
 <li><b>Pievieno</b> <code class="language-python">int(rinda['id'].strip())</code> un izdrukā rezultāta tipu.</li>
-<li><b>Mēģini</b> izsaukt <code>int()</code> bez <code>strip()</code> uz teksta ar burtu un pieraksti kļūdu.</li>
+<li><b>Uzmini,</b> ko izdrukās <code class="language-python">print(int(" 2 "), " 2 " == "2")</code>. Tad palaid un pieraksti, kurā gadījumā <code>strip()</code> tiešām vajag: <code>int()</code> atstarpes atmet pats, bet teksta salīdzināšana - ne.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> pēc <code>strip()</code> un <code>int()</code> izdrukājas <code>&lt;class 'int'&gt;</code> bez atstarpēm.</p>
+<p class="done-when"><b>Gatavs, kad:</b> pēc <code>strip()</code> un <code>int()</code> izdrukājas <code>&lt;class 'int'&gt;</code>, un tu vari paskaidrot, kāpēc <code>" 2 " == "2"</code> ir <code>False</code>.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
 <p class="task-number">2. uzdevums - </p><h2>Pārvērs CSV rindas par vārdnīcu pēc id</h2>
 <p>Beigās jebkuru lokāciju varēs atrast pēc tās numura uzreiz.</p>
@@ -134,7 +134,7 @@
 <p class="task-number">3. uzdevums - </p><h2>Salīdzini meklēšanu sarakstā un vārdnīcā</h2>
 <p>Beigās tu sapratīsi, kāpēc vārdnīca ir ātrāka par sarakstu.</p>
 <ol class="step-list">
-<li><b>Uzraksti</b> ciklu, kas sarakstā meklē lokāciju ar id 3 un skaita pārbaudes.</li>
+<li><b>Ielādē</b> rindas sarakstā ar <code class="language-python">rindas = list(csv.DictReader(f))</code> (tāpat kā 6.2 stundas 3. uzdevumā) un uzraksti ciklu, kas sarakstā <code>rindas</code> meklē lokāciju ar id 3 un skaita pārbaudes.</li>
 <li><b>Izdrukā</b>, cik rindas cikls pārskatīja, pirms atrada.</li>
 <li><b>Izdrukā</b> to pašu lokāciju no vārdnīcas pa tiešo.</li>
 <li><b>Pieraksti</b>, cik pārbaužu vajadzēja katrā gadījumā.</li>
@@ -158,7 +158,7 @@
 <div class="logic-box">
 <blockquote>
 <b>1. Reģistrjutība:</b> Python atšķir <code class="language-python">'id'</code> no <code class="language-python">'ID'</code>. Pārliecinies, ka koda atslēgas precīzi sakrīt ar CSV galvenēm!<br/>
-<b>2. ValueError konvertējot tukšumu:</b> Tu nevari izdarīt <code class="language-python">int("")</code>. Vienmēr pārbaudi (<code class="language-python">if rinda['merkis'] != "":</code>), pirms mēģini tekstu pārvērst par skaitli.<br/>
+<b>2. ValueError konvertējot tukšumu:</b> Tu nevari izdarīt <code class="language-python">int("")</code>. Vienmēr pārbaudi (<code class="language-python">if rinda['merkis_a'] != "":</code>), pirms mēģini tekstu pārvērst par skaitli.<br/>
 <b>3. Lokālo mainīgo pazušana:</b> Ja <code class="language-python">pasaules_karte = {}</code> definēsi <b>iekšpusē</b> <code class="language-python">with open()</code> blokam vai ciklā, tai būs grūti piekļūt no ārpuses vai tā pārrakstīsies katru reizi no jauna.
     </blockquote>
 </div>
@@ -178,6 +178,8 @@ with open('63_pasaule.csv', mode='r', encoding='utf-8') as f:
         
         # Pievienojam rindu vārdnīcai
         pasaules_karte[id_skaitlis] = rinda
+
+print("Transformācija pabeigta!")
 
 # Tagad piekļuve jebkurai istabai ir acumirklīga:
 # Izprintēsim 2. lokācijas nosaukumu un tekstu

@@ -166,7 +166,7 @@
 <div class="body">
 <div class="meta-top"><span class="lang"><span class="d typ"></span> Google Sheets</span><span>digitālie rīki</span></div>
 <h3>Digitālais rīks: Google Sheets</h3>
-<p>Datu vākšana Sheets, eksportēšana CSV, ielāde Python ar <code>csv.reader()</code>, datu apstrāde.</p>
+<p>Datu vākšana Sheets, eksportēšana CSV, ielāde Python ar <code>csv.DictReader()</code>, saišu pārbaude.</p>
 <div class="foot"><span>6.2 stunda</span><span class="open">atvērt ↗</span></div>
 </div>
 </a>
@@ -214,9 +214,9 @@
 <span class="label">// 64.py · 64_scores.json</span>
 </div>
 <div class="body">
-<div class="meta-top"><span class="lang"><span class="d str"></span> CSV · sorted</span><span>pastāvība</span></div>
+<div class="meta-top"><span class="lang"><span class="d str"></span> JSON · sort</span><span>pastāvība</span></div>
 <h3>Rezultātu tabulas un datu pastāvība</h3>
-<p>Highscore CSV tabula, <code>sorted(key=lambda)</code>, TOP-N filtrēšana, CSV append un pārlasīšana.</p>
+<p>Highscore JSON fails, lasīt-mainīt-rakstīt cikls, <code>sort(key=lambda)</code>, TOP 5.</p>
 <div class="foot"><span>6.4 stunda</span><span class="open">atvērt ↗</span></div>
 </div>
 </a>
@@ -240,7 +240,7 @@
 <div class="body">
 <div class="meta-top"><span class="lang"><span class="d typ"></span> vizualizācija</span><span>analīze</span></div>
 <h3>Datu vizualizācija un analīze</h3>
-<p>ASCII bāras diagramma terminālī, <code>min()</code>/<code>max()</code>/<code>sum()</code>, vidējā vērtība, matplotlib intro.</p>
+<p>Summa, vidējais un biežums, stabiņu diagramma terminālī no simboliem, secinājums no skaitļiem, ieskats matplotlib.</p>
 <div class="foot"><span>6.5 stunda</span><span class="open">atvērt ↗</span></div>
 </div>
 </a>
@@ -300,7 +300,7 @@ import json
 dati = {"vards": "Anna", "punkti": 100, "materiali": ["marķieris"]}
 
 with open("61_save.json", "w", encoding="utf-8") as f:
-    json.dump(dati, f, indent=4)       # indent=4 -&gt; salasāmi
+    json.dump(dati, f, indent=4, ensure_ascii=False)   # salasāmi, ar garumzīmēm
 
 with open("61_save.json", "r", encoding="utf-8") as f:
     ielade = json.load(f)</code></pre>
@@ -313,28 +313,26 @@ with open("61_save.json", "r", encoding="utf-8") as f:
 # DictReader pārvērš katru rindu par vārdnīcu,
 # kur atslēgas ir tabulas PIRMĀ rinda (galvenes)
 with open('62_pasaule.csv', mode='r', encoding='utf-8') as f:
-    lasitajs = csv.DictReader(f)
-    for rinda in lasitajs:
-        print(rinda['id'], rinda['teksts'])
+    rindas = list(csv.DictReader(f))   # list() - lai varētu iet cauri vairākas reizes
+
+for rinda in rindas:
+    print(rinda['id'], rinda['teksts'])
 
 # Dati no izklājlapas ir netīri - jātīra
-id_skaitlis = int(rinda['id'].strip())    # " 2 " -&gt; 2
-#   .strip()  noņem liekās atstarpes
-#   int()     teksts -&gt; skaitlis
+" 2 ".strip()          # -&gt; "2"   bez tā " 2 " == "2" ir False
+int("2")               # -&gt; 2     teksts -&gt; skaitlis
 
 # Saraksts -&gt; vārdnīca pēc id = tūlītēja piekļuve
 pasaules_karte = {}
-for rinda in lasitajs:
-    pasaules_karte[int(rinda['id'].strip())] = rinda
+for rinda in rindas:
+    try:
+        id_skaitlis = int(rinda['id'].strip())
+    except ValueError:                 # bojāta rinda neaptur visu ielādi
+        print("Izlaižu bojātu rindu:", rinda)
+        continue
+    pasaules_karte[id_skaitlis] = rinda
 
-pasaules_karte[2]['teksts']    # uzreiz, bez cikla
-
-# Bojāta rinda nedrīkst apturēt visu ielādi
-try:
-    id_skaitlis = int(rinda['id'].strip())
-except ValueError:
-    print("Izlaižu bojātu rindu:", rinda)
-    continue</code></pre>
+pasaules_karte[2]['teksts']    # uzreiz, bez cikla</code></pre>
 <p class="cheat-note">Saraksts prasa pārmeklēt visas rindas. Vārdnīca pēc <code>id</code> atrod ierakstu uzreiz.</p>
 </div>
 <div class="logic-box">
@@ -345,11 +343,13 @@ except ValueError:
 try:
     with open("64_scores.json", "r", encoding="utf-8") as f:
         top = json.load(f)
-except FileNotFoundError:
-    top = []                    # pirmā reize - sākam ar tukšu sarakstu
+except (FileNotFoundError, json.JSONDecodeError):
+    top = []                    # pirmā reize vai tukšs fails - sākam ar tukšu sarakstu
 
-# 2. MAINĪT
+# 2. MAINĪT - pievieno, sakārto, atstāj TOP 5
 top.append({"vards": "Anna", "punkti": 120})
+top.sort(key=lambda x: x["punkti"], reverse=True)
+top = top[:5]
 
 # 3. RAKSTĪT - vienmēr VISU sarakstu, režīmā "w"
 with open("64_scores.json", "w", encoding="utf-8") as f:
@@ -357,9 +357,7 @@ with open("64_scores.json", "w", encoding="utf-8") as f:
 
 # JSON failam nedrīkst "pierakstīt klāt" ar "a" - tas sabojātu formātu.
 
-# Kārtošana pēc lauka
-top.sort(key=lambda x: x["punkti"], reverse=True)
-for i, ieraksts in enumerate(top[:5], 1):        # TOP 5
+for i, ieraksts in enumerate(top, 1):
     print(f"{i}. {ieraksts['vards']} - {ieraksts['punkti']}")</code></pre>
 <p class="cheat-note"><code>top[:5]</code> ar trim ierakstiem atgriež trīs - kļūdu tas nerada.</p>
 </div>

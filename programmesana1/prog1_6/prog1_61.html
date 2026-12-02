@@ -68,7 +68,7 @@
 </nav>
 </aside><main class="course-content" id="saturs"><p class="breadcrumb"><a href="/programmesana1/prog1_6/prog1_6main">6. tēma</a> / 6.1</p>
 <h1>6.1 Failu I/O</h1>
-<p class="lesson-goal"><b>Sasniedzamais rezultāts:</b> Piešķirt savai programmai "bezmirstību". Apgūsi, kā izmantot <b>Failu I/O (Input/Output)</b>, lai saglabātu informāciju (piemēram, spēles progresu vai rezultātu tabulas) cietajā diskā. Apskatīsim trīs galvenos formātus: <b>TXT, JSON</b> un <b>CSV</b>.</p>
+<p class="lesson-goal"><b>Sasniedzamais rezultāts:</b> Piešķirt savai programmai "bezmirstību". Apgūsi, kā izmantot <b>Failu I/O (Input/Output)</b>, lai saglabātu informāciju (piemēram, spēles progresu vai rezultātu tabulas) cietajā diskā. Šajā stundā strādāsi ar <b>TXT</b> un <b>JSON</b> failiem, bet <b>CSV</b> apgūsi nākamajā stundā.</p>
 <div class="lesson-meta">
 <a href="/sasnRez#prog1-o-2-4-14" title="Izmanto dažas datu struktūras (t. sk. viendimensijas un divdimensiju masīvus un teksta datnes) un gatavus algoritmus to apstrādei.">SR 2.4.14. Datu struktūras un gatavi algoritmi</a>
 <a href="/sasnRez#prog1-o-2-4-13" title="Lieto atbilstošas programmēšanas valodas konstrukcijas (t. sk. zarošanās un cikla priekšrakstus) un datu tipus, kā arī tām atbilstošas standarta bibliotēku biežāk lietotās funkcijas un/vai procedūras, un/vai metodes programmatūras izstrādē. Organizē datu ievadi, veicot to validāciju, un izvadi, organizējot to formatēšanu.">SR 2.4.13. Valodas konstrukcijas un datu tipi</a>
@@ -116,6 +116,7 @@
 <p class="task-number">1. uzdevums - </p><h2>Ieraksti un nolasi teksta failu</h2>
 <p>Beigās tava programma izveidos failu un pēc tam to nolasīs.</p>
 <ol class="step-list">
+<li><b>Izveido</b> savā projekta mapē failu <code>61.py</code>. Visi šīs stundas faili (<code>61_dati.txt</code>, <code>61_save.json</code>) parādīsies blakus tam.</li>
 <li><b>Ieraksti</b> <code class="language-python">with open("61_dati.txt", "w", encoding="utf-8") as f:</code>.</li>
 <li><b>Ieraksti</b> zem tā ar atkāpi <code class="language-python">f.write("Pirmā rinda\n")</code>.</li>
 <li><b>Palaid</b> un pārbaudi, vai mapē parādījās <code>61_dati.txt</code>.</li>
@@ -128,10 +129,10 @@
 <p class="task-number">2. uzdevums - </p><h2>Salīdzini režīmus w un a</h2>
 <p>Beigās tu zināsi, kurš režīms dzēš tavus datus.</p>
 <ol class="step-list">
-<li><b>Palaid</b> savu rakstīšanas kodu vēl divas reizes.</li>
+<li><b>Uzmini,</b> cik rindu būs failā, ja rakstīšanas kodu palaidīsi vēl divas reizes. Tad palaid to divas reizes.</li>
 <li><b>Atver</b> <code>61_dati.txt</code> un saskaiti rindas.</li>
-<li><b>Nomaini</b> režīmu no <code>"w"</code> uz <code>"a"</code>.</li>
-<li><b>Palaid</b> vēl divas reizes un saskaiti rindas vēlreiz.</li>
+<li><b>Nomaini</b> režīmu no <code>"w"</code> uz <code>"a"</code> un atkal uzmini, cik rindu būs pēc divām palaišanām.</li>
+<li><b>Palaid</b> vēl divas reizes, saskaiti rindas vēlreiz un salīdzini ar minējumu.</li>
 <li><b>Pieraksti</b>, kurā gadījumā rindas krājās un kurā ne.</li>
 <li><b>Mēģini</b> atvērt neesošu failu režīmā <code>"r"</code> un pieraksti kļūdas nosaukumu.</li>
 </ol>
@@ -142,13 +143,13 @@
 <ol class="step-list">
 <li><b>Ieraksti</b> pirmajā rindā <code class="language-python">import json</code>.</li>
 <li><b>Izveido</b> vārdnīcu ar atslēgām <code>vards</code>, <code>punkti</code> un sarakstu <code>materiali</code>.</li>
-<li><b>Saglabā</b> to ar <code class="language-python">json.dump(dati, f, indent=4)</code> failā <code>61_save.json</code>.</li>
-<li><b>Atver</b> <code>61_save.json</code> VS Code un apskati, kā tas izskatās.</li>
-<li><b>Nolasi</b> failu atpakaļ ar <code class="language-python">ielade = json.load(f)</code>.</li>
+<li><b>Atver</b> failu <code>61_save.json</code> ar <code class="language-python">with open(..., "w", encoding="utf-8") as f:</code> un saglabā vārdnīcu ar <code class="language-python">json.dump(dati, f, indent=4, ensure_ascii=False)</code>.</li>
+<li><b>Atver</b> <code>61_save.json</code> VS Code un apskati, kā tas izskatās. Pēc tam izdzēs <code>ensure_ascii=False</code>, palaid vēlreiz un paskaties, kas notika ar garumzīmēm. Tad ieliec <code>ensure_ascii=False</code> atpakaļ.</li>
+<li><b>Nolasi</b> failu atpakaļ: atver to režīmā <code>"r"</code> un ieraksti <code class="language-python">ielade = json.load(f)</code>.</li>
 <li><b>Izdrukā</b> <code class="language-python">ielade["punkti"]</code>.</li>
-<li><b>Pieraksti</b> vienu secinājumu: ko dara <code>indent=4</code>.</li>
+<li><b>Pieraksti</b> vienu secinājumu: ko dara <code>indent=4</code> un ko dara <code>ensure_ascii=False</code>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> <code>61_save.json</code> ir salasāms ar atkāpēm, un ielādētie punkti sakrīt ar sākotnējiem.</p>
+<p class="done-when"><b>Gatavs, kad:</b> <code>61_save.json</code> ir salasāms ar atkāpēm, garumzīmes tajā ir redzamas kā burti (nevis <code>ķ</code>), un ielādētie punkti sakrīt ar sākotnējiem.</p>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Nolasi failu pa rindām</summary>
 <p>Ja pamatdarbs ir gatavs, apstrādā katru rindu atsevišķi.</p>
@@ -164,9 +165,9 @@
 <h2>Biežākās kļūdas:</h2>
 <div class="logic-box">
 <blockquote>
-<b>1. <code class="language-python">encoding="utf-8"</code> trūkums:</b> Neaizmirsti šo parametru <code class="language-python">open()</code> funkcijā, citādi latviešu burti (ā, č, ē) failā pārvērtīsies par "ķeburiem".<br/>
+<b>1. <code class="language-python">encoding="utf-8"</code> trūkums:</b> Neaizmirsti šo parametru <code class="language-python">open()</code> funkcijā, citādi latviešu burti (ā, č, ē) failā pārvērtīsies par "ķeburiem". JSON failam pievieno arī <code class="language-python">ensure_ascii=False</code>, citādi <code>json.dump()</code> garumzīmes ieraksta kā kodus, piemēram <code>ķ</code>.<br/>
 <b>2. Write vs Append (w pret a):</b> Atceries, ka <code class="language-python">"w"</code> izdzēsīs visu Tavu faila vēsturi! Ja gribi tikai pievienot jaunu rindiņu, izmanto <code class="language-python">"a"</code>.<br/>
-<b>3. Aizmirsts <code class="language-python">import</code>:</b> Tu nevari izmantot <code class="language-python">json.dump()</code> vai <code class="language-python">csv.writer()</code>, ja faila pirmajā rindā nav veikts attiecīgais imports.
+<b>3. Aizmirsts <code class="language-python">import</code>:</b> Tu nevari izmantot <code class="language-python">json.dump()</code> vai <code class="language-python">csv.DictReader()</code>, ja faila pirmajā rindā nav veikts attiecīgais imports.
     </blockquote>
 </div>
 </section><section>
@@ -179,7 +180,8 @@ dati = {"vards": "Anna", "punkti": 100, "materiali": ["marķieris"]}
 # Datu saglabāšana diskā
 with open("61_save.json", "w", encoding="utf-8") as f:
     # indent=4 padara failu viegli lasāmu cilvēkiem
-    json.dump(dati, f, indent=4)
+    # ensure_ascii=False saglabā garumzīmes kā burtus
+    json.dump(dati, f, indent=4, ensure_ascii=False)
     print("Rezultāts saglabāts!")
 
 # Datu nolasīšana (ielādēšana)
