@@ -22,6 +22,15 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
   });
 });
 
+// Finished-work example frames: "Atjaunot" returns the example page to its first screen.
+document.querySelectorAll("[data-demo-reload]").forEach(function (button) {
+  button.hidden = false;
+  button.addEventListener("click", function () {
+    const frame = button.closest(".demo-browser").querySelector("iframe");
+    if (frame) frame.src = frame.getAttribute("src");
+  });
+});
+
 const taskSteps = Array.from(document.querySelectorAll(".lesson-task > .step-list > li"));
 if (taskSteps.length) {
   // Keep existing Datorika 9 marks when moving to the shared script.

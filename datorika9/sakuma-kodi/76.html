@@ -9,13 +9,10 @@ body { font-family: Arial, sans-serif; max-width: 760px; margin: 24px auto; padd
 h1 { color: #1e3a8a; }
 nav a { margin-right: 12px; }
 section { margin-top: 28px; padding-top: 4px; border-top: 2px solid #e2e8f0; }
-img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; }
+ol li { margin-bottom: 6px; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; }
 th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
 th { background-color: #e2e8f0; }
-#atgadinajums { background-color: #fef3c7; border: 2px solid #f59e0b; border-radius: 10px; padding: 8px 16px; }
-button { font: inherit; padding: 8px 14px; cursor: pointer; background-color: #245b91; color: #ffffff; border: 0; border-radius: 8px; }
-[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -31,28 +28,35 @@ button { font: inherit; padding: 8px 14px; cursor: pointer; background-color: #2
 
 <section id="tikls">
 <h2>Kā spēle nonāk pie tevis</h2>
-<!-- 1. UZDEVUMS: iekopē tikls_71.png šajā mapē un uzraksti 2–3 teikumus spēlētājam -->
-<img src="tikls_71.png" alt="Ceļš no spēlētāja datora līdz GitHub Pages serverim">
-<p>...</p>
+<!-- 1. UZDEVUMS: ieraksti savas spēles adresi un katram solim, ko dara šī ierīce -->
+<p>Spēles adrese: <b>https://lietotajs.github.io/datorika9-tema5/</b></p>
+<ol>
+<li><b>Tava ierīce (klients)</b> — ...</li>
+<li><b>Wi-Fi rūteris</b> — ...</li>
+<li><b>DNS serveris</b> — ...</li>
+<li><b>Interneta pakalpojumu sniedzējs un internets</b> — ...</li>
+<li><b>GitHub Pages serveris</b> — ...</li>
+</ol>
+<p>Kāpēc bez interneta spēle neatveras: ...</p>
 </section>
 
 <section id="veseliba">
 <h2>Veselīga spēlēšana</h2>
-<!-- 1. UZDEVUMS: vismaz četri padomi taviem spēlētājiem; pirmais ir paraugs -->
+<!-- 1. UZDEVUMS: vēl trīs padomi; pirmais ir paraugs -->
 <ul>
-<li>Ekrānu novieto roku stiepiena attālumā, tā augšmalu — acu augstumā.</li>
+<li>Ekrānu novieto roku stiepiena attālumā, tā augšmalu — acu augstumā, lai kakls nav saliekts.</li>
 <li>...</li>
 <li>...</li>
 <li>...</li>
 </ul>
 <h3>Kā pamanīt, ka spēlē par daudz</h3>
-<!-- 1. UZDEVUMS: trīs pazīmes un kā iestatīt ierīces lietošanas laika ierobežojumu -->
+<!-- 1. UZDEVUMS: trīs pazīmes un kā iestatīt laika ierobežojumu -->
 <ul>
 <li>...</li>
 <li>...</li>
 <li>...</li>
 </ul>
-<p>Ierobežojumu var iestatīt: ...</p>
+<p>Laika ierobežojumu var iestatīt: ...</p>
 <h3>Kur meklēt palīdzību</h3>
 <ul>
 <li>Pastāsti vecākiem, klases audzinātājam vai skolas psihologam.</li>
@@ -63,7 +67,7 @@ button { font: inherit; padding: 8px 14px; cursor: pointer; background-color: #2
 
 <section id="drosiba">
 <h2>Drošība un privātums</h2>
-<!-- 1. UZDEVUMS: uzraksti, kādus datus spēle vāc, un vismaz trīs draudus ar padomu -->
+<!-- 1. UZDEVUMS: kādus datus spēle vāc, un trīs draudi ar padomu -->
 <p>Šī spēle ...</p>
 <table>
 <thead><tr><th>Drauds</th><th>Ko darīt</th></tr></thead>
@@ -77,37 +81,8 @@ button { font: inherit; padding: 8px 14px; cursor: pointer; background-color: #2
 
 <section id="partraukums">
 <h2>Pārtraukuma atgādinājums</h2>
-<p>Spēlē ir atgādinājums: pēc <span id="minutesTeksta"></span> min spēlēšanas spēle apstājas un aicina ieturēt pārtraukumu. Šajā lapā ir tas pats atgādinājums — izmēģini to.</p>
-<p id="lapasLaiks"></p>
-<div id="atgadinajums" hidden>
-<p><b>Laiks pārtraukumam!</b> Piecelies, izstaipies un 20 sekundes paskaties tālumā.</p>
-<button id="aizvert">Labi</button>
-</div>
+<!-- 2. UZDEVUMS: kad atgādinājums spēlē darbojas, apraksti to -->
+<p>...</p>
 </section>
-
-<script>
-// === PĀRTRAUKUMA ATGĀDINĀJUMS ŠAJĀ LAPĀ ===
-// 2. UZDEVUMS: pārbaudei 1, pēc tam 30 (tāpat kā spēlē)
-const partraukumsPecMinutem = 1;
-let lapasSekundes = 0;
-let laikaTaimeris = null;
-
-function skaititLaiku() {
-  lapasSekundes = lapasSekundes + 1;
-  document.getElementById("lapasLaiks").textContent = "Šajā lapā tu esi " + lapasSekundes + " s.";
-  if (lapasSekundes === partraukumsPecMinutem * 60) {
-    document.getElementById("atgadinajums").hidden = false;
-  }
-}
-function aizvert() {
-  document.getElementById("atgadinajums").hidden = true;
-  lapasSekundes = 0;
-}
-
-document.getElementById("minutesTeksta").textContent = partraukumsPecMinutem;
-document.getElementById("aizvert").addEventListener("click", aizvert);
-// Taimeri sāk tikai vienu reizi — divi taimeri skaitītu laiku divreiz ātrāk.
-if (laikaTaimeris === null) { laikaTaimeris = setInterval(skaititLaiku, 1000); }
-</script>
 </body>
 </html>
