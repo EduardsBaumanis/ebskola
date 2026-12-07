@@ -9,8 +9,8 @@ if (duelForm) {
   const restart = document.getElementById("duel-terminal-restart");
   const prompts = [
     "Ievadi varoņa vārdu:",
-    "Uzbrukuma spēks:",
-    "Veiksmes koeficients:"
+    "Uzbrukuma spēks (vesels skaitlis, piem., 7):",
+    "Veiksmes koeficients (piem., 1.5):"
   ];
   let step = 0;
   let name = "";
@@ -48,14 +48,18 @@ if (duelForm) {
     }
 
     if (step === 1 && !/^[+-]?\d+$/.test(answer)) {
-      addLine("Uzbrukuma spēkam jābūt veselam skaitlim.", "duel-terminal-error");
+      addLine(prompts[step] + " " + answer);
+      addLine("ValueError: invalid literal for int() with base 10: '" + answer + "'", "duel-terminal-error");
+      addLine("# Īstā programma te apstātos. Piemērs ļauj ievadīt vēlreiz.", "duel-terminal-note");
       input.value = "";
       input.focus();
       return;
     }
 
-    if (step === 2 && !Number.isFinite(Number(answer))) {
-      addLine("Veiksmes koeficientam jābūt skaitlim.", "duel-terminal-error");
+    if (step === 2 && !/^[+-]?(\d+\.?\d*|\.\d+)$/.test(answer)) {
+      addLine(prompts[step] + " " + answer);
+      addLine("ValueError: could not convert string to float: '" + answer + "'", "duel-terminal-error");
+      addLine("# Īstā programma te apstātos. Piemērs ļauj ievadīt vēlreiz.", "duel-terminal-note");
       input.value = "";
       input.focus();
       return;
@@ -69,8 +73,12 @@ if (duelForm) {
       power = Number(answer);
     } else {
       luck = Number(answer);
-      const points = power ** 2 * luck;
+      const base = power ** 2;
+      const points = base * luck;
+      const stars = Math.floor(base / 10);
+      const rest = ((base % 10) + 10) % 10;
       addLine(name + " duelī iegūst " + points.toFixed(1) + " punktus!", "duel-terminal-result");
+      addLine("Zvaigznes: " + stars + ", pāri palikuši " + rest + " pamata punkti.", "duel-terminal-result");
       duelForm.hidden = true;
       restart.hidden = false;
       return;

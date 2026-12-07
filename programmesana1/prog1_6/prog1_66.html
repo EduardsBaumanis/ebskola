@@ -36,6 +36,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-python.min.js"></script>
 <script defer src="../../lesson.js"></script>
+<script defer src="prog1_66.js"></script>
 </head>
 <body class="page-reference course-lesson has-sidebar">
 <a class="skip-link" href="#saturs">Uz mācību saturu</a><header class="topbar">
@@ -67,204 +68,402 @@
 </nav>
 </aside><main class="course-content" id="saturs"><p class="breadcrumb"><a href="/programmesana1/prog1_6/prog1_6main">6. tēma</a> / 6.6</p>
 <h1>6.6 Noslēguma projekts: Quiz spēle ar Highscore</h1>
-<p class="lesson-goal"><b>Sasniedzamais rezultāts:</b> Apvienot 6. tēmā apgūto failu lasīšanu, rakstīšanu, JSON un CSV apstrādi vienkāršā Quiz spēlē ar saglabātiem labākajiem rezultātiem.</p>
+<p class="lesson-goal"><b>Sasniedzamais rezultāts:</b> Šajā darbā tu patstāvīgi uzrakstīsi viktorīnu <code>66.py</code>, kas jautājumus nolasa no CSV faila, skaita punktus un labākos 5 rezultātus saglabā JSON failā, lai tie paliktu arī pēc programmas aizvēršanas.</p>
 <div class="lesson-meta">
 <a href="/sasnRez#prog1-o-2-4-14" title="Izmanto dažas datu struktūras (t. sk. viendimensijas un divdimensiju masīvus un teksta datnes) un gatavus algoritmus to apstrādei.">SR 2.4.14. Datu struktūras un gatavi algoritmi</a>
 <a href="/sasnRez#prog1-o-2-4-13" title="Lieto atbilstošas programmēšanas valodas konstrukcijas (t. sk. zarošanās un cikla priekšrakstus) un datu tipus, kā arī tām atbilstošas standarta bibliotēku biežāk lietotās funkcijas un/vai procedūras, un/vai metodes programmatūras izstrādē. Organizē datu ievadi, veicot to validāciju, un izvadi, organizējot to formatēšanu.">SR 2.4.13. Valodas konstrukcijas un datu tipi</a>
+<a href="/sasnRez#prog1-o-2-4-9" title="Lieto vienu versiju pārvaldības rīku programmatūras risinājuma izstrādes procesā.">SR 2.4.9. Versiju pārvaldības rīks</a>
 </div>
+<p class="project-note">Tēmas noslēguma darbs · 80 minūtes · strādā patstāvīgi</p>
+<p>Šajā darbā izmanto 6. tēmā apgūto: <code>with open</code>, CSV ar <code>csv.DictReader</code>, datu tīrīšanu ar <code>strip</code>, JSON ar <code>json.load</code> un <code>json.dump</code>, <code>FileNotFoundError</code> un TOP 5 kārtošanu. Pirms sāc, izspēlē <a href="#piemers">gatavā darba piemēru</a> un apskati <a href="#vertesana">vērtēšanas tabulu</a>.</p>
 <section id="teorija">
-<h2>Teorija: dati atrodas ārpus koda</h2>
+<h2>Teorija ar piemēriem</h2>
 <p class="start-test" id="atkartojuma-tests"><a class="btn primary start-test-btn" href="/programmesana1/prog1_6/testi/prog1_66_test">Sākt testu →</a></p>
-<div class="logic-box">
-<p>Programma sākumā nolasa jautājumus no <code>66_jautajumi.json</code> faila — katrā ierakstā ir jautājuma teksts, atbilžu varianti un pareizās atbildes indekss. Spēlētājs ievada savu vārdu un atbild uz 5 nejauši izvēlētiem jautājumiem. Pēc spēles rezultāts (vārds, punkti) tiek pievienots <code>66_highscore.csv</code> failam. Visbeidzot tiek izvadīts TOP 5 spēlētāju saraksts.</p>
+<div class="logic-box" id="kas-jaizveido">
+<h3>Kas jāizveido?</h3>
+<p>Krātuvē <code>programmesana-pamatkurss</code> ir mapes <code>uzdevumi</code> un <code>dati</code> (<a href="/programmesana1/prog1_1/prog1_14">1.4</a>). Kods un dati ir atsevišķi:</p>
+<div class="table-scroll" role="region" aria-label="Darba faili" tabindex="0"><table>
+<thead><tr><th>Fails</th><th>Kas to izveido</th><th>Kas tajā ir</th><th>Stunda</th></tr></thead>
+<tbody>
+<tr><td><code>dati/jautajumi_66.csv</code></td><td>tu</td><td>5 jautājumi: teksts, trīs varianti un pareizās atbildes burts.</td><td><a href="/programmesana1/prog1_6/prog1_62">6.2</a></td></tr>
+<tr><td><code>uzdevumi/66.py</code></td><td>tu</td><td>5 funkcijas un viktorīnas gaita.</td><td><a href="/programmesana1/prog1_6/prog1_61">6.1</a>–<a href="/programmesana1/prog1_6/prog1_64">6.4</a></td></tr>
+<tr><td><code>dati/rezultati_66.json</code></td><td>programma</td><td>TOP 5 spēlētāji ar punktiem. Rodas pēc pirmās spēles.</td><td><a href="/programmesana1/prog1_6/prog1_64">6.4</a></td></tr>
+</tbody>
+</table></div>
+<p>Programmas funkcijas: <code>ielasit_jautajumus(cels)</code>, <code>uzdot_jautajumus(jautajumi)</code>, <code>ielasit_rezultatus(cels)</code>, <code>saglabat_rezultatus(cels, rezultati)</code> un <code>pec_punktiem(ieraksts)</code>.</p>
 </div>
+<div class="logic-box" id="celi">
+<h3>Kur Python meklē failu?</h3>
+<p>Ceļš <code>dati/jautajumi_66.csv</code> ir <b>relatīvs</b>: to skaita no mapes, kurā atrodas terminālis (<a href="/programmesana1/prog1_1/prog1_14">1.4</a>). VS Code poga <b>Run</b> palaiž programmu no krātuves saknes, tāpēc ceļš sākas ar <code>dati/</code>, nevis <code>../dati/</code>. Ja terminālis ir mapē <code>uzdevumi</code>, Python failu neatrod:</p>
+<pre><code class="language-none">FileNotFoundError: [Errno 2] No such file or directory: 'dati/jautajumi_66.csv'</code></pre>
+<p>Tad aizver termināli ar miskastes ikonu un nospied <b>Run</b> vēlreiz: jaunais terminālis atveras saknē.</p>
+</div>
+<div class="logic-box" id="csv-un-json">
+<h3>CSV iekšā, JSON ārā</h3>
+<p><code>csv.DictReader</code> katru CSV rindu pārvērš vārdnīcā, kuras atslēgas ir pirmās rindas vārdi (<a href="/programmesana1/prog1_6/prog1_62">6.2</a>). Visas vērtības ir <b>teksts</b>:</p>
 <div class="code-example">
-<pre><code class="language-python">with open("66_highscore.csv", "a", encoding="utf-8") as fails:
-    fails.write(f"{vards},{punkti}\n")
-
-with open("66_jautajumi.json", "r", encoding="utf-8") as fails:
-    jautajumi = json.load(fails)</code></pre>
-<div class="result">Iepriekš apgūts: failu režīmi, with open, JSON un CSV rindas.</div>
+<pre><code class="language-python">jautajumi = ielasit_jautajumus("dati/jautajumi_66.csv")
+print(jautajumi[0])</code></pre>
+<div class="result">{'jautajums': 'Cik ir 7 * 8?', 'a': '54', 'b': '56', 'c': '64', 'pareiza': 'b'}</div>
 </div>
-<details class="course-help"><summary>Pašpārbaude: ar kādu režīmu pievieno rezultātu CSV failam?</summary><p>Ar „a” (append) — tas pievieno rindu faila beigās, neizdzēšot iepriekšējos ierakstus.</p></details>
-</section><section>
-<h2>Darba uzdevuma gaita</h2>
-<div class="logic-box">
-<h3>1. solis: Datu ielāde no JSON (1. līmenis)</h3>
-<ol>
-<li>Failā <code>66_jautajumi.json</code> <b>izveido</b> vismaz 10 jautājumus formātā:
-<pre><code class="language-python">[
-  {"teksts": "Cik ir 2+2?", "varianti": ["3","4","5"], "pareizais": 1},
-  ...
-]</code></pre></li>
-<li>Failā <code class="language-python">66.py</code> (vai modulī <code class="language-python">data_66.py</code>) <b>izveido</b> funkciju <code class="language-python">ielade_jautajumus()</code>, kas atver JSON ar <code class="language-python">with open()</code> un atgriež sarakstu.</li>
-<li><b>Pārbaudi</b>, ka <code class="language-python">print(ielade_jautajumus())</code> izdrukā jautājumus.</li>
-</ol>
+<p>Rezultātus glabā JSON ar <b>nolasi → pievieno → sakārto → saglabā</b> ciklu (<a href="/programmesana1/prog1_6/prog1_64">6.4</a>). Pirmajā spēlē faila vēl nav, tāpēc <code>except FileNotFoundError</code> atgriež tukšu sarakstu:</p>
+<pre><code class="language-python">rezultati = ielasit_rezultatus("dati/rezultati_66.json")   # [] pirmajā reizē
+rezultati.append({"vards": vards, "punkti": punkti})
+rezultati.sort(key=pec_punktiem, reverse=True)             # lielākie punkti pirmie
+rezultati = rezultati[:5]                                  # tikai TOP 5
+saglabat_rezultatus("dati/rezultati_66.json", rezultati)</code></pre>
+<details class="course-help"><summary>Pašpārbaude: kāpēc <code>json.dump</code> raksta <code>ensure_ascii=False</code>?</summary><p>Bez tā vārds <code>Jānis</code> failā izskatās kā <code>"Jānis"</code>. Ar <code>ensure_ascii=False</code> garumzīmes paliek kā burti (<a href="/programmesana1/prog1_6/prog1_61">6.1</a>).</p></details>
 </div>
-<div class="logic-box">
-<h3>2. solis: Spēles cikls (2. līmenis)</h3>
-<ol>
-<li>Failā <code class="language-python">66.py</code> (vai modulī <code class="language-python">spele_66.py</code>) <b>izveido</b> funkciju <code class="language-python">spele_quiz(jautajumi, vards)</code>.</li>
-<li>Ar <code class="language-python">random.sample(jautajumi, 5)</code> <b>izvēlies</b> 5 nejaušus jautājumus.</li>
-<li>Ar <code class="language-python">for</code> ciklu <b>rādi</b> katru jautājumu, ievāc atbildi un palielini punktus, ja atbilde pareiza.</li>
-<li>Funkcija atgriež iegūtos punktus.</li>
-</ol>
+</section>
+<section class="duel-game" id="piemers" aria-labelledby="quiz-game-title">
+<p>Šis ir gatavā darba <b>piemērs</b>. Ieraksti vārdu un atbildi ar <code>a</code>, <code>b</code> vai <code>c</code>. Failā jau ir divi agrāki rezultāti. Spēlē divreiz ar dažādiem vārdiem: otrajā reizē TOP 5 atceras pirmo spēli.</p>
+<div class="duel-terminal">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><h2 id="quiz-game-title">Terminal — Viktorīna ar rezultātu tabulu</h2></div>
+<div class="duel-terminal-body">
+<p class="duel-terminal-command"><span>PS ...\programmesana-pamatkurss&gt;</span> python uzdevumi/66.py</p>
+<div class="duel-terminal-output terminal-scroll" id="quiz-terminal-output" aria-live="polite"></div>
+<form class="duel-terminal-form" id="quiz-terminal-form">
+<span aria-hidden="true">&gt;</span>
+<label for="quiz-terminal-input" id="quiz-terminal-prompt">Tavs vārds:</label>
+<input id="quiz-terminal-input" type="text" maxlength="24" autocomplete="off">
+<button type="submit">Enter</button>
+</form>
+<button class="duel-terminal-restart" id="quiz-terminal-restart" type="button" hidden>Palaist vēlreiz</button>
 </div>
-<div class="logic-box">
-<h3>3. solis: Highscore saglabāšana CSV (3. līmenis)</h3>
-<ol>
-<li>Failā <code class="language-python">66.py</code> (vai modulī <code class="language-python">highscore_66.py</code>) <b>izveido</b> <code class="language-python">saglaba(vards, punkti)</code>, kas pievieno rindu <code>66_highscore.csv</code> failam (mode <code>"a"</code>).</li>
-<li><b>Izveido</b> <code class="language-python">paradi_top()</code>, kas nolasa CSV, sakārto pēc punktiem dilstošā secībā un izvada TOP 5.</li>
-<li>Failā <code>66.py</code> <b>savieno</b> visu: ielādē jautājumus, palaiž spēli, saglabā rezultātu, parāda TOP 5.</li>
-<li><b>Pievieno</b> <code>README.md</code> ar palaišanas instrukciju un JSON formāta aprakstu.</li>
-<li>GitHub vēsturē ir vismaz 4 saturīgi <i>commit</i>.</li>
-</ol>
 </div>
-</section><section>
-<h2>Praktiskie uzdevumi</h2>
-
-
-
-
-</section><section class="logic-box lesson-task" id="uzdevums-1">
-<p class="task-number">1. uzdevums - </p><h2>Ielādē jautājumus no JSON</h2>
-<p>Beigās tavi jautājumi dzīvos ārpus koda, atsevišķā failā.</p>
+</section>
+<section class="logic-box lesson-task" id="uzdevums-1">
+<p class="task-number">1. uzdevums · ~25 min</p><h2>Izveido jautājumu failu un nolasi to</h2>
+<p>Beigās jautājumi dzīvos CSV failā mapē <code>dati</code>, un programma tos nolasīs kā vārdnīcu sarakstu.</p>
 <ol class="step-list">
-<li><b>Izveido</b> failu <code>66_jautajumi.json</code> ar sarakstu no 10 vārdnīcām (formātu skaties sadaļā "Darba uzdevuma gaita", 1. solis).</li>
-<li><b>Ieraksti</b> katrā vārdnīcā atslēgas <code>teksts</code>, <code>varianti</code> un <code>pareizais</code>. <code>pareizais</code> ir pareizā varianta indekss sarakstā, skaitot no 0.</li>
-<li><b>Uzraksti</b> failā <code>66.py</code> funkciju <code class="language-python">def ielade_jautajumus(fails="66_jautajumi.json"):</code>.</li>
-<li><b>Atgriez</b> tajā <code class="language-python">json.load(f)</code> rezultātu.</li>
-<li><b>Izsauc</b> funkciju un izdrukā <code class="language-python">print(f"Ielādēti {len(jautajumi)} jautājumi.")</code>.</li>
-<li><b>Palaid</b> un pārbaudi, ka izdrukājas skaitlis 10.</li>
-<li><b>Veic</b> commit ar ziņu <code>Pievieno jautajumus JSON faila</code>.</li>
+<li><b>Atver krātuvi:</b> GitHub Desktop nospied <b>Fetch origin</b> (ja parādās <b>Pull origin</b>, nospied arī to), tad <b>Repository → Open in Visual Studio Code</b>.</li>
+<li><b>Izveido jautājumu failu:</b> VS Code ar peles labo pogu uz mapes <code>dati</code> izvēlies <b>New File</b>, ieraksti <code>jautajumi_66.csv</code> un ielīmē:
+<pre><code class="language-none">jautajums,a,b,c,pareiza
+Cik ir 7 * 8?,54,56,64,b
+Kura funkcija nolasa JSON failu?,json.load,json.dump,print,a
+Kurš datu tips ir 3.14?,int,float,str,b
+Cik baitu ir vienā kibibaitā (KiB)?,100,1000,1024,c
+Kurš režīms pievieno rindu faila beigās?,w,r,a,c</code></pre>
+Komats atdala kolonnas, tāpēc pašā tekstā komatu nav.</li>
+<li><b>Izveido programmu</b> mapē <code>uzdevumi</code> failu <code>66.py</code> ar savu vārdu un datumu:
+<pre><code class="language-python">"""
+Viktorīna ar rezultātu tabulu.
+Autors: Vārds Uzvārds, 2026-12-07
+Mērķis: jautājumi no CSV faila, TOP 5 rezultāti JSON failā.
+"""
+import csv
+import json
+
+
+def ielasit_jautajumus(cels):
+    """Nolasa jautājumus no CSV faila un atgriež vārdnīcu sarakstu."""
+    jautajumi = []
+    with open(cels, "r", encoding="utf-8") as fails:
+        for rinda in csv.DictReader(fails):
+            # Notīra pareizo atbildi, lai " B" un "b" būtu vienādi
+            rinda["pareiza"] = rinda["pareiza"].strip().lower()
+            jautajumi.append(rinda)
+    return jautajumi</code></pre>
+</li>
+<li><b>Pievieno pagaidu pārbaudi</b> faila beigās, pēc divām tukšām rindām:
+<pre><code class="language-python">jautajumi = ielasit_jautajumus("dati/jautajumi_66.csv")
+print(len(jautajumi))
+print(jautajumi[0])</code></pre>
+</li>
+<li><b>Palaid</b> ar <b>Run</b>. Jābūt:
+<pre><code class="language-none">5
+{'jautajums': 'Cik ir 7 * 8?', 'a': '54', 'b': '56', 'c': '64', 'pareiza': 'b'}</code></pre>
+</li>
+<li><b>Fiksē un nosūti:</b> GitHub Desktop laukā <b>Summary</b> ieraksti <code>Pievieno jautājumu CSV un nolasīšanu</code>, nospied <b>Commit to main</b> un <b>Push origin</b>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> programma izdrukā <code>Ielādēti 10 jautājumi.</code> un neizmet kļūdu par formātu.</p>
-</section><section class="logic-box lesson-task" id="uzdevums-2">
-<p class="task-number">2. uzdevums - </p><h2>Uzraksti spēles ciklu ar punktiem</h2>
-<p>Beigās spēlētājs atbildēs uz jautājumiem un redzēs savu rezultātu.</p>
-<ol class="step-list">
-<li><b>Nolasi</b> spēlētāja vārdu ar <code>input()</code>.</li>
-<li><b>Izvēlies</b> 5 nejaušus jautājumus ar <code class="language-python">random.sample(jautajumi, 5)</code>. Faila sākumā vajag <code class="language-python">import random</code>.</li>
-<li><b>Uzraksti</b> ciklu, kas izdrukā jautājuma tekstu un variantus, numurētus no 1 (piemēram, ar <code class="language-python">enumerate(j["varianti"], 1)</code>).</li>
-<li><b>Nolasi</b> atbildi kā skaitli un atņem 1: <code class="language-python">atbilde = int(input("Atbilde: ")) - 1</code>. Spēlētājs numurē no 1, bet <code>pareizais</code> skaitās no 0. Tad salīdzini <code class="language-python">atbilde == j["pareizais"]</code>.</li>
-<li><b>Palielini</b> punktus par vienu pēc katras pareizas atbildes.</li>
-<li><b>Izdrukā</b> beigās kopējos punktus ar f-string.</li>
-<li><b>Palaid</b> un izspēlē vienu pilnu spēli. Vienreiz apzināti atbildi uz visiem pareizi un pārbaudi, ka iegūsti 5 punktus.</li>
-<li><b>Veic</b> commit ar ziņu <code>Pievieno speles ciklu</code>.</li>
-</ol>
-<p class="done-when"><b>Gatavs, kad:</b> spēle uzdod 5 jautājumus, beigās parāda punktus no 0 līdz 5, un visas pareizās atbildes dod 5 punktus.</p>
+<p class="done-when"><b>Gatavs, kad:</b> programma izdrukā <code>5</code> un pirmā jautājuma vārdnīcu tieši kā augstāk.</p>
 <details class="course-help"><summary>Iestrēgi?</summary>
 <ul>
-<li><b>Punkti vienmēr ir 0.</b> <code>input()</code> atgriež tekstu, piemēram <code>"2"</code>, bet <code>pareizais</code> ir skaitlis, un <code>"2" == 1</code> nekad nav patiess. Pārvērt atbildi ar <code>int()</code> un atņem 1 (4. solis).</li>
-<li><b>Punktus dod par blakus esošo variantu.</b> Aizmirsts <code>- 1</code>: tu numurē no 1, bet saraksta indeksi sākas no 0.</li>
-<li><b><code>ValueError: Sample larger than population</code>.</b> Failā ir mazāk par 5 jautājumiem.</li>
+<li><b>2. solis: nav mapes <code>dati</code>.</b> Izveido to krātuves saknē (blakus <code>uzdevumi</code>): <b>New Folder</b>, nosaukums <code>dati</code>.</li>
+<li><b>5. solis: <code>FileNotFoundError: ... 'dati/jautajumi_66.csv'</code>.</b> Terminālis nav krātuves saknē, vai fails nosaukts citādi. Skaties <a href="#celi">„Kur Python meklē failu?”</a>.</li>
+<li><b>5. solis: <code>KeyError: 'jautajums'</code>.</b> CSV pirmajā rindā kolonnas nosaukums atšķiras. Jābūt tieši <code>jautajums,a,b,c,pareiza</code>.</li>
+<li><b>5. solis: skaitlis nav 5.</b> CSV beigās ir tukšas rindas vai jautājums aizņem divas rindas. Katram jautājumam jābūt vienā rindā.</li>
 </ul>
 </details>
-</section><section class="logic-box lesson-task" id="uzdevums-3">
-<p class="task-number">3. uzdevums - </p><h2>Saglabā rezultātu CSV un parādi TOP 5</h2>
-<p>Beigās rezultāti saglabāsies starp spēlēm.</p>
+</section>
+<section class="logic-box lesson-task" id="uzdevums-2">
+<p class="task-number">2. uzdevums · ~25 min</p><h2>Uzdod jautājumus un skaiti punktus</h2>
+<p>Beigās viktorīna uzdos visus jautājumus, pateiks, vai atbilde pareiza, un saskaitīs punktus.</p>
 <ol class="step-list">
-<li><b>Pievieno</b> rezultātu ar <code class="language-python">fails.write(f"{vards},{punkti}\n")</code> režīmā <code>"a"</code>.</li>
-<li><b>Palaid</b> spēli trīs reizes ar dažādiem vārdiem.</li>
-<li><b>Atver</b> <code>66_highscore.csv</code> un pārbaudi, ka ir trīs rindas.</li>
-<li><b>Nolasi</b> failu atpakaļ un sadali katru rindu ar <code class="language-python">rinda.strip().split(",")</code>.</li>
-<li><b>Sakārto</b> rezultātus pēc punktiem dilstoši.</li>
-<li><b>Izdrukā</b> TOP 5 ar numerāciju.</li>
-<li><b>Veic</b> commit ar ziņu <code>Pievieno highscore saglabasanu</code>.</li>
-<li><b>Pievieno</b> <code>README.md</code> ar palaišanas instrukciju un JSON formāta aprakstu un veic commit ar ziņu <code>Pievieno README</code>.</li>
-<li><b>Nospied</b> Push origin un iesniedz saiti.</li>
+<li><b>Pievieno funkciju</b> zem <code>ielasit_jautajumus</code> (pēc divām tukšām rindām) un aizpildi <code>___</code> ar vārdnīcas atslēgu:
+<pre><code class="language-python">def uzdot_jautajumus(jautajumi):
+    """Uzdod visus jautājumus un atgriež pareizo atbilžu skaitu."""
+    punkti = 0
+    for nr, j in enumerate(jautajumi, 1):
+        print(f"{nr}. {j['jautajums']}")
+        print(f"   a) {j['a']}   b) {j['b']}   c) {j['c']}")
+        atbilde = input("Tava atbilde (a/b/c): ").strip().lower()
+        if atbilde == j["___"]:
+            print("Pareizi!")
+            punkti += 1
+        else:
+            print(f"Nepareizi. Pareizā atbilde: {j['pareiza']}")
+    return punkti</code></pre>
+</li>
+<li><b>Nomaini pārbaudi:</b> izdzēs trīs pagaidu rindas faila beigās un to vietā ieraksti:
+<pre><code class="language-python"># Viktorīna
+jautajumi = ielasit_jautajumus("dati/jautajumi_66.csv")
+print(f"Ielādēti {len(jautajumi)} jautājumi.")
+vards = input("Tavs vārds: ").strip()
+punkti = uzdot_jautajumus(jautajumi)
+print(f"{vards}, tev ir {punkti} no {len(jautajumi)} punktiem.")</code></pre>
+</li>
+<li><b>Atbildi visu pareizi:</b> palaid, ievadi vārdu <code>Anna</code> un atbildes <code> B </code> (lielais burts ar atstarpēm), <code>a</code>, <code>b</code>, <code>c</code>, <code>c</code>. Sākums un beigas:
+<pre><code class="language-none">Ielādēti 5 jautājumi.
+Tavs vārds: Anna
+1. Cik ir 7 * 8?
+   a) 54   b) 56   c) 64
+Tava atbilde (a/b/c):  B
+Pareizi!
+...
+Anna, tev ir 5 no 5 punktiem.</code></pre>
+</li>
+<li><b>Atbildi visu ar <code>a</code>:</b> palaid vēlreiz ar vārdu <code>Jānis</code>. Pie 1. jautājuma jābūt <code>Nepareizi. Pareizā atbilde: b</code>, un beigās <code>Jānis, tev ir 1 no 5 punktiem.</code></li>
+<li><b>Fiksē un nosūti:</b> <b>Summary</b> <code>Pievieno jautājumu uzdošanu</code>, <b>Commit to main</b>, <b>Push origin</b>.</li>
 </ol>
-<p>Modularitātes kritērijā vērtējumam 7-8 kods jāsadala vismaz 3 moduļos (piemēram, <code>data_66.py</code>, <code>spele_66.py</code>, <code>highscore_66.py</code>), ko <code>66.py</code> importē, tāpat kā 4. tēmā.</p>
-<p class="done-when"><b>Gatavs, kad:</b> pēc trim spēlēm CSV ir trīs rindas, un TOP saraksts sākas ar labāko rezultātu.</p>
-</section><details class="course-help extra-task">
-<summary>Papildu uzdevums - Pievieno kategorijas</summary>
-<p>Ja pamatdarbs ir gatavs, ļauj spēlētājam izvēlēties jautājumu tēmu.</p>
-<ol class="step-list">
-<li><b>Pievieno</b> katram jautājumam atslēgu <code>kategorija</code>.</li>
-<li><b>Izdrukā</b> spēles sākumā pieejamās kategorijas.</li>
-<li><b>Nolasi</b> spēlētāja izvēli.</li>
-<li><b>Atlasi</b> tikai tos jautājumus, kas atbilst izvēlei.</li>
-<li><b>Pārbaudi</b>, ka spēle strādā arī tad, ja kategorijā ir mazāk par 5 jautājumiem.</li>
-</ol>
-<p class="done-when"><b>Gatavs, kad:</b> spēle uzdod tikai izvēlētās kategorijas jautājumus un nesalūzt, ja to ir maz.</p>
-</details><section>
-<h2>Biežākās kļūdas (un kā tās labot)</h2>
+<p class="done-when"><b>Gatavs, kad:</b> pareizās atbildes dod 5 no 5 (arī ar <code> B </code>), un visas <code>a</code> dod 1 no 5.</p>
+<details class="course-help"><summary>Iestrēgi?</summary>
 <ul>
-<li><b>CSV katru reizi pārrakstās:</b> rezultātu saglabāšanai izmanto režīmu <code>"a"</code>, nevis <code>"w"</code>.</li>
-<li><b>JSON nelasās:</b> pārbaudi komatus starp ierakstiem un pēdiņas ap tekstiem.</li>
-<li><b>TOP 5 kārto nepareizi:</b> pārvērt punktus par <code>int</code>, pirms salīdzini.</li>
-<li><b>Jautājumi ir cietkodēti:</b> pārvieto tos uz <code>66_jautajumi.json</code>, lai kods un dati būtu atdalīti.</li>
+<li><b>1. solis: ko rakstīt <code>___</code> vietā?</b> <code>pareiza</code>: tā ir CSV kolonna ar pareizās atbildes burtu.</li>
+<li><b>3. solis: <code> B </code> skaitās nepareizi.</b> Ievades rindas beigās trūkst <code>.strip().lower()</code>.</li>
+<li><b>3. solis: punkti vienmēr 0.</b> <code>return punkti</code> ir cikla iekšā (ar atkāpi) vai trūkst <code>punkti += 1</code>.</li>
 </ul>
-</section><section>
-<h2>Vērtēšanas kritēriji</h2>
-<div aria-label="Tabula" class="table-scroll" role="region" tabindex="0"><table>
+</details>
+</section>
+<section class="logic-box lesson-task" id="uzdevums-3">
+<p class="task-number">3. uzdevums · ~25 min</p><h2>Saglabā TOP 5 JSON failā un iesniedz</h2>
+<p>Beigās programma atcerēsies labākos rezultātus starp palaišanām, un darbs būs GitHub.</p>
+<ol class="step-list">
+<li><b>Pievieno trīs funkcijas</b> zem <code>uzdot_jautajumus</code> (starp funkcijām divas tukšas rindas):
+<pre><code class="language-python">def ielasit_rezultatus(cels):
+    """Nolasa rezultātus no JSON. Ja faila nav, atgriež tukšu sarakstu."""
+    try:
+        with open(cels, "r", encoding="utf-8") as fails:
+            return json.load(fails)
+    except FileNotFoundError:
+        return []
+
+
+def saglabat_rezultatus(cels, rezultati):
+    """Saglabā rezultātu sarakstu JSON failā."""
+    with open(cels, "w", encoding="utf-8") as fails:
+        json.dump(rezultati, fails, indent=4, ensure_ascii=False)
+
+
+def pec_punktiem(ieraksts):
+    """Kārtošanas atslēga: ieraksta punkti."""
+    return ieraksts["punkti"]</code></pre>
+</li>
+<li><b>Pievieno rezultātu tabulu</b> faila pašās beigās, pēc tukšas rindas, un aizpildi <code>___</code>:
+<pre><code class="language-python"># Rezultātu tabula: nolasa, pievieno, sakārto, saglabā TOP 5
+rezultati = ielasit_rezultatus("dati/rezultati_66.json")
+rezultati.append({"vards": vards, "punkti": punkti})
+rezultati.sort(key=pec_punktiem, reverse=___)
+rezultati = rezultati[:5]
+saglabat_rezultatus("dati/rezultati_66.json", rezultati)
+
+print("TOP 5:")
+for vieta, ieraksts in enumerate(rezultati, 1):
+    print(f"{vieta}. {ieraksts['vards']} - {ieraksts['punkti']}")</code></pre>
+</li>
+<li><b>Pirmā spēle:</b> palaid kā <code>Anna</code> un atbildi visu pareizi. Beigās <code>TOP 5:</code> un <code>1. Anna - 5</code>, un mapē <code>dati</code> parādās <code>rezultati_66.json</code>.</li>
+<li><b>Otrā spēle:</b> palaid kā <code>Jānis</code> un atbildi visu ar <code>a</code>. Beigās:
+<pre><code class="language-none">Jānis, tev ir 1 no 5 punktiem.
+TOP 5:
+1. Anna - 5
+2. Jānis - 1</code></pre>
+Atver <code>dati/rezultati_66.json</code>: tajā ir abi ieraksti, un <code>Jānis</code> ir ar garumzīmi.</li>
+<li><b>Pārbaudi <code>FileNotFoundError</code>:</b> VS Code izdzēs <code>dati/rezultati_66.json</code> (peles labā poga → <b>Delete</b>) un palaid vēlreiz. Programma neapstājas, TOP 5 ir tikai šī spēle, un fails rodas no jauna.</li>
+<li><b>Pārbaudi stilu:</b> apraksts <code>"""</code> faila sākumā; katrai funkcijai apraksta rinda; starp funkcijām divas tukšas rindas; nav pagaidu rindu.</li>
+<li><b>Fiksē un nosūti:</b> GitHub Desktop redzēsi arī <code>dati/rezultati_66.json</code>; atstāj to atzīmētu. <b>Summary</b> <code>Pievieno TOP 5 rezultātus JSON</code>, <b>Commit to main</b>, <b>Push origin</b>.</li>
+<li><b>Pārbaudi pārlūkā:</b> <b>Repository → View on GitHub</b>: mapē <code>uzdevumi</code> ir <code>66.py</code>, mapē <code>dati</code> ir <code>jautajumi_66.csv</code> un <code>rezultati_66.json</code>.</li>
+<li><b>Salīdzini</b> darbu ar <a href="#vertesana">vērtēšanas tabulu</a>, izlabo, ja kaut kas trūkst, un <b>iesniedz</b> krātuves saiti (<code>https://github.com/…/programmesana-pamatkurss</code>) skolotāja norādītajā vietā.</li>
+</ol>
+<p class="done-when"><b>Gatavs, kad:</b> otrajā spēlē TOP 5 atceras pirmo, izdzēsts JSON fails neaptur programmu, un GitHub ir visi trīs faili.</p>
+<details class="course-help"><summary>Iestrēgi?</summary>
+<ul>
+<li><b>2. solis: ko rakstīt <code>___</code> vietā?</b> <code>True</code>: lielākie punkti pirmie.</li>
+<li><b>4. solis: TOP 5 rāda tikai pēdējo spēli.</b> Rezultāti netiek nolasīti pirms <code>append</code>, vai <code>ielasit_rezultatus</code> nolasa citu failu nekā <code>saglabat_rezultatus</code> raksta. Abiem jābūt <code>"dati/rezultati_66.json"</code>.</li>
+<li><b>4. solis: failā redzams <code>"Jānis"</code>.</b> <code>json.dump</code> trūkst <code>ensure_ascii=False</code>.</li>
+<li><b>5. solis: <code>FileNotFoundError</code> par <code>rezultati_66.json</code>.</b> <code>with open(...)</code> nav <code>try:</code> iekšā, vai pēc <code>except</code> trūkst <code>FileNotFoundError</code>.</li>
+</ul>
+</details>
+<div class="submission">
+<h3>Iesniedz darbu</h3>
+<p>Iesniedz <b>krātuves saiti</b>. Pirms iesniegšanas pārbaudi:</p>
+<ul class="assessment-checks">
+<li>GitHub ir <code>uzdevumi/66.py</code>, <code>dati/jautajumi_66.csv</code> un <code>dati/rezultati_66.json</code>.</li>
+<li>Jautājumi nav ierakstīti kodā: programma tos nolasa no CSV.</li>
+<li>Pareizas atbildes dod 5 no 5, arī ar lielo burtu un atstarpēm.</li>
+<li>TOP 5 atceras agrākas spēles, un izdzēsts JSON fails programmu neaptur.</li>
+<li>Šodien ir vismaz 2 commit ar skaidrām ziņām, un pēdējais ir nosūtīts ar <b>Push origin</b>.</li>
+</ul>
+<p>Skolotājs vērtē iesniegto darbu pēc <a href="#vertesana">vērtēšanas tabulas</a>. Papildu uzdevums atzīmi neietekmē.</p>
+</div>
+</section>
+<section class="lesson-wrapup" id="stundas-beigas">
+<h2>Stundas beigās</h2>
+<p>Pārliecinies, ka nekas nav palicis tikai tavā datorā.</p>
+<ol class="step-list">
+<li><b>Saglabā visus failus:</b> VS Code izvēlies <b>File → Save All</b>.</li>
+<li><b>Apskati izmaiņas:</b> pārslēdzies uz GitHub Desktop. Ja zem <b>Changes</b> ir faili, laukā <b>Summary</b> ieraksti <code>Saglabā viktorīnu</code> un nospied <b>Commit to main</b>.</li>
+<li><b>Nosūti:</b> ja augšējā joslā ir <b>Push origin</b>, nospied to.</li>
+</ol>
+<p class="done-when"><b>Gatavs, kad:</b> GitHub Desktop raksta <b>No local changes</b> (nav nenosūtītu izmaiņu), un augšējā joslā ir poga <b>Fetch origin</b>, nevis <b>Push origin</b>.</p>
+</section>
+<section id="vertesana" aria-labelledby="vertesanas-virsraksts">
+<h2 id="vertesanas-virsraksts">Vērtēšanas kritēriji (SLA)</h2>
+<p>Vērtē tikai šajā nodarbībā izveidoto noslēguma darbu: <code>uzdevumi/66.py</code>, abus failus mapē <code>dati</code> un GitHub vēsturi. Katrā no četrām rindām skolotājs izvēlas vienu līmeni un balli tā robežās.</p>
+<p><b>Kā veidojas atzīme:</b> četru rindu ballu vidējais, noapaļots līdz veselam skaitlim. Piemērs: 8 + 7 + 9 + 6 = 30; 30 : 4 = 7,5 → <b>atzīme 8</b>.</p>
+<p>Lai iegūtu 9–10, vispirms jāizpilda viss, kas aprakstīts līmenī “Apguvis”. Šaurā ekrānā tabulu ritini horizontāli.</p>
+<div class="table-scroll" role="region" aria-labelledby="vertesanas-virsraksts" tabindex="0">
+<table class="assessment-rubric">
+<caption>6. tēmas noslēguma darbs — Viktorīna ar rezultātu tabulu</caption>
 <thead>
 <tr>
-<th>Kritērijs</th>
-<th class="level-header">Sācis (1-3)</th>
-<th class="level-header">Turpina (4-6)</th>
-<th class="level-header">Apguvis (7-8)</th>
-<th class="level-header">Padziļināti (9-10)</th>
+<th scope="col">Kritērijs</th>
+<th scope="col" class="level-header">Sācis apgūt (1–3)</th>
+<th scope="col" class="level-header">Turpina apgūt (4–6)</th>
+<th scope="col" class="level-header">Apguvis (7–8)</th>
+<th scope="col" class="level-header">Apguvis padziļināti (9–10)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><b>JSON ielāde</b></td>
-<td>Jautājumi ievietoti tieši kodā.</td>
-<td>JSON tiek nolasīts, bet bez kļūdu pārbaudes.</td>
-<td>Lieto <code class="language-python">with open()</code> un kods darbojas ar dažādiem JSON failiem.</td>
-<td>Pievienota validācija (try/except), ja JSON formāts kļūdains.</td>
+<th scope="row">CSV jautājumi<br><small><a href="#uzdevums-1">1. uzdevums</a> · <a href="#csv-un-json">Teorija</a></small></th>
+<td>Jautājumi ir ierakstīti kodā, vai CSV netiek nolasīts.</td>
+<td>CSV tiek nolasīts, bet fails nav mapē <code>dati</code>, nav <code>with open</code>, vai pārbaude nedod 5 un norādīto vārdnīcu.</td>
+<td><code>dati/jautajumi_66.csv</code> ar galveni un 5 jautājumiem; <code>ielasit_jautajumus</code> ar <code>with open</code> un <code>csv.DictReader</code> atgriež vārdnīcu sarakstu; <code>pareiza</code> notīrīta ar <code>strip</code> un <code>lower</code>.</td>
+<td>Izpildīts “Apguvis”. CSV ir vismaz 8 jautājumi, no tiem vismaz 3 paša izdomāti, un programma strādā bez koda izmaiņām.</td>
 </tr>
 <tr>
-<td><b>Spēles cikls</b></td>
-<td>Cikls neizpildās vai izraisa kļūdu.</td>
-<td>Cikls strādā, bet punktu skaitīšanā ir kļūda.</td>
-<td>Cikls korekti rāda jautājumus un skaita punktus.</td>
-<td>Pievienots laika ierobežojums vai bonusa punkti.</td>
+<th scope="row">Viktorīnas gaita<br><small><a href="#uzdevums-2">2. uzdevums</a></small></th>
+<td>Jautājumi netiek uzdoti, vai punkti netiek skaitīti.</td>
+<td>Jautājumi tiek uzdoti, bet <code> B </code> skaitās nepareizi, punkti ir kļūdaini, vai pēc nepareizas atbildes netiek parādīta pareizā.</td>
+<td><code>uzdot_jautajumus</code> ar <code>for</code> un <code>enumerate</code>; atbilde notīrīta; „Pareizi!” vai pareizā atbilde; funkcija atgriež punktus; 5 no 5 un 1 no 5 pārbaudes sakrīt.</td>
+<td>Izpildīts “Apguvis”. Atbilde, kas nav <code>a</code>, <code>b</code> vai <code>c</code>, netiek vērtēta: programma prasa vēlreiz (<code>while</code> un <code>in</code>).</td>
 </tr>
 <tr>
-<td><b>CSV pastāvība</b></td>
-<td>Rezultāts netiek saglabāts.</td>
-<td>Rezultāts tiek pārrakstīts katru reizi.</td>
-<td>Rezultāts tiek pievienots, TOP 5 tiek pareizi sakārtots.</td>
-<td>Veikta papildu analīze (vidējais punktu skaits, statistika).</td>
+<th scope="row">JSON rezultāti<br><small><a href="#uzdevums-3">3. uzdevums</a> · <a href="#csv-un-json">Teorija</a></small></th>
+<td>Rezultāti netiek saglabāti.</td>
+<td>Rezultāts tiek saglabāts, bet katra spēle pārraksta iepriekšējās, TOP 5 nav sakārtots, vai bez JSON faila programma apstājas.</td>
+<td>Nolasīšana ar <code>try</code>/<code>except FileNotFoundError</code>; <code>append</code>; <code>sort(key=pec_punktiem, reverse=True)</code>; <code>[:5]</code>; <code>json.dump</code> ar <code>indent</code> un <code>ensure_ascii=False</code>; TOP 5 izdrukāts ar vietām.</td>
+<td>Izpildīts “Apguvis”. Pēc TOP 5 izdrukāts saglabāto rezultātu vidējais ar vienu ciparu aiz komata, piemēram <code>Vidēji: 3.0</code> (<a href="/programmesana1/prog1_6/prog1_65">6.5</a>).</td>
 </tr>
 <tr>
-<td><b>Modularitāte un Git</b></td>
-<td>Viens fails, viens commit.</td>
-<td>Vairāki faili, bet imports nepilnīgs.</td>
-<td>Sadalīts 3+ moduļos, PEP 8, 4+ commit.</td>
-<td>Profesionāls README, type hints, izvērsta Git vēsture.</td>
+<th scope="row">Koda stils un Git<br><small><a href="#uzdevums-1">1.</a>–<a href="#uzdevums-3">3. uzdevums</a></small></th>
+<td>Nav neviena šodienas commit, vai nav iesniegta saite.</td>
+<td>Ir commit, bet nav <b>Push origin</b>, ziņas neskaidras (<code>update</code>), trūkst failu GitHub vai apraksta <code>"""</code>.</td>
+<td>GitHub ir visi trīs faili; vismaz 2 šodienas commit ar skaidrām ziņām; apraksts ar vārdu un datumu; katrai funkcijai apraksta rinda; divas tukšas rindas starp funkcijām; <i>snake_case</i>.</td>
+<td>Izpildīts “Apguvis”. Katram uzdevumam savs commit (vismaz 3), un vismaz divi komentāri saka iemeslu („…, lai …”), nevis atkārto kodu.</td>
 </tr>
 </tbody>
-</table></div>
-</section><section>
-<h2>Pašpārbaudes saraksts</h2>
-<ul>
-<li>Programma startē, palaižot tikai <code class="language-python">66.py</code>.</li>
-<li>Jautājumi tiek ielādēti no <code>66_jautajumi.json</code> faila, nevis cietkodēti.</li>
-<li>Pēc spēles rezultāts tiek pievienots <code>66_highscore.csv</code> (nevis pārrakstīts).</li>
-<li>TOP 5 saraksts tiek izvadīts pareizā sakārtotā secībā.</li>
-<li>Programma nesalūzt, ja CSV vai JSON fails ir tukšs.</li>
-<li>GitHub vēsturē ir vismaz 4 saturīgi <i>commit</i> ar skaidriem ziņojumiem.</li>
-</ul>
-</section><section>
-<h2>Koda piemērs: JSON ielāde</h2>
-<div class="code-example">
-<pre><code class="language-python">import json
-
-def ielade_jautajumus(fails="66_jautajumi.json"):
-    """Nolasa jautājumus no JSON faila un atgriež sarakstu."""
-    with open(fails, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-jautajumi = ielade_jautajumus()
-print(f"Ielādēti {len(jautajumi)} jautājumi.")</code></pre>
-<div class="result">
-            Ielādēti 10 jautājumi.
-        </div>
+</table>
 </div>
-</section><nav aria-label="Nodarbību navigācija" class="stundas-navigacija">
+</section>
+<details class="course-help extra-task">
+<summary>Papildu uzdevums: jautājumi jauktā secībā</summary>
+<p>Sāc, kad 3. uzdevums ir gatavs un iesniegts. Papildu uzdevums nav obligāts un atzīmi neietekmē.</p>
+<ol class="step-list">
+<li><b>Pievieno</b> faila sākumā <code>import random</code>.</li>
+<li><b>Sajauc</b> jautājumus pēc ielādes: <code>random.shuffle(jautajumi)</code> (<a href="/programmesana1/prog1_5/prog1_56">5.6</a>).</li>
+<li><b>Palaid</b> divreiz: jautājumu secība mainās, bet numurēšana joprojām sākas ar <code>1.</code></li>
+</ol>
+<p class="done-when"><b>Gatavs, kad:</b> katrā palaišanā jautājumi ir citā secībā, un punkti joprojām skaitās pareizi.</p>
+</details>
+<details class="course-help">
+<summary>Parādīt pilnu risinājumu</summary>
+<p>Šis ir viens pareizs <code>uzdevumi/66.py</code>. Tavā jābūt tavam vārdam un datumam. Fails <code>dati/jautajumi_66.csv</code> ir 1. uzdevuma 2. solī.</p>
+<pre><code class="language-python">"""
+Viktorīna ar rezultātu tabulu.
+Autors: Jānis Programmētājs, 2026-12-07
+Mērķis: jautājumi no CSV faila, TOP 5 rezultāti JSON failā.
+"""
+import csv
+import json
+
+
+def ielasit_jautajumus(cels):
+    """Nolasa jautājumus no CSV faila un atgriež vārdnīcu sarakstu."""
+    jautajumi = []
+    with open(cels, "r", encoding="utf-8") as fails:
+        for rinda in csv.DictReader(fails):
+            # Notīra pareizo atbildi, lai " B" un "b" būtu vienādi
+            rinda["pareiza"] = rinda["pareiza"].strip().lower()
+            jautajumi.append(rinda)
+    return jautajumi
+
+
+def uzdot_jautajumus(jautajumi):
+    """Uzdod visus jautājumus un atgriež pareizo atbilžu skaitu."""
+    punkti = 0
+    for nr, j in enumerate(jautajumi, 1):
+        print(f"{nr}. {j['jautajums']}")
+        print(f"   a) {j['a']}   b) {j['b']}   c) {j['c']}")
+        atbilde = input("Tava atbilde (a/b/c): ").strip().lower()
+        if atbilde == j["pareiza"]:
+            print("Pareizi!")
+            punkti += 1
+        else:
+            print(f"Nepareizi. Pareizā atbilde: {j['pareiza']}")
+    return punkti
+
+
+def ielasit_rezultatus(cels):
+    """Nolasa rezultātus no JSON. Ja faila nav, atgriež tukšu sarakstu."""
+    try:
+        with open(cels, "r", encoding="utf-8") as fails:
+            return json.load(fails)
+    except FileNotFoundError:
+        return []
+
+
+def saglabat_rezultatus(cels, rezultati):
+    """Saglabā rezultātu sarakstu JSON failā."""
+    with open(cels, "w", encoding="utf-8") as fails:
+        json.dump(rezultati, fails, indent=4, ensure_ascii=False)
+
+
+def pec_punktiem(ieraksts):
+    """Kārtošanas atslēga: ieraksta punkti."""
+    return ieraksts["punkti"]
+
+
+# Viktorīna
+jautajumi = ielasit_jautajumus("dati/jautajumi_66.csv")
+print(f"Ielādēti {len(jautajumi)} jautājumi.")
+vards = input("Tavs vārds: ").strip()
+punkti = uzdot_jautajumus(jautajumi)
+print(f"{vards}, tev ir {punkti} no {len(jautajumi)} punktiem.")
+
+# Rezultātu tabula: nolasa, pievieno, sakārto, saglabā TOP 5
+rezultati = ielasit_rezultatus("dati/rezultati_66.json")
+rezultati.append({"vards": vards, "punkti": punkti})
+rezultati.sort(key=pec_punktiem, reverse=True)
+rezultati = rezultati[:5]
+saglabat_rezultatus("dati/rezultati_66.json", rezultati)
+
+print("TOP 5:")
+for vieta, ieraksts in enumerate(rezultati, 1):
+    print(f"{vieta}. {ieraksts['vards']} - {ieraksts['punkti']}")</code></pre>
+<p><code>dati/rezultati_66.json</code> pēc spēlēm „Anna” un „Jānis”:</p>
+<pre><code class="language-none">[
+    {
+        "vards": "Anna",
+        "punkti": 5
+    },
+    {
+        "vards": "Jānis",
+        "punkti": 1
+    }
+]</code></pre>
+</details>
+<nav aria-label="Nodarbību navigācija" class="stundas-navigacija">
 <a class="nav-btn" href="/programmesana1/prog1_6/prog1_65">⬅ Iepriekšējā stunda</a>
 <a class="nav-btn" href="/programmesana1/prog1_6/prog1_6main">Tēmas apkopojums ➡</a>
 </nav></main>

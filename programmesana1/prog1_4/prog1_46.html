@@ -36,6 +36,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-python.min.js"></script>
 <script defer src="../../lesson.js"></script>
+<script defer src="prog1_46.js"></script>
 </head>
 <body class="page-reference course-lesson has-sidebar">
 <a class="skip-link" href="#saturs">Uz mācību saturu</a><header class="topbar">
@@ -67,163 +68,355 @@
 </nav>
 </aside><main class="course-content" id="saturs"><p class="breadcrumb"><a href="/programmesana1/prog1_4/prog1_4main">4. tēma</a> / 4.6</p>
 <h1>4.6 Noslēguma projekts: Skaitļu minētājs</h1>
-<p class="lesson-goal"><b>Sasniedzamais rezultāts:</b> Apvienot visas 4. tēmā apgūtās prasmes — funkcijas, parametrus, <code>return</code>, mainīgo tvērumu un moduļus — pilnvērtīgā termināļa skaitļu minēšanas spēlē.</p>
+<p class="lesson-goal"><b>Sasniedzamais rezultāts:</b> Šajā darbā tu patstāvīgi uzrakstīsi spēli „Skaitļu minētājs”, kas sadalīta divos failos: modulī <code>spele_46.py</code> ir funkcijas, bet <code>46.py</code> tās importē, palaiž spēli un parāda rezultātu.</p>
 <div class="lesson-meta">
 <a href="/sasnRez#prog1-o-2-4-15" title="Skaidro ar piemēriem jēdzienus funkcija, procedūra, klase, objekts, metode, lauks (atribūts) un notikums.">SR 2.4.15. Funkcija, klase, objekts, metode</a>
 <a href="/sasnRez#prog1-o-2-4-13" title="Lieto atbilstošas programmēšanas valodas konstrukcijas (t. sk. zarošanās un cikla priekšrakstus) un datu tipus, kā arī tām atbilstošas standarta bibliotēku biežāk lietotās funkcijas un/vai procedūras, un/vai metodes programmatūras izstrādē. Organizē datu ievadi, veicot to validāciju, un izvadi, organizējot to formatēšanu.">SR 2.4.13. Valodas konstrukcijas un datu tipi</a>
 <a href="/sasnRez#prog1-o-2-4-8" title="Veido programmu, izmantojot vienu doto veidu tās pieraksta strukturēšanā un komentāru veidošanā, kā arī ievērojot izvēlētās programmēšanas valodas sintaksi.">SR 2.4.8. Koda strukturēšana un komentāri</a>
+<a href="/sasnRez#prog1-o-2-4-9" title="Lieto vienu versiju pārvaldības rīku programmatūras risinājuma izstrādes procesā.">SR 2.4.9. Versiju pārvaldības rīks</a>
 </div>
+<p class="project-note">Tēmas noslēguma darbs · 80 minūtes · strādā patstāvīgi</p>
+<p>Šajā darbā izmanto visu 4. tēmā apgūto: funkcijas ar parametriem, <code>return</code>, moduli un <code>from … import</code>, lokālos mainīgos un vārdnīcu. Pirms sāc, izspēlē <a href="#piemers">gatavā darba piemēru</a> un apskati <a href="#vertesana">vērtēšanas tabulu</a>.</p>
 <section id="teorija">
-<h2>Teorija: funkcijas sadala spēli pārbaudāmās daļās</h2>
+<h2>Teorija ar piemēriem</h2>
 <p class="start-test" id="atkartojuma-tests"><a class="btn primary start-test-btn" href="/programmesana1/prog1_4/testi/prog1_46_test">Sākt testu →</a></p>
-<div class="logic-box">
-<p>Dators izvēlas nejaušu skaitli no 1 līdz 100. Spēlētājs mēģina to uzminēt, ievadot skaitli terminālī. Pēc katra mēģinājuma spēle dod mājienu — vai patiesais skaitlis ir lielāks vai mazāks. Spēle beidzas, kad spēlētājs uzmin skaitli vai kad mēģinājumi izbeigušies (10 mēģinājumi). Beigās tiek parādīts mēģinājumu skaits.</p>
+<div class="logic-box" id="kas-jaizveido">
+<h3>Kas jāizveido?</h3>
+<p>Krātuvē <code>programmesana-pamatkurss</code>, mapē <code>uzdevumi</code>, divi faili. Moduļa nosaukumā stundas numurs ir beigās (<code>spele_46.py</code>), jo nosaukums, ar ko importē, nedrīkst sākties ar ciparu (<a href="/programmesana1/prog1_4/prog1_43">4.3</a>).</p>
+<div class="table-scroll" role="region" aria-label="Faili un funkcijas" tabindex="0"><table>
+<thead><tr><th>Fails</th><th>Kas tajā ir</th><th>Ko dara</th><th>Stunda</th></tr></thead>
+<tbody>
+<tr><td rowspan="3"><code>spele_46.py</code></td><td><code>izveido_skaitli()</code></td><td>Atgriež nejaušu skaitli no 1 līdz 100.</td><td><a href="/programmesana1/prog1_4/prog1_42">4.2</a></td></tr>
+<tr><td><code>salidzina(minetais, patiesais)</code></td><td>Atgriež mājienu: <code>"par mazu"</code>, <code>"par lielu"</code> vai <code>"trāpīts"</code>.</td><td><a href="/programmesana1/prog1_4/prog1_41">4.1</a>, <a href="/programmesana1/prog1_4/prog1_42">4.2</a></td></tr>
+<tr><td><code>spele(patiesais, limits)</code></td><td>Ļauj minēt, līdz uzmini vai beidzas mēģinājumi. Atgriež vārdnīcu ar rezultātu.</td><td><a href="/programmesana1/prog1_4/prog1_44">4.4</a>, <a href="/programmesana1/prog1_4/prog1_45">4.5</a></td></tr>
+<tr><td><code>46.py</code></td><td>imports, palaišana un rezultāta izdruka</td><td>Importē funkcijas, palaiž spēli un no vārdnīcas izdrukā rezultātu.</td><td><a href="/programmesana1/prog1_4/prog1_43">4.3</a></td></tr>
+</tbody>
+</table></div>
+<p>Palaid vienmēr <code>46.py</code>: atver to VS Code un nospied <b>Run</b>. Modulis <code>spele_46.py</code> pats neko nedara, tas tikai glabā funkcijas.</p>
 </div>
+<div class="logic-box" id="funkcijas">
+<h3>Funkcijas: parametri iekšā, return ārā</h3>
+<p><code>salidzina()</code> neko nelasa no tastatūras un neko nedrukā. Tā saņem divus skaitļus un <b>atgriež</b> mājienu, tāpēc to var pārbaudīt vienā rindā:</p>
 <div class="code-example">
-<pre><code class="language-python">def salidzina(minetais, patiesais):
-    if minetais &lt; patiesais:
+<pre><code class="language-python">print(salidzina(5, 10))
+print(salidzina(15, 10))
+print(salidzina(10, 10))</code></pre>
+<div class="result">par mazu<br>par lielu<br>trāpīts</div>
+</div>
+<p>Tāpat <code>spele()</code> skaitli nesaņem no <code>random</code> pati, bet kā <b>parametru</b> <code>patiesais</code>. Spēlē to padod <code>izveido_skaitli()</code>, bet pārbaudē tu vari padot zināmu skaitli: <code>spele(37, 3)</code> nozīmē „skaitlis ir 37, ir 3 mēģinājumi”.</p>
+<details class="course-help"><summary>Pašpārbaude: ko izdrukās <code>print(salidzina(5, 10))</code>, ja funkcijā <code>return "par mazu"</code> vietā būtu <code>print("par mazu")</code>?</summary><p>Divas rindas: <code>par mazu</code> (to izdrukā funkcija) un <code>None</code> (to atgriež funkcija bez <code>return</code>). Spēle tad nevarētu pārbaudīt, vai atbilde ir <code>"trāpīts"</code>.</p></details>
+</div>
+<div class="logic-box" id="vardnica">
+<h3>Vārdnīca kā atbilde un lokālie mainīgie</h3>
+<p>Spēles beigās <code>46.py</code> jāzina trīs lietas: vai uzminēts, cik mēģinājumu, kāds bija skaitlis. <code>return</code> var atgriezt vienu vērtību, tāpēc <code>spele()</code> atgriež <b>vārdnīcu</b> (<a href="/programmesana1/prog1_4/prog1_44">4.4</a>):</p>
+<pre><code class="language-python">return {"uzminets": True, "megi": megi, "skaitlis": patiesais}</code></pre>
+<p><code>46.py</code> to saglabā mainīgajā un lasa pēc atslēgām: <code>rezultats["megi"]</code>. Mainīgais <code>megi</code> ir <b>lokāls</b>: tas dzīvo tikai funkcijā <code>spele()</code>. Ja <code>46.py</code> raksta <code>print(megi)</code>, Python atbild:</p>
+<pre><code class="language-none">NameError: name 'megi' is not defined</code></pre>
+<details class="course-help"><summary>Pašpārbaude: kāpēc f-virknē raksta <code>rezultats['megi']</code> ar vienpēdiņām?</summary><p>Jo visa f-virkne jau ir dubultpēdiņās <code>f"..."</code>. Jaunākās Python versijās (3.12 un vēlāk) der arī dubultpēdiņas, bet vienpēdiņas strādā visās versijās, tāpat kā 4.4 stundā.</p></details>
+</div>
+</section>
+<section class="duel-game" id="piemers" aria-labelledby="guess-game-title">
+<p>Šis ir gatavā darba <b>piemērs</b>. Spēlē tāpat kā īstajā programmā. Ātrākais ceļš: sāc ar <code>50</code> un katru reizi min vidū starp robežām. Izmēģini arī <code>abc</code>.</p>
+<div class="duel-terminal">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><h2 id="guess-game-title">Terminal — Skaitļu minētājs</h2></div>
+<div class="duel-terminal-body">
+<p class="duel-terminal-command"><span>PS ...\programmesana-pamatkurss&gt;</span> python uzdevumi/46.py</p>
+<div class="duel-terminal-output" id="guess-terminal-output" aria-live="polite"></div>
+<form class="duel-terminal-form" id="guess-terminal-form">
+<span aria-hidden="true">&gt;</span>
+<label for="guess-terminal-input">Min skaitli (1-100):</label>
+<input id="guess-terminal-input" type="text" inputmode="numeric" maxlength="12" autocomplete="off">
+<button type="submit">Enter</button>
+</form>
+<button class="duel-terminal-restart" id="guess-terminal-restart" type="button" hidden>Sākt no jauna</button>
+</div>
+</div>
+</section>
+<section class="logic-box lesson-task" id="uzdevums-1">
+<p class="task-number">1. uzdevums · ~25 min</p><h2>Uzraksti moduli ar salidzina()</h2>
+<p>Beigās modulis <code>spele_46.py</code> izvēlēsies skaitli un pateiks, vai minējums ir par mazu, par lielu vai trāpīts.</p>
+<ol class="step-list">
+<li><b>Atver krātuvi:</b> GitHub Desktop nospied <b>Fetch origin</b> (ja parādās <b>Pull origin</b>, nospied arī to), tad <b>Repository → Open in Visual Studio Code</b>.</li>
+<li><b>Izveido divus failus:</b> VS Code ar peles labo pogu uz mapes <code>uzdevumi</code> izvēlies <b>New File</b> un ieraksti <code>spele_46.py</code>. Tāpat izveido <code>46.py</code>.</li>
+<li><b>Ieraksti moduli</b> failā <code>spele_46.py</code> ar savu vārdu un datumu, un aizpildi <code>___</code> ar <code>&lt;</code> vai <code>&gt;</code>:
+<pre><code class="language-python">"""
+Skaitļu minētāja funkcijas. Šo moduli importē 46.py.
+Autors: Vārds Uzvārds, 2026-12-07
+"""
+import random
+
+
+def izveido_skaitli():
+    """Atgriež nejaušu skaitli no 1 līdz 100."""
+    return random.randint(1, 100)
+
+
+def salidzina(minetais, patiesais):
+    """Atgriež mājienu: par mazu, par lielu vai trāpīts."""
+    if minetais ___ patiesais:
         return "par mazu"
-    if minetais &gt; patiesais:
+    if minetais ___ patiesais:
         return "par lielu"
     return "trāpīts"</code></pre>
-<div class="result">Funkcija saņem datus, atgriež rezultātu un nelasa ievadi pati.</div>
-</div>
-<p>4.5 stundā <code>viens_meginajums()</code> gan nolasīja ievadi, gan salīdzināja. Šeit tie ir divi atsevišķi darbi: <code>salidzina()</code> var pārbaudīt ar <code>salidzina(5, 10)</code>, neko neievadot no tastatūras, bet ievadi nolasa <code>spele()</code>.</p>
-<p><b>Padziļinātam līmenim:</b> <i>Type hints (Tipu norādes)</i> pasaka, kāda tipa dati funkcijā ienāk un kāds iznāk. Python tos nepārbauda, bet tie palīdz lasītājam un VS Code: <code class="language-python">def salidzina(minetais: int, patiesais: int) -&gt; str:</code></p>
-<details class="course-help"><summary>Pašpārbaude: kāpēc salidzina() izmanto return, nevis print?</summary><p>Jo mājienu vajag nodot tālāk spēles ciklam, kur to var saglabāt un pārbaudīt. print() tikai parādītu tekstu, bet neatdotu vērtību.</p></details>
-</section><section id="darba-gaita">
-<h2>Darba uzdevuma gaita</h2>
-<div class="logic-box">
-<h3>1. solis: Funkciju projektēšana (1. līmenis)</h3>
-<ol>
-<li><b>Izveido</b> vienā mapē failus <code class="language-python">spele_46.py</code> (visas spēles funkcijas) un <code class="language-python">46.py</code> (palaiž spēli).</li>
-<li><b>Definē</b> funkciju <code class="language-python">izveido_skaitli()</code>, kas ar <code class="language-python">random.randint(1, 100)</code> izveido un <b>atgriež</b> nejaušu skaitli.</li>
-<li><b>Definē</b> funkciju <code class="language-python">salidzina(minetais, patiesais)</code>, kas atgriež teksta mājienu — <code>"par lielu"</code>, <code>"par mazu"</code> vai <code>"trāpīts"</code>.</li>
-<li><b>Definē</b> galveno funkciju <code class="language-python">spele()</code>, kas izsauc abas iepriekšējās funkcijas un izvada mājienu.</li>
+Starp funkcijām ir <b>divas</b> tukšas rindas (PEP 8).</li>
+<li><b>Ieraksti pārbaudi</b> failā <code>46.py</code>:
+<pre><code class="language-python">from spele_46 import izveido_skaitli, salidzina
+
+print(salidzina(5, 10))
+print(salidzina(15, 10))
+print(salidzina(10, 10))
+print(izveido_skaitli())</code></pre>
+</li>
+<li><b>Uzmini un palaid:</b> vispirms pats izdomā, ko izdrukās pirmās trīs rindas. Tad, kad atvērts <code>46.py</code>, nospied <b>Run</b>. Jābūt:
+<pre><code class="language-none">par mazu
+par lielu
+trāpīts</code></pre>
+Ceturtā rinda ir nejaušs skaitlis no 1 līdz 100: palaid vēlreiz, un tas mainīsies.</li>
+<li><b>Fiksē un nosūti:</b> GitHub Desktop laukā <b>Summary</b> ieraksti <code>Pievieno moduli ar salidzina</code>, nospied <b>Commit to main</b> un <b>Push origin</b>.</li>
 </ol>
-</div>
-<div class="logic-box">
-<h3>2. solis: Cikls un mēģinājumu skaits (2. līmenis)</h3>
-<ol>
-<li>Spēles funkcijā <b>pievieno</b> <code class="language-python">while</code> ciklu, kas atkārtojas, līdz spēlētājs uzmin skaitli vai sasniegts 10 mēģinājumu limits.</li>
-<li><b>Saglabā</b> mēģinājumu skaitu lokālā mainīgajā <code class="language-python">megi</code>, kuru palielini katrā cikla iterācijā.</li>
-<li>Pēc spēles beigām <b>izvadi</b> rezultātu: cik mēģinājumos uzminēts vai paziņojumu, ka mēģinājumi izbeigušies.</li>
-<li><b>Pārbaudi</b>, vai kods strādā ar dažādām spēlētāja stratēģijām (visi par lielu, visi par mazu, jaukti).</li>
-</ol>
-</div>
-<div class="logic-box">
-<h3>3. solis: Modularitāte un PEP 8 (3. līmenis)</h3>
-<ol>
-<li><b>Pārbaudi</b>, ka visas funkcijas ir failā <code class="language-python">spele_46.py</code>, nevis <code class="language-python">46.py</code>.</li>
-<li>Failā <code class="language-python">46.py</code> <b>izmanto</b> <code class="language-python">from spele_46 import spele</code> un izsauc <code class="language-python">spele()</code>.</li>
-<li><b>Pievieno</b> katrai funkcijai īsu <i>docstring</i>, kas paskaidro tās mērķi.</li>
-<li><b>Pārbaudi</b> kodu pret <b>PEP 8</b>: atstarpes, mainīgo nosaukumi <i>snake_case</i>, atkāpes 4 atstarpes.</li>
-<li><b>Saglabā</b> darbu GitHub ar vismaz 3 jēgpilniem <i>commit</i> ziņojumiem.</li>
-</ol>
-</div>
-</section><section class="logic-box lesson-task" id="uzdevums-1">
-<p class="task-number">1. uzdevums - </p><h2>Uzraksti spēles funkcijas modulī</h2>
-<p>Beigās modulis <code>spele_46.py</code> izvēlēsies skaitli un pateiks, vai minējums ir par lielu, par mazu vai trāpīts.</p>
-<ol class="step-list">
-<li><b>Izveido</b> savā krātuvē vienā mapē failus <code>spele_46.py</code> un <code>46.py</code>.</li>
-<li><b>Ieraksti</b> failā <code>spele_46.py</code> <code class="language-python">import random</code> un funkciju <code class="language-python">def izveido_skaitli():</code>, kas atgriež <code class="language-python">random.randint(1, 100)</code>.</li>
-<li><b>Ieraksti</b> zem tās funkciju <code class="language-python">salidzina(minetais, patiesais)</code> no teorijas parauga.</li>
-<li><b>Pievieno</b> katrai funkcijai docstring, piemēram <code class="language-python">"""Atgriež mājienu: par mazu, par lielu vai trāpīts."""</code>.</li>
-<li><b>Ieraksti</b> failā <code>46.py</code> <code class="language-python">from spele_46 import salidzina</code> un izdrukā <code>salidzina(5, 10)</code>, <code>salidzina(15, 10)</code> un <code>salidzina(10, 10)</code>. Uzmini atbildes, tad palaid <code>46.py</code>.</li>
-<li><b>Veic</b> commit ar ziņu <code>Pievieno salidzina funkciju</code>.</li>
-</ol>
-<p class="done-when"><b>Gatavs, kad:</b> trīs izsaukumi dod trīs dažādas atbildes, neviens nedod <code>None</code>, un pirmais commit ir izveidots.</p>
-</section><section class="logic-box lesson-task" id="uzdevums-2">
-<p class="task-number">2. uzdevums - </p><h2>Saliec spēles ciklu funkcijā spele()</h2>
-<p>Beigās spēle dos mājienus, līdz spēlētājs uzmin skaitli.</p>
-<ol class="step-list">
-<li><b>Uzraksti</b> failā <code>spele_46.py</code> funkciju <code class="language-python">def spele():</code> ar docstring.</li>
-<li><b>Ieraksti</b> tajā <code class="language-python">patiesais = izveido_skaitli()</code> un zem tā <code class="language-python">while True:</code> ciklu.</li>
-<li><b>Nolasi</b> ciklā <code class="language-python">minetais = int(input("Min skaitli (1-100): "))</code> un izsauc <code class="language-python">atbilde = salidzina(minetais, patiesais)</code>.</li>
-<li><b>Izdrukā</b> atbildi un pievieno <code>break</code>, ja tā ir <code>trāpīts</code>.</li>
-<li><b>Aizstāj</b> visu failā <code>46.py</code> ar divām rindām: <code class="language-python">from spele_46 import spele</code> un <code class="language-python">spele()</code>.</li>
-<li><b>Palaid</b> <code>46.py</code>, izspēlē vienu pilnu spēli un veic commit ar ziņu <code>Pievieno spēles ciklu</code>.</li>
-</ol>
-<p class="done-when"><b>Gatavs, kad:</b> palaižot <code>46.py</code>, spēle dod mājienus pēc katra minējuma un beidzas tieši tad, kad uzmini.</p>
-</section><section class="logic-box lesson-task" id="uzdevums-3">
-<p class="task-number">3. uzdevums - </p><h2>Pievieno mēģinājumu skaitu un iesniedz GitHub</h2>
-<p>Beigās spēle pateiks, cik mēģinājumos tu tiki galā.</p>
-<ol class="step-list">
-<li><b>Ieraksti</b> funkcijā <code>spele()</code> pirms cikla <code class="language-python">megi = 0</code> un palielini to par vienu pēc katra minējuma.</li>
-<li><b>Nomaini</b> <code class="language-python">while True:</code> uz <code class="language-python">while megi &lt; 10:</code>.</li>
-<li><b>Nomaini</b> <code>break</code> pie trāpījuma uz divām rindām: izdrukā mēģinājumu skaitu ar f-string un raksti <code>return</code>. <code>return</code> bez vērtības vienkārši beidz funkciju.</li>
-<li><b>Izdrukā</b> aiz cikla (vēl funkcijā) zaudējuma paziņojumu ar patieso skaitli.</li>
-<li><b>Pārbaudi</b> abus scenārijus — uzvaru un zaudējumu. Lai uzvaru pārbaudītu ātri, uz laiku izdrukā <code>patiesais</code> spēles sākumā, pēc tam šo rindu izdzēs.</li>
-<li><b>Pārbaudi</b> kodu pēc pašpārbaudes saraksta lapas beigās, tad veic commit ar ziņu <code>Pievieno mēģinājumu limitu</code> un <b>Push origin</b>.</li>
-<li><b>Iesniedz</b> krātuves saiti skolotājam.</li>
-</ol>
-<p class="done-when"><b>Gatavs, kad:</b> spēle beidzas gan uzminot, gan pēc 10 mēģinājumiem, un GitHub redzami abi faili un trīs tavi commit.</p>
-</section><details class="course-help extra-task">
-<summary>Papildu uzdevums - Pasargā spēli no burtiem</summary>
-<p>Ja pamatdarbs ir gatavs, neļauj nepareizai ievadei spēli nogāzt.</p>
-<ol class="step-list">
-<li><b>Ieliec</b> ievades rindu <code>try</code> blokā.</li>
-<li><b>Pievieno</b> <code class="language-python">except ValueError:</code> ar paziņojumu.</li>
-<li><b>Pievieno</b> <code>continue</code>, lai spēle turpinātos.</li>
-<li><b>Pārliecinies</b>, ka nederīgs mēģinājums netiek skaitīts.</li>
-<li><b>Palaid</b> un ievadi <code>abc</code>, tad parastu skaitli.</li>
-</ol>
-<p class="done-when"><b>Gatavs, kad:</b> burtu ievade dod paziņojumu un spēle turpinās, nezaudējot mēģinājumu.</p>
-</details><section>
-<h2>Biežākās kļūdas (un kā tās labot)</h2>
+<p class="done-when"><b>Gatavs, kad:</b> trīs izsaukumi dod <code>par mazu</code>, <code>par lielu</code>, <code>trāpīts</code>, neviens nedod <code>None</code>, un ceturtais skaitlis mainās.</p>
+<details class="course-help"><summary>Iestrēgi?</summary>
 <ul>
-<li><b>Funkcija drukā, bet neatgriež vērtību:</b> salīdzināšanas funkcijai jālieto <code>return</code>.</li>
-<li><b>Mainīgais pazūd ārpus funkcijas:</b> atceries, ka lokālie mainīgie dzīvo tikai funkcijā.</li>
-<li><b>Imports nestrādā:</b> pārbaudi failu nosaukumus un to, vai tie atrodas vienā mapē.</li>
-<li><b>Cikls nekad nebeidzas:</b> pārbaudi uzvaras un mēģinājumu limita nosacījumus.</li>
+<li><b>3. solis: ko rakstīt <code>___</code> vietā?</b> Pirmajā <code>&lt;</code> (minējums mazāks par patieso), otrajā <code>&gt;</code>.</li>
+<li><b>5. solis: <code>ModuleNotFoundError: No module named 'spele46'</code>.</b> Faila nosaukums un imports nesakrīt. Abos jābūt tieši <code>spele_46</code>, un abiem failiem jābūt mapē <code>uzdevumi</code>.</li>
+<li><b>5. solis: izdrukājas <code>None</code>.</b> Funkcijā ir <code>print(...)</code>, nevis <code>return ...</code>.</li>
+<li><b>5. solis: nekas neizdrukājas.</b> Tu palaidi <code>spele_46.py</code>. Atver <code>46.py</code> un nospied <b>Run</b> tur.</li>
 </ul>
-</section><section>
-<h2>Vērtēšanas kritēriji</h2>
-<div aria-label="Tabula" class="table-scroll" role="region" tabindex="0"><table>
+</details>
+</section>
+<section class="logic-box lesson-task" id="uzdevums-2">
+<p class="task-number">2. uzdevums · ~25 min</p><h2>Uzraksti spele() un pārbaudi ar zināmu skaitli</h2>
+<p>Beigās funkcija <code>spele()</code> ļaus minēt un atgriezīs vārdnīcu ar rezultātu, un tu to būsi pārbaudījis gan uzvarai, gan zaudējumam.</p>
+<ol class="step-list">
+<li><b>Pievieno funkciju</b> faila <code>spele_46.py</code> beigās, pēc divām tukšām rindām, un aizpildi <code>___</code>:
+<pre><code class="language-python">def spele(patiesais, limits):
+    """Ļauj minēt līdz trāpījumam vai limitam. Atgriež vārdnīcu ar rezultātu."""
+    megi = 0
+    while megi &lt; limits:
+        minetais = int(input("Min skaitli (1-100): "))
+        megi += 1
+        atbilde = salidzina(minetais, patiesais)
+        print(f"{megi}. mēģinājums: {atbilde}")
+        # Uzminēts: return uzreiz beidz gan ciklu, gan funkciju
+        if atbilde == "trāpīts":
+            return {"uzminets": True, "megi": megi, "skaitlis": patiesais}
+    return {"uzminets": ___, "megi": megi, "skaitlis": patiesais}</code></pre>
+</li>
+<li><b>Nomaini pārbaudi:</b> izdzēs visu failā <code>46.py</code> un ieraksti:
+<pre><code class="language-python">from spele_46 import spele
+
+print(spele(37, 3))</code></pre>
+</li>
+<li><b>Pārbaudi uzvaru:</b> palaid <code>46.py</code> un ievadi <code>50</code>, <code>25</code>, <code>37</code>. Jābūt:
+<pre><code class="language-none">Min skaitli (1-100): 50
+1. mēģinājums: par lielu
+Min skaitli (1-100): 25
+2. mēģinājums: par mazu
+Min skaitli (1-100): 37
+3. mēģinājums: trāpīts
+{'uzminets': True, 'megi': 3, 'skaitlis': 37}</code></pre>
+</li>
+<li><b>Pārbaudi zaudējumu:</b> palaid vēlreiz un ievadi <code>1</code>, <code>2</code>, <code>3</code>. Pēc trešā mēģinājuma spēle beidzas, un pēdējā rinda ir:
+<pre><code class="language-none">{'uzminets': False, 'megi': 3, 'skaitlis': 37}</code></pre>
+</li>
+<li><b>Fiksē un nosūti:</b> <b>Summary</b> <code>Pievieno spele funkciju</code>, <b>Commit to main</b>, <b>Push origin</b>.</li>
+</ol>
+<p class="done-when"><b>Gatavs, kad:</b> abas pārbaudes dod tieši tādas vārdnīcas kā augstāk.</p>
+<details class="course-help"><summary>Iestrēgi?</summary>
+<ul>
+<li><b>1. solis: ko rakstīt <code>___</code> vietā?</b> <code>False</code>: šī rinda izpildās tikai tad, ja cikls beidzās bez trāpījuma.</li>
+<li><b>3. solis: <code>TypeError: spele() missing 1 required positional argument: 'limits'</code>.</b> Izsaukumā trūkst otrā skaitļa: jābūt <code>spele(37, 3)</code>.</li>
+<li><b>3. solis: spēle neapstājas pēc trāpījuma.</b> <code>if atbilde == "trāpīts":</code> nav cikla iekšā vai ir uzrakstīts ar citu vārdu. Salīdzini ar <code>salidzina()</code>: jābūt tieši <code>"trāpīts"</code>.</li>
+<li><b>4. solis: mēģinājumu skaits ir <code>1</code>.</b> Rinda <code>megi = 0</code> ir nonākusi cikla iekšā. Tai jābūt virs <code>while</code>.</li>
+<li><b>4. solis: pēdējā rinda ir <code>None</code>.</b> Trūkst pēdējās rindas <code>return {...}</code>, vai tai ir divas atkāpes (cikla iekšā). Tai jābūt vienā līmenī ar <code>while</code>.</li>
+</ul>
+</details>
+</section>
+<section class="logic-box lesson-task" id="uzdevums-3">
+<p class="task-number">3. uzdevums · ~25 min</p><h2>Pabeidz 46.py un iesniedz</h2>
+<p>Beigās <code>46.py</code> būs īsta spēle ar nejaušu skaitli, un tavs darbs būs GitHub.</p>
+<ol class="step-list">
+<li><b>Uzraksti galveno programmu:</b> izdzēs visu failā <code>46.py</code>, ieraksti šo ar savu vārdu un datumu, un aizpildi <code>___</code> ar vārdnīcas atslēgu:
+<pre><code class="language-python">"""
+Skaitļu minētājs.
+Autors: Vārds Uzvārds, 2026-12-07
+Mērķis: palaist spēli no moduļa spele_46 un parādīt rezultātu.
+"""
+from spele_46 import izveido_skaitli, spele
+
+print("Esmu izdomājis skaitli no 1 līdz 100. Tev ir 10 mēģinājumi.")
+rezultats = spele(izveido_skaitli(), 10)
+
+# Rezultātu nolasa no vārdnīcas, ko atgrieza spele()
+if rezultats["___"]:
+    print(f"Uzminēji {rezultats['megi']} mēģinājumos!")
+else:
+    print(f"Mēģinājumi beigušies. Skaitlis bija {rezultats['skaitlis']}.")</code></pre>
+</li>
+<li><b>Uzvari:</b> palaid un sāc ar <code>50</code>. Pēc katra mājiena min vidū starp robežām. Pēdējā rinda ir, piemēram, <code>Uzminēji 6 mēģinājumos!</code></li>
+<li><b>Zaudē:</b> palaid vēlreiz un desmit reizes ievadi <code>1</code>. Pēc 10. mēģinājuma pēdējā rinda ir, piemēram, <code>Mēģinājumi beigušies. Skaitlis bija 64.</code> (Ja dators bija izvēlējies tieši 1, tu uzvarēji: palaid vēlreiz.)</li>
+<li><b>Salauz tvērumu:</b> faila <code>46.py</code> beigās uz laiku pievieno <code>print(megi)</code> un palaid. Pēc spēles pēdējā rinda ir:
+<pre><code class="language-none">NameError: name 'megi' is not defined</code></pre>
+<code>megi</code> ir lokāls mainīgais funkcijā <code>spele()</code>. Ārpus tās to var dabūt tikai caur vārdnīcu: <code>rezultats["megi"]</code>. Izdzēs pagaidu rindu.</li>
+<li><b>Pārbaudi stilu:</b> abiem failiem sākumā ir apraksts <code>"""</code>; katrai funkcijai ir sava apraksta rinda; starp funkcijām divas tukšas rindas; visi vārdi <i>snake_case</i>; <code>46.py</code> nav nevienas <code>def</code>.</li>
+<li><b>Fiksē un nosūti:</b> <b>Summary</b> <code>Pabeidz skaitļu minētāju</code>, <b>Commit to main</b>, <b>Push origin</b>.</li>
+<li><b>Pārbaudi pārlūkā:</b> <b>Repository → View on GitHub</b>, atver mapi <code>uzdevumi</code>: tur ir gan <code>spele_46.py</code>, gan <code>46.py</code>.</li>
+<li><b>Salīdzini</b> darbu ar <a href="#vertesana">vērtēšanas tabulu</a>, izlabo, ja kaut kas trūkst, un <b>iesniedz</b> krātuves saiti (<code>https://github.com/…/programmesana-pamatkurss</code>) skolotāja norādītajā vietā.</li>
+</ol>
+<p class="done-when"><b>Gatavs, kad:</b> spēle beidzas ar pareizu rindu gan uzvarot, gan zaudējot, GitHub ir abi faili, un saite ir iesniegta.</p>
+<details class="course-help"><summary>Iestrēgi?</summary>
+<ul>
+<li><b>1. solis: ko rakstīt <code>___</code> vietā?</b> <code>uzminets</code>: tā atslēga glabā <code>True</code> vai <code>False</code>.</li>
+<li><b>2. solis: <code>KeyError: 'megis'</code>.</b> Atslēgas vārds kvadrātiekavās atšķiras no tā, kas ir vārdnīcā funkcijā <code>spele()</code>. Salīdzini burtu pa burtam.</li>
+<li><b>3. solis: <code>ValueError: invalid literal for int()</code>.</b> Ievadīji ko citu, nevis veselu skaitli. Spēle pret to nav aizsargāta (to var izdarīt papildu uzdevumā).</li>
+</ul>
+</details>
+<div class="submission">
+<h3>Iesniedz darbu</h3>
+<p>Iesniedz <b>krātuves saiti</b>. Pirms iesniegšanas pārbaudi:</p>
+<ul class="assessment-checks">
+<li>GitHub mapē <code>uzdevumi</code> ir <code>spele_46.py</code> ar trim funkcijām un <code>46.py</code> bez nevienas <code>def</code>.</li>
+<li><code>spele(37, 3)</code> pārbaudē deva tieši tās vārdnīcas, kas norādītas 2. uzdevumā.</li>
+<li>Spēle beidzas ar pareizu rindu gan uzvarot, gan pēc 10 mēģinājumiem.</li>
+<li>Šodien ir vismaz 2 commit ar skaidrām ziņām, un pēdējais ir nosūtīts ar <b>Push origin</b>.</li>
+</ul>
+<p>Skolotājs vērtē iesniegto darbu pēc <a href="#vertesana">vērtēšanas tabulas</a>. Papildu uzdevums atzīmi neietekmē.</p>
+</div>
+</section>
+<section class="lesson-wrapup" id="stundas-beigas">
+<h2>Stundas beigās</h2>
+<p>Pārliecinies, ka nekas nav palicis tikai tavā datorā.</p>
+<ol class="step-list">
+<li><b>Saglabā visus failus:</b> VS Code izvēlies <b>File → Save All</b>.</li>
+<li><b>Apskati izmaiņas:</b> pārslēdzies uz GitHub Desktop. Ja zem <b>Changes</b> ir faili, laukā <b>Summary</b> ieraksti <code>Saglabā skaitļu minētāju</code> un nospied <b>Commit to main</b>.</li>
+<li><b>Nosūti:</b> ja augšējā joslā ir <b>Push origin</b>, nospied to.</li>
+</ol>
+<p class="done-when"><b>Gatavs, kad:</b> GitHub Desktop raksta <b>No local changes</b> (nav nenosūtītu izmaiņu), un augšējā joslā ir poga <b>Fetch origin</b>, nevis <b>Push origin</b>.</p>
+</section>
+<section id="vertesana" aria-labelledby="vertesanas-virsraksts">
+<h2 id="vertesanas-virsraksts">Vērtēšanas kritēriji (SLA)</h2>
+<p>Vērtē tikai šajā nodarbībā izveidoto noslēguma darbu: <code>uzdevumi/spele_46.py</code>, <code>uzdevumi/46.py</code> un to GitHub vēsturi. Katrā no četrām rindām skolotājs izvēlas vienu līmeni un balli tā robežās.</p>
+<p><b>Kā veidojas atzīme:</b> četru rindu ballu vidējais, noapaļots līdz veselam skaitlim. Piemērs: 8 + 7 + 9 + 6 = 30; 30 : 4 = 7,5 → <b>atzīme 8</b>.</p>
+<p>Lai iegūtu 9–10, vispirms jāizpilda viss, kas aprakstīts līmenī “Apguvis”. Šaurā ekrānā tabulu ritini horizontāli.</p>
+<div class="table-scroll" role="region" aria-labelledby="vertesanas-virsraksts" tabindex="0">
+<table class="assessment-rubric">
+<caption>4. tēmas noslēguma darbs — Skaitļu minētājs</caption>
 <thead>
 <tr>
-<th>Kritērijs</th>
-<th class="level-header">Sācis apgūt (1-3)</th>
-<th class="level-header">Turpina apgūt (4-6)</th>
-<th class="level-header">Apguvis (7-8)</th>
-<th class="level-header">Apguvis padziļināti (9-10)</th>
+<th scope="col">Kritērijs</th>
+<th scope="col" class="level-header">Sācis apgūt (1–3)</th>
+<th scope="col" class="level-header">Turpina apgūt (4–6)</th>
+<th scope="col" class="level-header">Apguvis (7–8)</th>
+<th scope="col" class="level-header">Apguvis padziļināti (9–10)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><b>Funkcijas un <code>return</code></b></td>
-<td>Programma uzrakstīta vienā kodu blokā bez funkcijām.</td>
-<td>Lieto vienu funkciju, bet vērtības tiek nodotas caur globāliem mainīgajiem.</td>
-<td>Lieto vairākas funkcijas ar parametriem un <code>return</code>; mainīgie ir lokāli.</td>
-<td>Funkcijas ir universālas (var mainīt skaitļu robežas un mēģinājumu limitu kā parametrus).</td>
+<th scope="row">Funkcijas un return<br><small><a href="#uzdevums-1">1. uzdevums</a> · <a href="#funkcijas">Teorija</a></small></th>
+<td>Nav nevienas funkcijas, vai programma nepalaižas.</td>
+<td>Funkcijas ir, bet <code>salidzina()</code> drukā, nevis atgriež (izdrukājas <code>None</code>), vai kāds no trim izsaukumiem dod nepareizu mājienu.</td>
+<td><code>izveido_skaitli()</code> un <code>salidzina(minetais, patiesais)</code> atgriež vērtības ar <code>return</code>; <code>salidzina</code> nelasa ievadi un nedrukā; visi 3 izsaukumi dod pareizu mājienu.</td>
+<td>Izpildīts “Apguvis”. <code>izveido_skaitli(lidz)</code> saņem augšējo robežu kā parametru, un <code>46.py</code> to izmanto, piemēram, spēlei līdz 50.</td>
 </tr>
 <tr>
-<td><b>Cikli un sazarojumi</b></td>
-<td>Cikls darbojas neparedzami vai izraisa kļūdu.</td>
-<td>Cikls strādā, bet pārtraukšanas nosacījumi ir kļūdaini.</td>
-<td>Cikls korekti pārtrauc darbību pie pareizās atbildes vai mēģinājumu izbeigšanās.</td>
-<td>Pievienotas papildu pārbaudes (piem., neskaitliska ievade) bez programmas avārijas.</td>
+<th scope="row">Spēles cikls<br><small><a href="#uzdevums-2">2. uzdevums</a></small></th>
+<td>Nav <code>spele()</code> funkcijas, vai cikls nebeidzas.</td>
+<td><code>spele()</code> ir, bet nav parametru <code>patiesais</code> un <code>limits</code>, vai mēģinājumu skaits nav pareizs, vai spēle neapstājas pēc trāpījuma.</td>
+<td><code>spele(patiesais, limits)</code> ar <code>while</code>; <code>megi</code> pirms cikla un <code>+= 1</code> ciklā; trāpījums beidz spēli ar <code>return</code>; abas <code>spele(37, 3)</code> pārbaudes dod tieši norādītās vārdnīcas.</td>
+<td>Izpildīts “Apguvis”. Pēc katra mājiena redzams arī atlikušo mēģinājumu skaits, ko aprēķina no <code>limits</code> un <code>megi</code>, piemēram <code>1. mēģinājums: par lielu (atlikuši 9)</code>.</td>
 </tr>
 <tr>
-<td><b>Modularitāte un stils</b></td>
-<td>Viens fails, nav PEP 8 ievērošanas.</td>
-<td>Sadalīts vairākos failos, bet imports vai struktūra nepilnīga.</td>
-<td>Pareiza moduļu sadarbība, atbilst PEP 8, pievienoti <i>docstring</i>.</td>
-<td>Profesionāla struktūra: tipi (<i>type hints</i>), izvērsti komentāri, GitHub ar 3+ <i>commit</i>.</td>
+<th scope="row">Modulis, tvērums un vārdnīca<br><small><a href="#uzdevums-3">3. uzdevums</a> · <a href="#vardnica">Teorija</a></small></th>
+<td>Viss ir vienā failā, vai imports nestrādā.</td>
+<td>Ir divi faili, bet <code>46.py</code> ir funkciju definīcijas, izmanto <code>global</code>, vai rezultātu drukā pati <code>spele()</code>, nevis <code>46.py</code>.</td>
+<td>Visas funkcijas ir <code>spele_46.py</code>; <code>46.py</code> ir <code>from spele_46 import …</code> un nav <code>def</code>; <code>spele()</code> atgriež vārdnīcu ar 3 atslēgām; <code>46.py</code> lasa to pēc atslēgām un izdrukā uzvaras vai zaudējuma rindu.</td>
+<td>Izpildīts “Apguvis”. Vārdnīcā ir ceturtā atslēga <code>"minejumi"</code> ar visu minējumu sarakstu, un <code>46.py</code> to izdrukā spēles beigās.</td>
+</tr>
+<tr>
+<th scope="row">Koda stils un Git<br><small><a href="#uzdevums-1">1.</a>–<a href="#uzdevums-3">3. uzdevums</a></small></th>
+<td>Nav neviena šodienas commit, vai nav iesniegta saite.</td>
+<td>Ir commit, bet nav <b>Push origin</b>, ziņas neskaidras (<code>update</code>), vai trūkst failu vai funkciju aprakstu <code>"""</code>.</td>
+<td>GitHub ir abi faili; vismaz 2 šodienas commit ar skaidrām ziņām; abiem failiem apraksts ar vārdu un datumu; katrai funkcijai apraksta rinda; divas tukšas rindas starp funkcijām; <i>snake_case</i>.</td>
+<td>Izpildīts “Apguvis”. Katram uzdevumam savs commit (vismaz 3), un vismaz divi komentāri saka iemeslu („…, lai …”), nevis atkārto kodu.</td>
 </tr>
 </tbody>
-</table></div>
-</section><section>
-<h2>Pašpārbaudes saraksts</h2>
-<ul>
-<li>Programma startē, palaižot tikai <code class="language-python">46.py</code>.</li>
-<li>Katra funkcija veic tikai vienu darbību (princips "viena funkcija — viens uzdevums").</li>
-<li>Spēle pēc katra mēģinājuma sniedz mājienu (par lielu / par mazu / trāpīts).</li>
-<li>Spēles beigās tiek izvadīts mēģinājumu skaits.</li>
-<li>Visi funkciju nosaukumi ir <i>snake_case</i> un atspoguļo darbību.</li>
-<li>GitHub vēsture satur vismaz 3 saturīgus <i>commit</i>.</li>
-</ul>
-</section><nav aria-label="Nodarbību navigācija" class="stundas-navigacija">
+</table>
+</div>
+</section>
+<details class="course-help extra-task" id="papildu">
+<summary>Papildu uzdevums: pasargā spēli no burtiem</summary>
+<p>Sāc, kad 3. uzdevums ir gatavs un iesniegts. Papildu uzdevums nav obligāts un atzīmi neietekmē.</p>
+<ol class="step-list">
+<li><b>Pievieno</b> modulī <code>spele_46.py</code> funkciju <code>nolasi_skaitli()</code> ar aprakstu. Tajā ir <code>while True:</code>, iekšā <code>try:</code> ar <code>return int(input("Min skaitli (1-100): "))</code> un <code>except ValueError:</code> ar paziņojumu <code>Ievadi veselu skaitli.</code> (<a href="/programmesana1/prog1_3/prog1_34">3.4</a>).</li>
+<li><b>Nomaini</b> funkcijā <code>spele()</code> rindu ar <code>int(input(...))</code> uz <code>minetais = nolasi_skaitli()</code>.</li>
+<li><b>Palaid</b> ar <code>spele(37, 3)</code> un ievadi <code>abc</code>, <code>37</code>: jābūt paziņojumam un tad <code>1. mēģinājums: trāpīts</code>.</li>
+</ol>
+<p class="done-when"><b>Gatavs, kad:</b> burti dod paziņojumu, spēle turpinās, un mēģinājums netiek skaitīts.</p>
+</details>
+<details class="course-help">
+<summary>Parādīt pilnu risinājumu</summary>
+<p>Šis ir viens pareizs risinājums. Tavos failos jābūt tavam vārdam un datumam.</p>
+<p><code>uzdevumi/spele_46.py</code>:</p>
+<pre><code class="language-python">"""
+Skaitļu minētāja funkcijas. Šo moduli importē 46.py.
+Autors: Jānis Programmētājs, 2026-12-07
+"""
+import random
+
+
+def izveido_skaitli():
+    """Atgriež nejaušu skaitli no 1 līdz 100."""
+    return random.randint(1, 100)
+
+
+def salidzina(minetais, patiesais):
+    """Atgriež mājienu: par mazu, par lielu vai trāpīts."""
+    if minetais &lt; patiesais:
+        return "par mazu"
+    if minetais &gt; patiesais:
+        return "par lielu"
+    return "trāpīts"
+
+
+def spele(patiesais, limits):
+    """Ļauj minēt līdz trāpījumam vai limitam. Atgriež vārdnīcu ar rezultātu."""
+    megi = 0
+    while megi &lt; limits:
+        minetais = int(input("Min skaitli (1-100): "))
+        megi += 1
+        atbilde = salidzina(minetais, patiesais)
+        print(f"{megi}. mēģinājums: {atbilde}")
+        # Uzminēts: return uzreiz beidz gan ciklu, gan funkciju
+        if atbilde == "trāpīts":
+            return {"uzminets": True, "megi": megi, "skaitlis": patiesais}
+    return {"uzminets": False, "megi": megi, "skaitlis": patiesais}</code></pre>
+<p><code>uzdevumi/46.py</code>:</p>
+<pre><code class="language-python">"""
+Skaitļu minētājs.
+Autors: Jānis Programmētājs, 2026-12-07
+Mērķis: palaist spēli no moduļa spele_46 un parādīt rezultātu.
+"""
+from spele_46 import izveido_skaitli, spele
+
+print("Esmu izdomājis skaitli no 1 līdz 100. Tev ir 10 mēģinājumi.")
+rezultats = spele(izveido_skaitli(), 10)
+
+# Rezultātu nolasa no vārdnīcas, ko atgrieza spele()
+if rezultats["uzminets"]:
+    print(f"Uzminēji {rezultats['megi']} mēģinājumos!")
+else:
+    print(f"Mēģinājumi beigušies. Skaitlis bija {rezultats['skaitlis']}.")</code></pre>
+<p>Viena spēle terminālī, kad dators izvēlējās 37:</p>
+<pre><code class="language-none">Esmu izdomājis skaitli no 1 līdz 100. Tev ir 10 mēģinājumi.
+Min skaitli (1-100): 50
+1. mēģinājums: par lielu
+Min skaitli (1-100): 25
+2. mēģinājums: par mazu
+Min skaitli (1-100): 37
+3. mēģinājums: trāpīts
+Uzminēji 3 mēģinājumos!</code></pre>
+</details>
+<nav aria-label="Nodarbību navigācija" class="stundas-navigacija">
 <a class="nav-btn" href="/programmesana1/prog1_4/prog1_45">⬅ Iepriekšējā stunda</a>
 <a class="nav-btn" href="/programmesana1/prog1_4/prog1_4main">Tēmas apkopojums ➡</a>
 </nav></main>

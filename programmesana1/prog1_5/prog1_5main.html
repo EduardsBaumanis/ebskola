@@ -270,7 +270,7 @@ skaits <span class="op">=</span> {}
 <div class="body">
 <div class="meta-top"><span class="lang"><span class="d fn"></span> Python · kolekcijas</span><span>projekts</span></div>
 <h3>Noslēguma projekts: Atmiņu kāršu spēle</h3>
-<p>Kāršu spēle ar <code>list</code> (klājs), <code>dict</code> (spēles stāvoklis), <code>random.shuffle()</code> un trim moduļiem.</p>
+<p>8 kāršu spēle ar <code>list</code> (klājs), <code>dict</code> (spēles statuss), <code>random.shuffle()</code> un <code>for</code> ciklu galdam un rezultātiem.</p>
 <div class="foot"><span>5.6 projekts</span><span class="open">atvērt ↗</span></div>
 </div>
 </a>
@@ -388,37 +388,35 @@ for atbilde, n in skaits.items():
 </div>
 <div class="logic-box">
 <h3>5.6 Noslēguma projekts: stāvoklis vārdnīcā</h3>
-<pre><code class="language-python"># ---------- data_56.py ----------
-import random
-simboli = ["A", "B", "C", "D", "E", "F", "G", "H"]
+<pre><code class="language-python">import random
 
-def jauns_klajs():
-    klajs = simboli + simboli          # 16 kārtis
+
+def jauns_klajs(simboli):
+    klajs = simboli + simboli          # katrs simbols divreiz
     random.shuffle(klajs)              # sajauc uz vietas, atgriež None!
     return klajs
 
-# ---------- engine_56.py ----------
+
 def spelet(klajs):
-    spele = {"meginajumi": 0, "atrasti_pari": 0, "atvertas": []}
-    while spele["atrasti_pari"] &lt; 8:
-        paradit_klaju(klajs, spele["atvertas"])
-        a = int(input("Pirmā kārts (1-16): ")) - 1   # numurs -&gt; indekss
-        b = int(input("Otrā kārts (1-16): ")) - 1
-        if a == b or a in spele["atvertas"] or b in spele["atvertas"]:
+    statuss = {"meginajumi": 0, "atrasti_pari": 0, "atvertas": []}
+    while statuss["atrasti_pari"] &lt; len(klajs) // 2:
+        paradit_galdu(klajs, statuss["atvertas"])
+        pirma = int(input("Pirmā kārts: "))
+        otra = int(input("Otrā kārts: "))
+        if (pirma == otra or pirma in statuss["atvertas"]
+                or otra in statuss["atvertas"]):
             print("Izvēlies divas dažādas aizvērtas kārtis.")
             continue
-        print(klajs[a], klajs[b])
-        spele["meginajumi"] += 1
-        if klajs[a] == klajs[b]:
-            spele["atrasti_pari"] += 1
-            spele["atvertas"].append(a)
-            spele["atvertas"].append(b)
-    print(f"Gatavs {spele['meginajumi']} mēģinājumos!")
+        statuss["meginajumi"] += 1
+        if klajs[pirma - 1] == klajs[otra - 1]:   # numurs 1 = indekss 0
+            statuss["atrasti_pari"] += 1
+            statuss["atvertas"].append(pirma)
+            statuss["atvertas"].append(otra)
+    return statuss
 
-# ---------- 56.py ----------
-# from data_56 import jauns_klajs
-# from engine_56 import spelet
-# spelet(jauns_klajs())</code></pre>
+
+statuss = spelet(jauns_klajs(["A", "B", "C", "D"]))
+print(f"Gatavs {statuss['meginajumi']} mēģinājumos!")</code></pre>
 <p class="cheat-note">Viena vārdnīca ar spēles stāvokli ir vieglāk saprotama nekā pieci atsevišķi mainīgie.</p>
 </div>
 </div></section><section class="cta-strip"><div class="wrap"><div class="cta-panel">

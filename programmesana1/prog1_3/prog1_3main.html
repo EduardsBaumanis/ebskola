@@ -392,7 +392,7 @@
 <div class="body">
 <div class="meta-top"><span class="lang"><span class="d fn"></span> Python · random</span><span>projekts</span></div>
 <h3>Noslēguma projekts: Akmens-Šķēres-Papīrīts</h3>
-<p>Izveido pilnu spēli ar validāciju, random datora gājienu un raunda skaitītāju.</p>
+<p>Spēle pret datoru līdz izvēlētam uzvaru skaitam: droša ievade, tiesnesis ar <code>and</code>/<code>or</code>, <code>stop</code> un rezultāts.</p>
 <div class="foot"><span>3.6 projekts</span><span class="open">atvērt ↗</span></div>
 </div>
 </a>
@@ -511,31 +511,46 @@ for x in tukss:
 <pre><code class="language-python">import random
 
 varianti = ["akmens", "skeres", "papirs"]
-manas, datora = 0, 0
+for variants in varianti:
+    print(f"- {variants}")
 
-while True:
-    gajiens = input("Izvēlies (vai 'stop'): ").lower().strip()
+while True:                      # droša ievade
+    try:
+        merkis = int(input("Līdz cik uzvarām spēlējam (1-5)? "))
+    except ValueError:
+        print("Ievadi skaitli, piemēram 3.")
+        continue
+    if merkis &lt; 1 or merkis &gt; 5:
+        print("Skaitlim jābūt no 1 līdz 5.")
+        continue
+    break
 
+manas = 0
+datora = 0
+while True:                      # spēles cikls
+    gajiens = input("Tavs gājiens: ").lower().strip()
     if gajiens == "stop":
         break
-    if gajiens not in varianti:          # validācija
-        print("Nederīga izvēle.")
+    if gajiens not in varianti:  # validācija pirms tiesneša
+        print("Tāda gājiena nav. Raksti akmens, skeres vai papirs.")
         continue
 
-    dators = random.choice(varianti)
-    print(f"Dators: {dators}")
-
-    if gajiens == dators:
-        print("Neizšķirts")
-    elif (gajiens == "akmens" and dators == "skeres") or \
-         (gajiens == "skeres" and dators == "papirs") or \
-         (gajiens == "papirs" and dators == "akmens"):
+    datora_gajiens = random.choice(varianti)
+    print(f"Dators: {datora_gajiens}")
+    if gajiens == datora_gajiens:
+        print("Neizšķirts.")
+    elif ((gajiens == "akmens" and datora_gajiens == "skeres")
+          or (gajiens == "skeres" and datora_gajiens == "papirs")
+          or (gajiens == "papirs" and datora_gajiens == "akmens")):
+        print("Raundu uzvar tu!")
         manas += 1
     else:
+        print("Raundu uzvar dators!")
         datora += 1
-
-print(f"Rezultāts: {manas} : {datora}")</code></pre>
-<p class="cheat-note">Šajā vienā programmā ir visa tēma: saraksts, <code>while</code>, <code>break</code>, <code>continue</code>, <code>if/elif/else</code> un <code>or</code>.</p>
+    print(f"Rezultāts: tu {manas}, dators {datora}")
+    if manas == merkis or datora == merkis:
+        break</code></pre>
+<p class="cheat-note">Šajā vienā programmā ir visa tēma: saraksts un <code>for</code>, <code>try</code>/<code>except</code>, <code>while</code> ar <code>break</code> un <code>continue</code>, <code>if</code>/<code>elif</code>/<code>else</code> ar <code>and</code> un <code>or</code>.</p>
 </div>
 </div></section><section class="cta-strip">
 <div class="wrap">

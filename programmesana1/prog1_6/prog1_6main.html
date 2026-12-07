@@ -269,7 +269,7 @@
 <div class="body">
 <div class="meta-top"><span class="lang"><span class="d fn"></span> Python · JSON · CSV</span><span>projekts</span></div>
 <h3>Noslēguma projekts: Quiz spēle ar Highscore</h3>
-<p>Jautājumi no <code>JSON</code> faila, atbildes validācija, rezultāta saglabāšana <code>CSV</code>, TOP-5 highscore.</p>
+<p>Jautājumi no <code>CSV</code> faila mapē <code>dati</code>, atbilžu tīrīšana, TOP 5 rezultāti <code>JSON</code> failā.</p>
 <div class="foot"><span>6.6 projekts</span><span class="open">atvērt ↗</span></div>
 </div>
 </a>
@@ -388,32 +388,34 @@ for vieta, skaits in sorted(statistika.items(),
 </div>
 <div class="logic-box">
 <h3>6.6 Noslēguma projekts: dati ārpus koda</h3>
-<pre><code class="language-python">import json, random
+<pre><code class="language-python">import csv
+import json
 
-def ielade_jautajumus(fails="66_jautajumi.json"):
-    with open(fails, "r", encoding="utf-8") as f:
-        return json.load(f)
+# Jautājumi: dati/jautajumi_66.csv  (jautajums,a,b,c,pareiza)
+with open("dati/jautajumi_66.csv", "r", encoding="utf-8") as fails:
+    jautajumi = list(csv.DictReader(fails))   # katra rinda - vārdnīca
 
-jautajumi = ielade_jautajumus()
-vards = input("Tavs vārds: ")
 punkti = 0
-
-for j in random.sample(jautajumi, 5):        # 5 nejauši, bez atkārtošanās
-    print(j["teksts"])
-    for i, v in enumerate(j["varianti"], 1):
-        print(f"  {i}. {v}")
-    atbilde = int(input("Atbilde: ")) - 1
-    if atbilde == j["pareizais"]:
+for nr, j in enumerate(jautajumi, 1):
+    print(f"{nr}. {j['jautajums']}  a) {j['a']}  b) {j['b']}  c) {j['c']}")
+    if input("Atbilde: ").strip().lower() == j["pareiza"].strip():
         punkti += 1
 
-# Rezultāts CSV failā, režīmā "a" - vecie rezultāti paliek
-with open("66_highscore.csv", "a", encoding="utf-8") as f:
-    f.write(f"{vards},{punkti}\n")</code></pre>
-<p class="cheat-note">Jautājumi dzīvo <code>66_jautajumi.json</code> failā - lai pievienotu jaunu, kods nav jāmaina.</p>
+# Rezultāti: nolasi -&gt; pievieno -&gt; sakārto -&gt; saglabā TOP 5
+try:
+    with open("dati/rezultati_66.json", "r", encoding="utf-8") as fails:
+        rezultati = json.load(fails)
+except FileNotFoundError:
+    rezultati = []                             # pirmā spēle
+rezultati.append({"vards": "Anna", "punkti": punkti})
+rezultati.sort(key=lambda x: x["punkti"], reverse=True)
+with open("dati/rezultati_66.json", "w", encoding="utf-8") as fails:
+    json.dump(rezultati[:5], fails, indent=4, ensure_ascii=False)</code></pre>
+<p class="cheat-note">Jautājumi dzīvo CSV failā - lai pievienotu jaunu, kods nav jāmaina. Ceļš <code>dati/...</code> skaitās no krātuves saknes.</p>
 </div>
 </div></section><section class="cta-strip"><div class="wrap"><div class="cta-panel">
 <div class="cta-code">
-<span><span class="kw">$</span> python 66.py <span># JSON jautājumi + CSV highscore</span></span>
+<span><span class="kw">$</span> python uzdevumi/66.py <span># CSV jautājumi + JSON TOP 5</span></span>
 <span># with open(...) garantē, ka fails vienmēr tiks aizvērts</span>
 </div>
 <div class="cta-actions">
