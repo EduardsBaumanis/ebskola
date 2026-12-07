@@ -75,7 +75,7 @@ if (crackForm) {
     output.textContent = "";
     addLine("=== Koda lauzējs ===");
     efektivitate();
-    addLine("");
+    addLine(" ");   // tukšā rinda no print()
     addLine("Iedomājies skaitli no 1 līdz 100.");
     addLine("Atbildi ar lielaks, mazaks vai pareizi.");
     nakamaisMinejums();

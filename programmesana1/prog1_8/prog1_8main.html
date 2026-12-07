@@ -360,12 +360,12 @@
 <rect fill="var(--str)" height="4" rx="2" width="30" x="142" y="159"></rect>
 <rect fill="var(--typ)" height="4" rx="2" width="28" x="220" y="159"></rect>
 </svg>
-<span class="label">$ python 86.py</span>
+<span class="label">$ python tema08/86.py</span>
 </div>
 <div class="body">
 <div class="meta-top"><span class="lang"><span class="d kw"></span> Python · algoritmi</span><span>projekts</span></div>
 <h3>Noslēguma projekts: Koda lauzējs</h3>
-<p>Dators ar bināro meklēšanu min skaitli, skaita mēģinājumus un pamana pretrunas.</p>
+<p>Dators ar bināro meklēšanu min tavu skaitli, pamana pretrunas un ar simulāciju pierāda, cik minējumu vajag 10, 100 un 1000 skaitļiem.</p>
 <div class="foot"><span>8.6 stunda · projekts</span><span class="open">atvērt ↗</span></div>
 </div>
 </a>
@@ -477,7 +477,7 @@ min(dati)  max(dati)  sum(dati)  len(dati)  sorted(dati)
 <p class="cheat-note">Vienāds Big O vēl nenozīmē vienādu ātrumu - iebūvētā versija ir gan ātrāka, gan īsāka.</p>
 </div>
 <div class="logic-box">
-<h3>8.5-8.6 Datu struktūras izvēle un binārā stratēģija</h3>
+<h3>8.5 Datu struktūras izvēle</h3>
 <pre><code class="language-python">import time
 n = 200_000
 kā_saraksts = list(range(n))
@@ -489,17 +489,28 @@ kā_kopa = set(kā_saraksts)          # tie paši dati, cita struktūra
 # Ko kad lietot:
 #   saraksts (list)  kārtība svarīga, drīkst dublikāti   -&gt; TOP 5
 #   kopa (set)       tikai pārbaude "vai ir"             -&gt; vārdu saraksts
-#   vārdnīca (dict)  atslēga -&gt; vērtība                  -&gt; profils
-
-# Binārā stratēģija darbībā (8.6 projekts)
-apaksa, augsa = 1, 100
-minejums = (apaksa + augsa) // 2         # pirmais minējums vienmēr 50
-if atbilde == "lielaks":  apaksa = minejums + 1
-elif atbilde == "mazaks": augsa  = minejums - 1
-if apaksa &gt; augsa:  print("Atbildes ir pretrunīgas!")
-
-# 100 skaitļiem: ne vairāk kā 7 minējumi</code></pre>
+#   vārdnīca (dict)  atslēga -&gt; vērtība                  -&gt; profils</code></pre>
 <p class="cheat-note">Ātrumu bieži uzlabo, nomainot <b>datu struktūru</b>, nevis pārrakstot algoritmu.</p>
+</div>
+<div class="logic-box">
+<h3>8.6 Noslēguma projekts: koda lauzējs</h3>
+<pre><code class="language-python">def jaunas_robezas(apaksa, augsa, minejums, atbilde):
+    if atbilde == "lielaks":
+        apaksa = minejums + 1           # pats minējums jau pārbaudīts
+    elif atbilde == "mazaks":
+        augsa = minejums - 1
+    return apaksa, augsa
+
+while apaksa &lt;= augsa:                  # beidzas pats, ja atbildes pretrunīgas
+    minejums = (apaksa + augsa) // 2
+    ...
+
+# Simulācija: izmēģina katru slepeno skaitli un atrod sliktāko
+for slepenais in range(1, n + 1):
+    sliktakais = max(sliktakais, simulet(slepenais, 1, n))
+
+# 10 -&gt; 4, 100 -&gt; 7, 1000 -&gt; 10 minējumi: O(log n)</code></pre>
+<p class="cheat-note">Pārbaudi simulāciju ar <code>simulet(1, 1, 100)</code> un <code>simulet(100, 1, 100)</code>: jābūt 6 un 7. Ja <code>lielaks</code> un <code>mazaks</code> samainīti, rezultāts ir 7 un 6.</p>
 </div>
 </div></section><section class="cta-strip">
 <div class="wrap">
