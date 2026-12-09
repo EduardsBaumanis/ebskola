@@ -37,6 +37,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-python.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-json.min.js"></script>
 <script defer src="../../lesson.js"></script>
+<script defer src="prog1_61.js"></script>
 </head>
 <body class="page-reference course-lesson has-sidebar">
 <a class="skip-link" href="#saturs">Uz mācību saturu</a><header class="topbar">
@@ -112,7 +113,55 @@
 <p>Šī konstrukcija nodrošina, ka fails tiek <b>automātiski aizvērts</b>, tiklīdz beidzas ar atkāpi rakstītais koda bloks (pat tad, ja programmā rodas kļūda). Tas novērš failu korupciju.</p>
 <details class="course-help"><summary>Pašpārbaude: kāda atšķirība starp „w” un „a” režīmu?</summary><p>„w” izveido/pārraksta failu un izdzēš iepriekšējo saturu; „a” pievieno datus faila beigās, saglabājot esošo.</p></details>
 </div>
-</section><section class="logic-box lesson-task" id="uzdevums-1">
+</section>
+<section id="piemers" aria-labelledby="piemera-virsraksts">
+<h2 id="piemera-virsraksts">Gatavā darba piemērs</h2>
+<p>Šādi strādā gatavais <code>61.py</code>, kad visi uzdevumi un papildu uzdevums ir vienā failā. Tas ir <b>piemērs</b>: tavā failā var būt citi teksti un dati. Programma jau ir palaista vienreiz. Faili, ko tā izveido, paliek mapē arī pēc programmas beigām: palaid to vēlreiz, apskati failus ar <code>type</code> un <code>dir</code> un salīdzini režīmus <code>"w"</code> un <code>"a"</code>.</p>
+<div class="duel-terminal">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><span>Terminal — programmesana-pamatkurss</span></div>
+<div class="duel-terminal-body">
+<p class="duel-terminal-note"># Komandas:</p>
+<div class="terminal-chips">
+<button type="button" data-p61-command="python 61.py">python 61.py</button>
+<button type="button" data-p61-command="type 61.py">type 61.py</button>
+<button type="button" data-p61-command="type 61_dati.txt">type 61_dati.txt</button>
+<button type="button" data-p61-command="type 61_save.json">type 61_save.json</button>
+<button type="button" data-p61-command="type 61_rindas.txt">type 61_rindas.txt</button>
+<button type="button" data-p61-command="dir">dir</button>
+<button type="button" data-p61-command="del 61_dati.txt">del 61_dati.txt</button>
+<button type="button" data-p61-command="cls">cls</button>
+</div>
+<p class="duel-terminal-note"># 2. uzdevums: rakstīšanas režīms</p>
+<div class="terminal-chips">
+<button type="button" data-p61-set="rezims=w" aria-pressed="false">open("61_dati.txt", "w")</button>
+<button type="button" data-p61-set="rezims=a" aria-pressed="true">open("61_dati.txt", "a")</button>
+</div>
+<p class="duel-terminal-note"># 2. uzdevums: kuru failu lasa</p>
+<div class="terminal-chips">
+<button type="button" data-p61-set="lasa=61_dati.txt" aria-pressed="true">"61_dati.txt"</button>
+<button type="button" data-p61-set="lasa=61_nav.txt" aria-pressed="false">"61_nav.txt" (neesošs)</button>
+</div>
+<p class="duel-terminal-note"># 3. uzdevums: json.dump</p>
+<div class="terminal-chips">
+<button type="button" data-p61-set="ascii=ne" aria-pressed="true">ar ensure_ascii=False</button>
+<button type="button" data-p61-set="ascii=ja" aria-pressed="false">bez ensure_ascii=False</button>
+</div>
+<p class="duel-terminal-note"># Papildu uzdevums: rindas izdruka</p>
+<div class="terminal-chips">
+<button type="button" data-p61-set="strip=ja" aria-pressed="true">print(rinda.strip())</button>
+<button type="button" data-p61-set="strip=ne" aria-pressed="false">print(rinda)</button>
+</div>
+<div class="duel-terminal-output terminal-scroll" id="p61-terminal-output" aria-live="polite"></div>
+<form class="duel-terminal-form" id="p61-terminal-form">
+<label for="p61-terminal-input" id="p61-terminal-prompt">PS ...\programmesana-pamatkurss&gt;</label>
+<input id="p61-terminal-input" type="text" maxlength="60" autocomplete="off" spellcheck="false">
+<button type="submit">Enter</button>
+</form>
+</div>
+</div>
+<p class="demo-note">Ar <code>"a"</code> katra palaišana pieliek <code>61_dati.txt</code> vēl vienu rindu, ar <code>"w"</code> failā vienmēr paliek viena. Tukšā rinda aiz faila satura rodas tāpēc, ka tekstam jau ir <code>\n</code> beigās, un <code>print</code> pieliek vēl vienu. Neesošs fails režīmā <code>"r"</code> dod <code>FileNotFoundError</code>. Bez <code>ensure_ascii=False</code> failā <code>61_save.json</code> garumzīmes kļūst par kodiem, piemēram <code>ķ</code>, bet <code>json.load</code> tās tik un tā nolasa pareizi. Papildu uzdevumam piemērs lieto atsevišķu failu <code>61_rindas.txt</code>, lai rindu skaits nesajauktos ar 2. uzdevumu. Tas arī ir režīmā <code>"a"</code>, tāpēc ar katru palaišanu rindu kļūst par piecām vairāk. Bez <code>.strip()</code> starp vārdiem parādās tukšas rindas.</p>
+</section>
+<section class="logic-box lesson-task" id="uzdevums-1">
 <p class="task-number">1. uzdevums - </p><h2>Ieraksti un nolasi teksta failu</h2>
 <p>Beigās tava programma izveidos failu un pēc tam to nolasīs.</p>
 <ol class="step-list">
@@ -124,7 +173,7 @@
 <li><b>Pievieno</b> kodam <code class="language-python">with open("61_dati.txt", "r", encoding="utf-8") as f:</code> un izdrukā <code class="language-python">f.read()</code>.</li>
 <li><b>Palaid</b> un salīdzini terminālī redzamo ar faila saturu.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> mapē ir fails <code>61_dati.txt</code>, un terminālī izdrukājas tieši tas pats teksts.</p>
+<p class="done-when"><b>Gatavs, kad:</b> mapē ir fails <code>61_dati.txt</code>, un terminālī izdrukājas tieši tas pats teksts. Salīdzini ar <a href="#piemers">piemēru</a>.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
 <p class="task-number">2. uzdevums - </p><h2>Salīdzini režīmus w un a</h2>
 <p>Beigās tu zināsi, kurš režīms dzēš tavus datus.</p>
@@ -136,7 +185,7 @@
 <li><b>Pieraksti</b>, kurā gadījumā rindas krājās un kurā ne.</li>
 <li><b>Mēģini</b> atvērt neesošu failu režīmā <code>"r"</code> un pieraksti kļūdas nosaukumu.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> ar <code>"w"</code> failā vienmēr paliek viena rinda, ar <code>"a"</code> to skaits aug, bet <code>"r"</code> uz neesoša faila dod <code>FileNotFoundError</code>.</p>
+<p class="done-when"><b>Gatavs, kad:</b> ar <code>"w"</code> failā vienmēr paliek viena rinda, ar <code>"a"</code> to skaits aug, bet <code>"r"</code> uz neesoša faila dod <code>FileNotFoundError</code>. Izmēģini visus trīs <a href="#piemers">piemērā</a>.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
 <p class="task-number">3. uzdevums - </p><h2>Saglabā spēles datus JSON formātā</h2>
 <p>Beigās vesela vārdnīca tiks saglabāta un atkal ielādēta.</p>
@@ -149,7 +198,7 @@
 <li><b>Izdrukā</b> <code class="language-python">ielade["punkti"]</code>.</li>
 <li><b>Pieraksti</b> vienu secinājumu: ko dara <code>indent=4</code> un ko dara <code>ensure_ascii=False</code>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> <code>61_save.json</code> ir salasāms ar atkāpēm, garumzīmes tajā ir redzamas kā burti (nevis <code>ķ</code>), un ielādētie punkti sakrīt ar sākotnējiem.</p>
+<p class="done-when"><b>Gatavs, kad:</b> <code>61_save.json</code> ir salasāms ar atkāpēm, garumzīmes tajā ir redzamas kā burti (nevis <code>ķ</code>), un ielādētie punkti sakrīt ar sākotnējiem. Salīdzini ar <a href="#piemers">piemēru</a>.</p>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Nolasi failu pa rindām</summary>
 <p>Ja pamatdarbs ir gatavs, apstrādā katru rindu atsevišķi.</p>
@@ -160,7 +209,7 @@
 <li><b>Pieraksti</b>, ko mainīja <code>.strip()</code>.</li>
 <li><b>Saskaiti</b> ciklā rindu skaitu un izdrukā to.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> izvadē nav lieku tukšu rindu, un izdrukātais rindu skaits sakrīt ar faila saturu.</p>
+<p class="done-when"><b>Gatavs, kad:</b> izvadē nav lieku tukšu rindu, un izdrukātais rindu skaits sakrīt ar faila saturu. Salīdzini ar <a href="#piemers">piemēru</a>.</p>
 </details><section>
 <h2>Biežākās kļūdas:</h2>
 <div class="logic-box">

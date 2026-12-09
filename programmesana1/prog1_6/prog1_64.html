@@ -37,6 +37,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-python.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-json.min.js"></script>
 <script defer src="../../lesson.js"></script>
+<script defer src="prog1_64.js"></script>
 </head>
 <body class="page-reference course-lesson has-sidebar">
 <a class="skip-link" href="#saturs">Uz mācību saturu</a><header class="topbar">
@@ -94,7 +95,69 @@
 top.sort(key=pec_punktiem)   # funkciju nodod bez iekavām - sort() to izsauks pats</code></pre>
 <details class="course-help"><summary>Pašpārbaude: ko dara key=lambda x: x['punkti']?</summary><p>Tas pasaka sort(), pēc kuras vērtības kārtot vārdnīcas — šajā gadījumā pēc atslēgas 'punkti'.</p></details>
 </div>
-</section><section class="logic-box lesson-task" id="uzdevums-1">
+</section>
+<section id="piemers" aria-labelledby="piemera-virsraksts">
+<h2 id="piemera-virsraksts">Gatavā darba piemērs</h2>
+<p>Šādi strādā gatavais <code>64.py</code>, kad visi uzdevumi un papildu uzdevums ir vienā failā. Tas ir <b>piemērs</b>: tavā failā var būt citi vārdi un punkti. Programma jau ir palaista vienreiz, un mapē ir izveidots <code>64_scores.json</code>. Izvēlies vārdu un punktus, palaid vēl un vēl, un ik pa laikam apskati failu ar <code>type 64_scores.json</code>. Pogas maina <code>64.py</code>, bet to nepalaiž: katra palaišana pievieno rezultātu, tāpēc palaid pats.</p>
+<div class="duel-terminal">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><span>Terminal — programmesana-pamatkurss</span></div>
+<div class="duel-terminal-body">
+<p class="duel-terminal-note"># Komandas:</p>
+<div class="terminal-chips">
+<button type="button" data-p64-command="python 64.py">python 64.py</button>
+<button type="button" data-p64-command="type 64_scores.json">type 64_scores.json</button>
+<button type="button" data-p64-command="type 64.py">type 64.py</button>
+<button type="button" data-p64-command="del 64_scores.json">del 64_scores.json</button>
+<button type="button" data-p64-command="cls">cls</button>
+</div>
+<p class="duel-terminal-note"># jauns = {"vards": ..., "punkti": ...}: vārds</p>
+<div class="terminal-chips">
+<button type="button" data-p64-set="vards=Drosmīgais" aria-pressed="true">Drosmīgais</button>
+<button type="button" data-p64-set="vards=Anna" aria-pressed="false">Anna</button>
+<button type="button" data-p64-set="vards=Līga" aria-pressed="false">Līga</button>
+<button type="button" data-p64-set="vards=Pēteris" aria-pressed="false">Pēteris</button>
+<button type="button" data-p64-set="vards=Marta" aria-pressed="false">Marta</button>
+<button type="button" data-p64-set="vards=Jānis" aria-pressed="false">Jānis</button>
+</div>
+<p class="duel-terminal-note"># punkti</p>
+<div class="terminal-chips">
+<button type="button" data-p64-set="punkti=50" aria-pressed="false">50</button>
+<button type="button" data-p64-set="punkti=90" aria-pressed="false">90</button>
+<button type="button" data-p64-set="punkti=120" aria-pressed="true">120</button>
+<button type="button" data-p64-set="punkti=150" aria-pressed="false">150</button>
+<button type="button" data-p64-set="punkti=200" aria-pressed="false">200</button>
+</div>
+<p class="duel-terminal-note"># 1. uzdevums: faila nolasīšana</p>
+<div class="terminal-chips">
+<button type="button" data-p64-set="tryblok=ja" aria-pressed="true">ar try / except FileNotFoundError</button>
+<button type="button" data-p64-set="tryblok=ne" aria-pressed="false">bez try</button>
+</div>
+<p class="duel-terminal-note"># 3. uzdevums: kārtošana</p>
+<div class="terminal-chips">
+<button type="button" data-p64-set="reverse=True" aria-pressed="true">reverse=True</button>
+<button type="button" data-p64-set="reverse=False" aria-pressed="false">reverse=False</button>
+</div>
+<p class="duel-terminal-note"># 3. uzdevums: saglabā</p>
+<div class="terminal-chips">
+<button type="button" data-p64-set="top5=ja" aria-pressed="true">tikai TOP 5 (top = top[:5])</button>
+<button type="button" data-p64-set="top5=ne" aria-pressed="false">visus ierakstus</button>
+</div>
+<p class="duel-terminal-note"># Papildu uzdevums: dublēti vārdi</p>
+<div class="terminal-chips">
+<button type="button" data-p64-set="dublikati=ja" aria-pressed="true">atjaunina esošo</button>
+<button type="button" data-p64-set="dublikati=ne" aria-pressed="false">vienmēr append</button>
+</div>
+<div class="duel-terminal-output terminal-scroll" id="p64-terminal-output" aria-live="polite"></div>
+<form class="duel-terminal-form" id="p64-terminal-form">
+<label for="p64-terminal-input" id="p64-terminal-prompt">PS ...\programmesana-pamatkurss&gt;</label>
+<input id="p64-terminal-input" type="text" maxlength="60" autocomplete="off" spellcheck="false">
+<button type="submit">Enter</button>
+</form>
+</div>
+</div>
+<p class="demo-note">Pirmā rinda ir <code>print(top)</code>: pirmajā reizē <code>[]</code>, jo faila vēl nav. Pēc <code>del 64_scores.json</code> un bez <code>try</code> programma apstājas ar <code>FileNotFoundError</code>. Failā pēc pieciem dažādiem vārdiem paliek tikai TOP 5; bez <code>top[:5]</code> tas aug. Ar <code>reverse=False</code> augšā ir mazākie punkti, un <code>[:5]</code> saglabā piecus <b>sliktākos</b>. Ar dublikātu pārbaudi tas pats vārds paliek vienreiz ar labāko rezultātu. Failā redzams <code>Drosm\u012bgais</code>, jo <code>json.dump</code> te ir bez <code>ensure_ascii=False</code> (kā 6.1 stundā), bet <code>json.load</code> to nolasa atpakaļ pareizi.</p>
+</section>
+<section class="logic-box lesson-task" id="uzdevums-1">
 <p class="task-number">1. uzdevums - </p><h2>Nolasi JSON un apstrādā trūkstošu failu</h2>
 <p>Beigās programma nesabruks arī pirmajā palaišanas reizē.</p>
 <ol class="step-list">
@@ -105,7 +168,7 @@ top.sort(key=pec_punktiem)   # funkciju nodod bez iekavām - sort() to izsauks p
 <li><b>Pievieno</b> <code class="language-python">except FileNotFoundError:</code> un tajā <code class="language-python">top = []</code>.</li>
 <li><b>Palaid</b> vēlreiz un izdrukā <code>top</code>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> pirmajā palaišanā programma izdrukā tukšu sarakstu, nevis <code>FileNotFoundError</code>.</p>
+<p class="done-when"><b>Gatavs, kad:</b> pirmajā palaišanā programma izdrukā tukšu sarakstu, nevis <code>FileNotFoundError</code>. Salīdzini ar <a href="#piemers">piemēru</a>.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
 <p class="task-number">2. uzdevums - </p><h2>Pievieno jaunu rezultātu un saglabā</h2>
 <p>Beigās katra spēle pievienos vienu ierakstu, nedzēšot vecos.</p>
@@ -117,7 +180,7 @@ top.sort(key=pec_punktiem)   # funkciju nodod bez iekavām - sort() to izsauks p
 <li><b>Atver</b> <code>64_scores.json</code> un saskaiti ierakstus.</li>
 <li><b>Pieraksti</b>, kāpēc te lieto režīmu <code>"w"</code>, nevis <code>"a"</code>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> failā ir trīs ieraksti, un JSON joprojām ir derīgs — sākas ar <code>[</code> un beidzas ar <code>]</code>.</p>
+<p class="done-when"><b>Gatavs, kad:</b> failā ir trīs ieraksti, un JSON joprojām ir derīgs — sākas ar <code>[</code> un beidzas ar <code>]</code>, tāpat kā <a href="#piemers">piemērā</a>.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
 <p class="task-number">3. uzdevums - </p><h2>Sakārto un parādi TOP 5</h2>
 <p>Beigās labākie rezultāti būs augšā.</p>
@@ -131,7 +194,7 @@ top.sort(key=pec_punktiem)   # funkciju nodod bez iekavām - sort() to izsauks p
 <li><b>Saglabā</b> failā tikai labākos piecus: pēc kārtošanas ieraksti <code class="language-python">top = top[:5]</code> un tikai tad saglabā sarakstu, kā 2. uzdevumā.</li>
 <li><b>Pieraksti</b> vienu secinājumu: ko dara <code>[:5]</code>, ja ierakstu ir tikai trīs.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> saraksts sākas ar lielāko punktu skaitu, failā <code>64_scores.json</code> nekad nav vairāk par 5 ierakstiem, un ar trim ierakstiem <code>[:5]</code> neizraisa kļūdu.</p>
+<p class="done-when"><b>Gatavs, kad:</b> saraksts sākas ar lielāko punktu skaitu, failā <code>64_scores.json</code> nekad nav vairāk par 5 ierakstiem, un ar trim ierakstiem <code>[:5]</code> neizraisa kļūdu. Izmēģini <a href="#piemers">piemērā</a>.</p>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Neļauj dublētiem vārdiem</summary>
 <p>Ja pamatdarbs ir gatavs, atjaunini esošo ierakstu, nevis pievieno jaunu.</p>
@@ -142,7 +205,7 @@ top.sort(key=pec_punktiem)   # funkciju nodod bez iekavām - sort() to izsauks p
 <li><b>Palaid</b> divas reizes ar to pašu vārdu un dažādiem punktiem.</li>
 <li><b>Pārbaudi</b>, ka failā ir tikai viens ieraksts ar šo vārdu.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> viens spēlētājs sarakstā parādās tikai vienu reizi, ar savu labāko rezultātu.</p>
+<p class="done-when"><b>Gatavs, kad:</b> viens spēlētājs sarakstā parādās tikai vienu reizi, ar savu labāko rezultātu. Salīdzini ar <a href="#piemers">piemēru</a>.</p>
 </details><section>
 <h2>Biežākās kļūdas:</h2>
 <div class="logic-box">
