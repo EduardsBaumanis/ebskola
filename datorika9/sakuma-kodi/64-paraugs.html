@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.4 piemērs: diagramma un saistītā rokasgrāmata</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #1f2933; background: #e5e7eb; line-height: 1.4; }
+.faili { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px 0; background: #d1d5db; border-bottom: 1px solid #9ca3af; }
+.faili button { font: 13px Consolas, monospace; padding: 7px 12px; border: 1px solid #9ca3af; border-bottom: 0; border-radius: 6px 6px 0 0; background: #e5e7eb; color: #374151; cursor: pointer; }
+.faili button[aria-selected="true"] { background: #fff; color: #111827; font-weight: bold; }
+.panelis { padding: 14px 12px 28px; }
+.panelis[hidden] { display: none; }
+.piezime { max-width: 640px; margin: 0 auto 10px; font-size: 13px; color: #4b5563; }
+/* Excel */
+.excel { max-width: 640px; margin: 0 auto; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); font-size: 12.5px; }
+.formulu-josla { display: flex; gap: 8px; align-items: center; padding: 5px 8px; border-bottom: 1px solid #d1d5db; font-family: Consolas, monospace; font-size: 12px; }
+.formulu-josla b { min-width: 34px; padding: 1px 4px; border: 1px solid #d1d5db; font-weight: normal; text-align: center; }
+.formulu-josla i { color: #6b7280; font-style: normal; }
+.formulu-josla span:last-child { overflow-wrap: anywhere; }
+.rezga-vieta { overflow: auto; }
+.rezgis { width: 100%; border-collapse: collapse; }
+.rezgis th, .rezgis td { padding: 3px 6px; border: 1px solid #e5e7eb; text-align: left; white-space: nowrap; }
+.rezgis thead th { background: #f3f4f6; color: #4b5563; font-weight: normal; text-align: center; }
+.rezgis tbody th { background: #f3f4f6; color: #4b5563; font-weight: normal; text-align: center; width: 34px; }
+.rezgis td.sk { text-align: right; }
+.rezgis td { cursor: cell; }
+.rezgis td.atlasits { outline: 2px solid #217346; outline-offset: -2px; }
+.rezgis .galva td { background: #2e5a3f; color: #fff; font-weight: bold; white-space: normal; vertical-align: bottom; }
+.rezgis td.aplauzts { white-space: normal; }
+.rezgis td.mainits { background: #fff7d6; }
+.diagrammas-vieta { padding: 12px; border-top: 1px solid #e5e7eb; text-align: center; }
+.ass-iestatijums { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; align-items: center; margin-bottom: 8px; font-size: 12px; }
+.ass-iestatijums button { font: inherit; padding: 2px 10px; border: 1px solid #9ca3af; border-radius: 3px; background: #fff; cursor: pointer; }
+.ass-iestatijums button[aria-pressed="true"] { background: #d9eadf; border-color: #217346; font-weight: bold; }
+.ass-bridinajums { min-height: 1.4em; margin: 6px 0 0; color: #b91c1c; font-size: 12px; }
+.diagramma svg { width: 100%; max-width: 360px; height: auto; border: 1px solid #d1d5db; }
+.lapas-cilnes { display: flex; gap: 2px; padding: 4px 8px; border-top: 1px solid #d1d5db; background: #f3f4f6; font-size: 12px; }
+.lapas-cilnes span { padding: 2px 10px; color: #4b5563; }
+.lapas-cilnes .aktiva { background: #fff; color: #217346; font-weight: bold; border-bottom: 2px solid #217346; }
+/* Word */
+.lapa { position: relative; max-width: 560px; min-height: 560px; margin: 0 auto 18px; padding: 54px 56px 64px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); font-size: 13px; }
+.galvene { position: absolute; top: 18px; left: 56px; right: 56px; color: #6b7280; font-size: 11px; }
+.kajene { position: absolute; bottom: 20px; left: 0; right: 0; color: #6b7280; font-size: 11px; text-align: center; }
+.lapa h1 { margin: 16px 0 6px; color: #2f5496; font-family: "Calibri Light", "Segoe UI", Arial, sans-serif; font-size: 19px; font-weight: normal; }
+.lapa p { margin: 0 0 8px; }
+.lapa ol { margin: 0 0 8px; padding-left: 22px; }
+.satura-virsraksts { margin: 0 0 8px; color: #2f5496; font-family: "Calibri Light", "Segoe UI", Arial, sans-serif; font-size: 18px; }
+.saturs { list-style: none; margin: 0; padding: 0; }
+.saturs li { display: flex; gap: 6px; margin: 3px 0; }
+.saturs li::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted #6b7280; margin-bottom: 5px; }
+.saturs li span:last-child { order: 2; }
+.saturs .l2 { padding-left: 18px; }
+.saturs .jauns span:first-child { background: #fff7d6; }
+.saistita { position: relative; display: inline-block; margin: 4px 0 10px; }
+.saistita svg { display: block; width: 100%; max-width: 340px; height: auto; border: 1px solid #d1d5db; }
+.izvelne { position: absolute; right: -6px; top: 40px; min-width: 150px; padding: 4px 0; background: #fff; border: 1px solid #c4c4c4; box-shadow: 0 2px 6px rgba(0,0,0,.25); font-size: 12px; text-align: left; }
+.izvelne span { display: block; padding: 3px 14px; color: #374151; }
+.izvelne .izcelts { background: #dbe7f6; color: #111827; font-weight: bold; }
+/* Edit Links dialogs */
+.dialogs { max-width: 600px; margin: 0 auto; background: #fff; border: 1px solid #9ca3af; box-shadow: 0 4px 12px rgba(0,0,0,.25); font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; }
+.dialogs-virsraksts { padding: 8px 12px; border-bottom: 1px solid #e5e7eb; font-size: 13px; }
+.dialogs-saturs { display: grid; grid-template-columns: 1fr 120px; gap: 12px; padding: 12px; }
+.saites { border: 1px solid #9ca3af; overflow: auto; }
+.saites table { width: 100%; border-collapse: collapse; }
+.saites th, .saites td { padding: 3px 6px; text-align: left; white-space: nowrap; }
+.saites th { border-bottom: 1px solid #d1d5db; font-weight: normal; color: #4b5563; }
+.saites tr.izv td { background: #cce4f7; }
+.pogas { display: flex; flex-direction: column; gap: 6px; }
+.pogas span { padding: 4px 6px; border: 1px solid #adadad; background: #e1e1e1; text-align: center; }
+.avota-info { grid-column: 1 / -1; display: grid; grid-template-columns: 100px 1fr; gap: 2px 8px; color: #374151; }
+.avota-info b { overflow-wrap: anywhere; }
+.koks { max-width: 600px; margin: 14px auto 0; padding: 10px 14px; background: #fff; border: 1px solid #d1d5db; font: 13px Consolas, monospace; white-space: pre; overflow: auto; }
+@media (max-width: 520px) {
+  .lapa { padding: 48px 22px 64px; }
+  .galvene { left: 22px; right: 22px; }
+  .dialogs-saturs { grid-template-columns: 1fr; }
+  .pogas { flex-direction: row; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<nav class="faili" role="tablist" aria-label="Arhīva tema6_64.zip faili">
+  <button type="button" role="tab" aria-selected="true" aria-controls="excel" data-cilne="excel">dati/testi_64.xlsx</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="word" data-cilne="word">rokasgramata_64.docx</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="saites" data-cilne="saites">Edit Links to Files</button>
+</nav>
+
+<section class="panelis" id="excel" role="tabpanel" aria-label="testi_64.xlsx, lapa Kopsavilkums">
+  <p class="piezime">Lapa <b>Kopsavilkums</b> pēc 3. uzdevuma: formulās ir tabulas kolonnu atsauces <code>speles_63[…]</code>, tāpēc tās redz arī 5 jaunās spēles (dzeltenās šūnas mainījās). Noklikšķini šūnu, lai redzētu formulu. Zem tabulas ir stabiņu diagramma — izmēģini, kā tā izskatās, ja ass sākas ar 60.</p>
+  <div class="excel">
+    <div class="formulu-josla"><b id="adrese">B2</b><i>fx</i><span id="formula">=COUNTIF(speles_63[līmenis];A2)</span></div>
+    <div class="rezga-vieta">
+      <table class="rezgis" id="kopsTabula">
+        <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+        <tbody>
+          <tr class="galva"><th>1</th><td>Līmenis</td><td>Spēles</td><td>Vidējie punkti</td><td>Vidējais laiks, s</td><td>Punkti sekundē</td><td>Daļa no spēlēm</td></tr>
+          <tr><th>2</th><td class="sk">1</td><td class="sk mainits" data-f="=COUNTIF(speles_63[līmenis];A2)">23</td><td class="sk mainits" data-f="=AVERAGEIF(speles_63[līmenis];A2;speles_63[punkti])">88,04</td><td class="sk mainits" data-f="=AVERAGEIF(speles_63[līmenis];A2;speles_63[laiks_s])">67,87</td><td class="sk mainits" data-f="=C2/D2">1,30</td><td class="sk mainits" data-f="=B2/$B$5">35%</td></tr>
+          <tr><th>3</th><td class="sk">2</td><td class="sk mainits" data-f="=COUNTIF(speles_63[līmenis];A3)">21</td><td class="sk mainits" data-f="=AVERAGEIF(speles_63[līmenis];A3;speles_63[punkti])">81,90</td><td class="sk mainits" data-f="=AVERAGEIF(speles_63[līmenis];A3;speles_63[laiks_s])">54,57</td><td class="sk mainits" data-f="=C3/D3">1,50</td><td class="sk mainits" data-f="=B3/$B$5">32%</td></tr>
+          <tr><th>4</th><td class="sk">3</td><td class="sk mainits" data-f="=COUNTIF(speles_63[līmenis];A4)">21</td><td class="sk mainits" data-f="=AVERAGEIF(speles_63[līmenis];A4;speles_63[punkti])">61,67</td><td class="sk mainits" data-f="=AVERAGEIF(speles_63[līmenis];A4;speles_63[laiks_s])">36,81</td><td class="sk mainits" data-f="=C4/D4">1,68</td><td class="sk mainits" data-f="=B4/$B$5">32%</td></tr>
+          <tr><th>5</th><td>Kopā</td><td class="sk mainits" data-f="=SUM(B2:B4)">65</td><td></td><td></td><td></td><td class="sk" data-f="=SUM(F2:F4)">100%</td></tr>
+          <tr><th>6</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th>7</th><td>Labākais rezultāts</td><td class="sk" data-f="=MAX(Dati!$D$2:$D$61)">120</td><td></td><td></td><td></td><td></td></tr>
+          <tr><th>8</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th>9</th><td colspan="6" class="aplauzts">Dubultklikšķis atvēra CSV ar nepareizu kodējumu, tāpēc garumzīmes sabojājās; imports ar UTF-8 un semikolu to novērsa.</td></tr>
+          <tr><th>10</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th>11</th><td class="aplauzts">2. līmenis, spēles ilgākas par 60 s</td><td class="sk" data-f='=AVERAGEIFS(Dati!$D$2:$D$61;Dati!$C$2:$C$61;2;Dati!$E$2:$E$61;"&gt;60")'>101,82</td><td></td><td></td><td></td><td></td></tr>
+          <tr><th>12</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th>13</th><td colspan="6" class="aplauzts">Kurš līmenis ir visgrūtākais?</td></tr>
+          <tr><th>14</th><td colspan="6" class="aplauzts">Visgrūtākais ir 3. līmenis, jo tajā ir vismazāk vidējo punktu. To vislabāk parāda stabiņu diagramma, jo tā salīdzina lielumu starp grupām. Sektoru diagramma maldina, jo trīs vidējo summa nav veselums, un līniju diagramma maldina, jo liek domāt par pārmaiņām laikā, lai gan līmeņi ir atsevišķas grupas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="diagrammas-vieta">
+      <div class="ass-iestatijums" role="group" aria-label="Format Axis → Bounds → Minimum">
+        <span>Format Axis → Bounds → Minimum:</span>
+        <button type="button" data-min="0" aria-pressed="true">0 (Reset)</button>
+        <button type="button" data-min="60" aria-pressed="false">60</button>
+      </div>
+      <div class="diagramma" id="excelDiagramma"></div>
+      <p class="ass-bridinajums" id="bridinajums"></p>
+    </div>
+    <div class="lapas-cilnes"><span>Dati</span><span class="aktiva">Kopsavilkums</span></div>
+  </div>
+</section>
+
+<section class="panelis" id="word" role="tabpanel" aria-label="rokasgramata_64.docx" hidden>
+  <p class="piezime">Rokasgrāmatā pirms „Biežākās kļūdas” ir jauna nodaļa „Testu rezultāti” ar <b>saistītu</b> diagrammu. Pēc <b>Update Link</b> tā rāda tos pašus 61,67 punktus 3. līmenī kā Excel. Satura rādītājs ir atjaunināts (jaunā rinda iekrāsota).</p>
+  <article class="lapa" aria-label="1. lappuse">
+    <div class="galvene">Zvaigžņu mednieks — rokasgrāmata</div>
+    <p class="satura-virsraksts">Saturs</p>
+    <ul class="saturs">
+      <li><span>Par spēli</span><span>2</span></li>
+      <li><span>Spēles sākšana</span><span>2</span></li>
+      <li class="l2"><span>Spēles atvēršana</span><span>2</span></li>
+      <li class="l2"><span>Sākuma ekrāns</span><span>2</span></li>
+      <li><span>Vadība</span><span>2</span></li>
+      <li><span>Noteikumi</span><span>3</span></li>
+      <li class="l2"><span>Punkti</span><span>3</span></li>
+      <li class="l2"><span>Dzīvības</span><span>3</span></li>
+      <li class="l2"><span>Bonuss</span><span>3</span></li>
+      <li class="l2"><span>Uzvara un zaudējums</span><span>3</span></li>
+      <li><span>Padomi spēlētājiem</span><span>4</span></li>
+      <li><span>Par rokasgrāmatu un avoti</span><span>4</span></li>
+      <li class="jauns"><span>Testu rezultāti</span><span>4</span></li>
+      <li><span>Biežākās kļūdas</span><span>5</span></li>
+      <li><span>Kontakti</span><span>5</span></li>
+    </ul>
+    <div class="kajene">1</div>
+  </article>
+  <article class="lapa" aria-label="4. lappuse, nodaļa Testu rezultāti">
+    <div class="galvene">Zvaigžņu mednieks — rokasgrāmata</div>
+    <h1>Testu rezultāti</h1>
+    <p>Diagramma rāda vidējos punktus katrā līmenī. Tā atjaunojas no faila testi_64.xlsx.</p>
+    <div class="saistita">
+      <div id="wordDiagramma"></div>
+      <div class="izvelne" aria-label="Peles labās pogas izvēlne">
+        <span>Cut</span><span>Copy</span><span>Paste Options</span><span class="izcelts">Update Link</span><span>Linked Worksheet Object ›</span>
+      </div>
+    </div>
+    <h1>Biežākās kļūdas</h1>
+    <ol>
+      <li>Spēle nereaģē uz bultiņām — noklikšķini spēles lapā un mēģini vēlreiz.</li>
+      <li>Pēc pārlūka atjaunošanas punkti ir 0 — spēle rezultātus nesaglabā, sāc no jauna.</li>
+    </ol>
+    <div class="kajene">4</div>
+  </article>
+</section>
+
+<section class="panelis" id="saites" role="tabpanel" aria-label="Edit Links to Files" hidden>
+  <p class="piezime">Word: <b>File → Info → Edit Links to Files</b> pēc <b>Change Source…</b>. Saite tagad norāda uz failu apakšmapē <code>dati</code>. Zemāk — saspiestā arhīva saturs.</p>
+  <div class="dialogs" role="img" aria-label="Dialoglodziņš Links ar vienu saiti uz dati\testi_64.xlsx">
+    <div class="dialogs-virsraksts">Links</div>
+    <div class="dialogs-saturs">
+      <div class="saites">
+        <table>
+          <thead><tr><th>Source file</th><th>Item</th><th>Type</th><th>Update</th></tr></thead>
+          <tbody><tr class="izv"><td>…\64\dati\testi_64.xlsx</td><td>Kopsavilkums!…</td><td>Worksheet</td><td>Auto</td></tr></tbody>
+        </table>
+      </div>
+      <div class="pogas"><span>Update Now</span><span>Open Source</span><span>Change Source…</span><span>Break Link</span></div>
+      <div class="avota-info">
+        <span>Source file:</span><b>C:\Users\…\Desktop\datorika9-tema6\64\dati\testi_64.xlsx</b>
+        <span>Update method:</span><span>Automatic update</span>
+      </div>
+    </div>
+  </div>
+<div class="koks">tema6_64.zip
+└── 64
+    ├── rokasgramata_64.docx
+    └── dati
+        └── testi_64.xlsx</div>
+</section>
+
+<script>
+// Failu cilnes: rāda vienu failu vienlaikus.
+document.querySelectorAll("[data-cilne]").forEach(function (poga) {
+  poga.addEventListener("click", function () {
+    document.querySelectorAll("[data-cilne]").forEach(function (cita) {
+      const izveleta = cita === poga;
+      cita.setAttribute("aria-selected", izveleta ? "true" : "false");
+      document.getElementById(cita.dataset.cilne).hidden = !izveleta;
+    });
+  });
+});
+
+// Kopsavilkums: klikšķis uz šūnas parāda tās formulu.
+const burti = ["A", "B", "C", "D", "E", "F"];
+document.querySelectorAll("#kopsTabula tbody td").forEach(function (td) {
+  td.addEventListener("click", function () {
+    document.querySelectorAll("#kopsTabula td.atlasits").forEach(function (c) { c.classList.remove("atlasits"); });
+    td.classList.add("atlasits");
+    const rinda = td.parentElement.querySelector("th").textContent;
+    const kolonna = Array.prototype.indexOf.call(td.parentElement.querySelectorAll("td"), td);
+    document.getElementById("adrese").textContent = burti[kolonna] + rinda;
+    document.getElementById("formula").textContent = td.dataset.f || td.textContent;
+  });
+});
+document.querySelector('#kopsTabula td[data-f^="=COUNTIF"]').classList.add("atlasits");
+
+// Stabiņu diagramma: vidējie punkti katrā līmenī.
+const vertibas = [88.04, 81.90, 61.67];
+function diagramma(min) {
+  const max = min === 0 ? 100 : 90;
+  const solis = min === 0 ? 20 : 5;
+  const augsa = 40, apaksa = 180, kreisa = 52, laba = 300;
+  function y(v) { return apaksa - (v - min) / (max - min) * (apaksa - augsa); }
+  let svg = '<svg viewBox="0 0 320 222" role="img" aria-label="Stabiņu diagramma: vidējie punkti 1. līmenī 88,04, 2. līmenī 81,90, 3. līmenī 61,67; ass sākas ar ' + min + '">';
+  svg += '<rect width="320" height="222" fill="#fff"/>';
+  svg += '<text x="176" y="22" font-size="14" text-anchor="middle" fill="#1f2933">Vidējie punkti katrā līmenī</text>';
+  for (let v = min; v <= max; v += solis) {
+    svg += '<line x1="' + kreisa + '" y1="' + y(v) + '" x2="' + laba + '" y2="' + y(v) + '" stroke="#e5e7eb"/>';
+    svg += '<text x="' + (kreisa - 5) + '" y="' + (y(v) + 4) + '" font-size="10" text-anchor="end" fill="#4b5563">' + v + '</text>';
+  }
+  vertibas.forEach(function (v, i) {
+    const x = kreisa + 18 + i * 80;
+    svg += '<rect x="' + x + '" y="' + y(v) + '" width="46" height="' + (apaksa - y(v)) + '" fill="#4472c4"/>';
+    svg += '<text x="' + (x + 23) + '" y="' + (y(v) - 4) + '" font-size="11" text-anchor="middle" fill="#1f2933">' + v.toFixed(2).replace(".", ",") + '</text>';
+    svg += '<text x="' + (x + 23) + '" y="' + (apaksa + 14) + '" font-size="11" text-anchor="middle" fill="#4b5563">' + (i + 1) + '</text>';
+  });
+  svg += '<line x1="' + kreisa + '" y1="' + apaksa + '" x2="' + laba + '" y2="' + apaksa + '" stroke="#9ca3af"/>';
+  svg += '<text x="176" y="214" font-size="11" text-anchor="middle" fill="#4b5563">Līmenis</text>';
+  svg += '<text x="14" y="110" font-size="11" text-anchor="middle" fill="#4b5563" transform="rotate(-90 14 110)">Vidējie punkti</text>';
+  return svg + '</svg>';
+}
+function zimetExcel(min) {
+  document.getElementById("excelDiagramma").innerHTML = diagramma(min);
+  document.getElementById("bridinajums").textContent = min === 0 ? "" :
+    "Maldina: 3. līmeņa stabiņš izskatās vairāk nekā 10 reizes zemāks, lai gan punktu ir tikai par 30% mazāk. Nospied 0 (Reset).";
+}
+document.querySelectorAll("[data-min]").forEach(function (poga) {
+  poga.addEventListener("click", function () {
+    document.querySelectorAll("[data-min]").forEach(function (cita) {
+      cita.setAttribute("aria-pressed", cita === poga ? "true" : "false");
+    });
+    zimetExcel(Number(poga.dataset.min));
+  });
+});
+zimetExcel(0);
+document.getElementById("wordDiagramma").innerHTML = diagramma(0);
+</script>
+</body>
+</html>

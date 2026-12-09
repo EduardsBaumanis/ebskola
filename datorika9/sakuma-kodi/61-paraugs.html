@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.1 piemērs: Zvaigžņu mednieks — sakārtota rokasgrāmata</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #1f2933; background: #e5e7eb; line-height: 1.45; }
+.logs { display: grid; grid-template-columns: 190px 1fr; min-height: 100vh; }
+.navigacija { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 10px 8px; background: #fff; border-right: 1px solid #d1d5db; font-size: 12.5px; }
+.navigacija h2 { margin: 0 0 6px; font-size: 14px; font-weight: normal; }
+.navigacija .cilne { display: inline-block; margin-bottom: 8px; padding: 2px 4px; border-bottom: 2px solid #2b579a; color: #2b579a; font-weight: bold; }
+.navigacija ul { list-style: none; margin: 0; padding: 0; }
+.navigacija a { display: block; padding: 3px 6px; border-radius: 3px; color: #1f2933; text-decoration: none; }
+.navigacija a:hover, .navigacija a:focus { background: #dbe7f6; outline: none; }
+.navigacija .l2 a { padding-left: 20px; color: #4b5563; }
+.dokuments { padding: 14px 12px 28px; min-width: 0; }
+.piezime { max-width: 560px; margin: 0 auto 12px; font-size: 13px; color: #4b5563; }
+/* A4 lappuses */
+.lapa { position: relative; max-width: 560px; min-height: 780px; margin: 0 auto 18px; padding: 54px 56px 70px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); font-size: 13px; }
+.lapa.ar-veri { padding-bottom: 120px; }
+.galvene { position: absolute; top: 18px; left: 56px; right: 56px; padding-bottom: 4px; color: #6b7280; font-size: 11px; }
+.kajene { position: absolute; bottom: 20px; left: 0; right: 0; color: #6b7280; font-size: 11px; text-align: center; }
+.lapa h1, .lapa h2, .nosaukums { font-family: "Calibri Light", "Segoe UI Light", "Segoe UI", Arial, sans-serif; font-weight: normal; }
+.lapa h1 { margin: 16px 0 6px; color: #1f6f43; font-size: 19px; }
+.lapa h2 { margin: 10px 0 4px; color: #2f5496; font-size: 15px; }
+.lapa p { margin: 0 0 8px; }
+.nosaukums { margin: 40px 0 2px; padding-bottom: 6px; border-bottom: 1px solid #d1d5db; color: #111827; font-size: 27px; letter-spacing: -.5px; }
+.versija { margin-bottom: 26px; color: #4b5563; }
+.satura-virsraksts { margin: 0 0 8px; color: #2f5496; font-family: "Calibri Light", "Segoe UI", Arial, sans-serif; font-size: 18px; }
+.saturs { list-style: none; margin: 0; padding: 0; }
+.saturs li { margin: 4px 0; }
+.saturs a { display: flex; gap: 6px; color: inherit; text-decoration: none; }
+.saturs a::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted #6b7280; margin-bottom: 5px; }
+.saturs a span:last-child { order: 2; }
+.saturs a:hover span:first-child { color: #1d4ed8; text-decoration: underline; }
+.saturs .l2 { padding-left: 18px; }
+.lapa ol, .lapa ul { margin: 0 0 8px; padding-left: 24px; }
+.lapa ol ol { list-style: lower-alpha; }
+figure { margin: 10px 0; text-align: center; }
+figure svg { width: 100%; max-width: 280px; height: auto; border: 1px solid #d1d5db; }
+figcaption { margin-top: 4px; color: #44546a; font-size: 12px; font-style: italic; }
+.veres { position: absolute; left: 56px; right: 56px; bottom: 44px; font-size: 10.5px; color: #374151; }
+.veres::before { content: ""; display: block; width: 40%; margin-bottom: 4px; border-top: 1px solid #9ca3af; }
+.veres p { margin: 0; overflow-wrap: anywhere; }
+sup { font-size: 9px; }
+@media (max-width: 620px) {
+  .logs { display: block; }
+  .navigacija { display: none; }
+  .lapa { padding: 48px 22px 64px; }
+  .lapa.ar-veri { padding-bottom: 130px; }
+  .galvene, .veres { left: 22px; right: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="logs">
+<nav class="navigacija" aria-label="Navigation Pane">
+  <h2>Navigation</h2>
+  <span class="cilne">Headings</span>
+  <ul>
+    <li><a href="#par-speli">Par spēli</a></li>
+    <li><a href="#sakums">Spēles sākšana</a></li>
+    <li class="l2"><a href="#atversana">Spēles atvēršana</a></li>
+    <li class="l2"><a href="#sakuma-ekrans">Sākuma ekrāns</a></li>
+    <li><a href="#vadiba">Vadība</a></li>
+    <li><a href="#noteikumi">Noteikumi</a></li>
+    <li class="l2"><a href="#punkti">Punkti</a></li>
+    <li class="l2"><a href="#dzivibas">Dzīvības</a></li>
+    <li class="l2"><a href="#bonuss">Bonuss</a></li>
+    <li class="l2"><a href="#uzvara">Uzvara un zaudējums</a></li>
+    <li><a href="#padomi">Padomi spēlētājiem</a></li>
+    <li><a href="#avoti">Par rokasgrāmatu un avoti</a></li>
+    <li><a href="#kludas">Biežākās kļūdas</a></li>
+    <li><a href="#kontakti">Kontakti</a></li>
+  </ul>
+</nav>
+
+<main class="dokuments">
+  <p class="piezime">rokasgramata_61.docx — 5 A4 lappuses. Kreisajā pusē ir Navigation Pane: tajā redzami tikai virsraksti ar stiliem Heading 1 un Heading 2. Noklikšķini virsrakstu vai satura rādītāja rindu, lai pārlēktu uz nodaļu.</p>
+
+  <article class="lapa" aria-label="1. lappuse">
+    <div class="galvene">Zvaigžņu mednieks — rokasgrāmata</div>
+    <p class="nosaukums">Zvaigžņu mednieks — spēles rokasgrāmata</p>
+    <p class="versija">Versija 1.0 · ebSkola parauga spēle Datorika 9. klasei</p>
+    <p class="satura-virsraksts">Contents</p>
+    <ul class="saturs">
+      <li><a href="#par-speli"><span>Par spēli</span><span>2</span></a></li>
+      <li><a href="#sakums"><span>Spēles sākšana</span><span>2</span></a></li>
+      <li class="l2"><a href="#atversana"><span>Spēles atvēršana</span><span>2</span></a></li>
+      <li class="l2"><a href="#sakuma-ekrans"><span>Sākuma ekrāns</span><span>2</span></a></li>
+      <li><a href="#vadiba"><span>Vadība</span><span>3</span></a></li>
+      <li><a href="#noteikumi"><span>Noteikumi</span><span>3</span></a></li>
+      <li class="l2"><a href="#punkti"><span>Punkti</span><span>3</span></a></li>
+      <li class="l2"><a href="#dzivibas"><span>Dzīvības</span><span>3</span></a></li>
+      <li class="l2"><a href="#bonuss"><span>Bonuss</span><span>3</span></a></li>
+      <li class="l2"><a href="#uzvara"><span>Uzvara un zaudējums</span><span>4</span></a></li>
+      <li><a href="#padomi"><span>Padomi spēlētājiem</span><span>4</span></a></li>
+      <li><a href="#avoti"><span>Par rokasgrāmatu un avoti</span><span>4</span></a></li>
+      <li><a href="#kludas"><span>Biežākās kļūdas</span><span>5</span></a></li>
+      <li><a href="#kontakti"><span>Kontakti</span><span>5</span></a></li>
+    </ul>
+    <div class="kajene">1</div>
+  </article>
+
+  <article class="lapa ar-veri" aria-label="2. lappuse">
+    <div class="galvene">Zvaigžņu mednieks — rokasgrāmata</div>
+    <h1 id="par-speli">Par spēli</h1>
+    <p>Zvaigžņu mednieks ir vienkārša pārlūkspēle vienam spēlētājam. Tu vadi zilo kvadrātu spēles laukumā, izvairies no sarkanā pretinieka un krāj punktus. Spēle darbojas jebkurā mūsdienu pārlūkā datorā, un tai nekas nav jāinstalē.</p>
+    <p>Šī rokasgrāmata paskaidro, kā spēli atvērt un sākt, kā vadīt spēlētāju, kā skaita punktus un dzīvības un kā uzvarēt. Beigās ir padomi spēlētājiem un informācija par avotiem.</p>
+    <h1 id="sakums">Spēles sākšana</h1>
+    <h2 id="atversana">Spēles atvēršana</h2>
+    <p>Atver spēles saiti pārlūkā (Edge, Chrome vai Firefox). Ja spēle saglabāta tavā datorā, atver failu index.html ar peles labo pogu un izvēlies Open with → Edge. Kad fails jau ir datorā, spēlei nav vajadzīgs interneta savienojums.</p>
+    <h2 id="sakuma-ekrans">Sākuma ekrāns</h2>
+    <p>Sākuma ekrānā redzams spēles nosaukums, īsi noteikumi un spēles mērķis. Lai sāktu, nospied pogu Sākt spēli. Spēle sākas uzreiz: pretinieks sāk kustēties no laukuma labās malas.</p>
+    <figure>
+      <svg viewBox="0 0 300 150" role="img" aria-label="Spēles sākuma ekrāns ar nosaukumu, noteikumiem un pogu Sākt spēli"><rect width="300" height="150" fill="#fff"/><text x="12" y="28" font-size="18" font-weight="bold" fill="#111">Zvaigžņu mednieks</text><text x="12" y="56" font-size="13" font-weight="bold" fill="#111">Noteikumi</text><text x="12" y="80" font-size="9.5" fill="#111">Ar bultiņām vai pogām vadi zilo kvadrātu. Izvairies no sarkanā pretinieka.</text><text x="12" y="100" font-size="9.5" fill="#111">Sasniedz 100 punktus. Dzīvības: 3.</text><rect x="12" y="112" width="56" height="26" rx="2" fill="#efefef" stroke="#767676"/><text x="40" y="129" font-size="9.5" text-anchor="middle" fill="#111">Sākt spēli</text></svg>
+      <figcaption>1. attēls. Spēles sākuma ekrāns<sup>1</sup></figcaption>
+    </figure>
+    <div class="veres"><p><sup>1</sup> Ekrānuzņēmums no ebSkola parauga spēles “Zvaigžņu mednieks”, https://ebskola.lv/datorika9/sakuma-kodi/56.html, MIT licence, skatīts 2026. gada 9. decembrī.</p></div>
+    <div class="kajene">2</div>
+  </article>
+
+  <article class="lapa" aria-label="3. lappuse">
+    <div class="galvene">Zvaigžņu mednieks — rokasgrāmata</div>
+    <h1 id="vadiba">Vadība</h1>
+    <p>Spēlētāju var vadīt ar tastatūru vai ar pogām zem spēles laukuma. Katrs spiediens pārvieto zilo kvadrātu par 10 pikseļiem.</p>
+    <ol>
+      <li>Tastatūra:
+        <ol>
+          <li>bultiņa pa kreisi (←) — pārvieto spēlētāju pa kreisi;</li>
+          <li>bultiņa pa labi (→) — pārvieto pa labi;</li>
+          <li>bultiņa uz augšu (↑) — pārvieto uz augšu;</li>
+          <li>bultiņa uz leju (↓) — pārvieto uz leju.</li>
+        </ol>
+      </li>
+      <li>Pogas zem laukuma:
+        <ol>
+          <li>←, →, ↑ un ↓ — tās pašas kustības ar peli vai skārienekrānā;</li>
+          <li>Beigt spēli — aptur spēli un parāda rezultātu.</li>
+        </ol>
+      </li>
+    </ol>
+    <h1 id="noteikumi">Noteikumi</h1>
+    <p>Spēles mērķis ir sakrāt 100 punktus, pirms beidzas dzīvības.</p>
+    <h2 id="punkti">Punkti</h2>
+    <ol>
+      <li>Katru reizi, kad pretinieks izskrien cauri visam laukumam un atgriežas labajā malā, tu saņem 5 punktus.</li>
+      <li>Par savāktu bonusu saņem 25 punktus.</li>
+      <li>Punktu skaits redzams virs laukuma.</li>
+    </ol>
+    <h2 id="dzivibas">Dzīvības</h2>
+    <p>Spēles sākumā tev ir 3 dzīvības. Ja zilais kvadrāts saskaras ar sarkano pretinieku, tu zaudē vienu dzīvību, un abi atgriežas sākuma vietā.</p>
+    <h2 id="bonuss">Bonuss</h2>
+    <p>Laukumā parādās dzeltena monēta. Kad to savāc, saņem 25 punktus, un monēta parādās citā nejaušā vietā.</p>
+    <div class="kajene">3</div>
+  </article>
+
+  <article class="lapa" aria-label="4. lappuse">
+    <div class="galvene">Zvaigžņu mednieks — rokasgrāmata</div>
+    <h2 id="uzvara">Uzvara un zaudējums</h2>
+    <ol>
+      <li>Uzvara: sakrāj 100 punktus.</li>
+      <li>Zaudējums: zaudē visas 3 dzīvības.</li>
+      <li>Pēc spēles beigām nospied Spēlēt vēlreiz, lai sāktu no jauna ar 0 punktiem un 3 dzīvībām.</li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 300 250" role="img" aria-label="Spēles ekrāns: zils spēlētājs, sarkans pretinieks un dzeltena monēta; virs laukuma Punkti: 30 | Dzīvības: 2"><rect width="300" height="250" fill="#fff"/><text x="12" y="28" font-size="18" font-weight="bold" fill="#111">Zvaigžņu mednieks</text><text x="12" y="54" font-size="10" fill="#111">Punkti: 30 | Dzīvības: 2</text><rect x="12" y="66" width="276" height="140" fill="#eef5fd" stroke="#2a5d8f" stroke-width="2"/><rect x="88" y="120" width="26" height="26" fill="#245c94"/><circle cx="174" cy="180" r="13" fill="#f6c026"/><rect x="192" y="166" width="26" height="26" fill="#b22222"/><g font-size="10" fill="#111" text-anchor="middle"><rect x="12" y="214" width="34" height="28" rx="2" fill="#efefef" stroke="#767676"/><text x="29" y="232">←</text><rect x="52" y="214" width="34" height="28" rx="2" fill="#efefef" stroke="#767676"/><text x="69" y="232">→</text><rect x="92" y="214" width="34" height="28" rx="2" fill="#efefef" stroke="#767676"/><text x="109" y="232">↑</text><rect x="132" y="214" width="34" height="28" rx="2" fill="#efefef" stroke="#767676"/><text x="149" y="232">↓</text><rect x="172" y="214" width="76" height="28" rx="2" fill="#efefef" stroke="#767676"/><text x="210" y="232">Beigt spēli</text></g></svg>
+      <figcaption>2. attēls. Spēles ekrāns ar punktiem un dzīvībām</figcaption>
+    </figure>
+    <h1 id="padomi">Padomi spēlētājiem</h1>
+    <ul>
+      <li>Turies tālāk no laukuma labās malas, kur pretinieks parādās no jauna.</li>
+      <li>Bonusu vāc tad, kad pretinieks ir tālu.</li>
+      <li>Ja grūti vadīt ar tastatūru, izmanto pogas zem laukuma.</li>
+      <li>Pēc katras spēles salīdzini savu rezultātu ar iepriekšējo.</li>
+    </ul>
+    <h1 id="avoti">Par rokasgrāmatu un avoti</h1>
+    <p>Zvaigžņu mednieks ir ebSkola Datorika 9. klases kursa parauga spēle. Tās kods ir publicēts ar MIT licenci. Licence ļauj spēli izmantot, mainīt un izplatīt, ja saglabā autora norādi un licences tekstu.</p>
+    <p>Ekrānuzņēmumi šajā rokasgrāmatā uzņemti no parauga spēles ebSkola tīmekļvietnē: https://ebskola.lv/datorika9/sakuma-kodi/56.html.</p>
+    <div class="kajene">4</div>
+  </article>
+
+  <article class="lapa" aria-label="5. lappuse">
+    <div class="galvene">Zvaigžņu mednieks — rokasgrāmata</div>
+    <h1 id="kludas">Biežākās kļūdas</h1>
+    <ol>
+      <li>Spēle nereaģē uz bultiņām — noklikšķini spēles lapā un mēģini vēlreiz.</li>
+      <li>Laukums vai pogas neietilpst ekrānā — samazini pārlūka mērogu ar Ctrl un mīnusa taustiņu (−).</li>
+    </ol>
+    <h1 id="kontakti">Kontakti</h1>
+    <p>Jautājumus par spēli uzdod skolotājam.</p>
+    <div class="kajene">5</div>
+  </article>
+</main>
+</div>
+<script>
+// Pārlec uz virsrakstu tikai šajā lapā (kā Navigation Pane vai Ctrl + klikšķis satura rādītājā).
+document.querySelectorAll('a[href^="#"]').forEach(function (saite) {
+  saite.addEventListener("click", function (notikums) {
+    const merkis = document.getElementById(decodeURIComponent(saite.getAttribute("href").slice(1)));
+    if (!merkis) { return; }
+    notikums.preventDefault();
+    window.scrollTo({ top: merkis.getBoundingClientRect().top + window.scrollY - 12, behavior: "smooth" });
+  });
+});
+</script>
+</body>
+</html>

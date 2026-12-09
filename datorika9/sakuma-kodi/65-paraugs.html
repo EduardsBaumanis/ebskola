@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.5 piemērs: prezentācija klases spēļu turnīram</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1f2933; background: #e5e7eb; line-height: 1.4; }
+.faili { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px 0; background: #d1d5db; border-bottom: 1px solid #9ca3af; }
+.faili button { font: 13px Consolas, monospace; padding: 7px 12px; border: 1px solid #9ca3af; border-bottom: 0; border-radius: 6px 6px 0 0; background: #e5e7eb; color: #374151; cursor: pointer; }
+.faili button[aria-selected="true"] { background: #fff; color: #111827; font-weight: bold; }
+.panelis { padding: 14px 12px 28px; }
+.panelis[hidden] { display: none; }
+.piezime { max-width: 640px; margin: 0 auto 10px; font-size: 13px; color: #4b5563; }
+
+/* Slaidu šablons: viens fonts (Arial) un viena krāsu shēma visiem slaidiem. */
+.slaids { container-type: inline-size; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #1f2933; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.slaids .ieksa { position: absolute; inset: 0; padding: 5cqw 6cqw; border-top: 1.6cqw solid #2e75b6; }
+.slaids h2 { margin: 0 0 3cqw; color: #1f4e79; font-size: 5.2cqw; line-height: 1.15; }
+.slaids p, .slaids li { font-size: 3.4cqw; margin: 0 0 1.4cqw; }
+.slaids ul { margin: 0; padding-left: 4cqw; }
+.slaids .doma { margin-top: 6cqw; font-size: 5cqw; line-height: 1.3; color: #1f2933; }
+.slaids .liels { font-size: 4.4cqw; line-height: 1.5; }
+.slaids .titulslaids { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: #1f4e79; border-top: 0; color: #fff; }
+.slaids .titulslaids h2 { color: #fff; font-size: 8cqw; margin-bottom: 2cqw; }
+.slaids .titulslaids p { color: #dbe7f6; font-size: 3.4cqw; }
+.slaids .divas { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4cqw; align-items: start; }
+.slaids svg { width: 100%; height: auto; border: 1px solid #d1d5db; }
+.slaids .avots { margin-top: 1cqw; font-size: 2.3cqw; color: #4b5563; }
+.slaids a { color: #2e75b6; }
+.slaids table { width: 100%; border-collapse: collapse; font-size: 2.45cqw; }
+.slaids th, .slaids td { padding: .7cqw 1cqw; border: 1px solid #bcd0e6; text-align: left; vertical-align: top; }
+.slaids thead th { background: #2e75b6; color: #fff; }
+.slaids tbody th { background: #eaf1fa; color: #1f4e79; }
+.slaids .secinajums { margin-top: 2cqw; font-size: 2.8cqw; }
+.slaids .blivs { padding: 3.5cqw 5cqw; }
+.slaids .blivs h2 { font-size: 4.4cqw; margin-bottom: 1.6cqw; }
+.slaids .blivs table { font-size: 2.25cqw; }
+.slaids .atsauces li { font-size: 2.6cqw; margin-bottom: 1.6cqw; overflow-wrap: anywhere; }
+.slaids .skaitli { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; margin: 2cqw 0 3cqw; text-align: center; }
+.slaids .skaitli div { padding: 2cqw 1cqw; background: #eaf1fa; border-radius: 1cqw; }
+.slaids .skaitli b { display: block; color: #1f4e79; font-size: 6cqw; }
+.slaids .skaitli span { font-size: 2.8cqw; }
+
+/* Normal skats ar piezīmēm */
+.skats { max-width: 640px; margin: 0 auto; }
+.vadiba { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 6px; font-size: 13px; }
+.vadiba button { font: inherit; padding: 4px 12px; border: 1px solid #9ca3af; border-radius: 4px; background: #fff; cursor: pointer; }
+.vadiba button:disabled { opacity: .4; cursor: default; }
+.sikteli { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.sikteli button { width: 30px; padding: 3px 0; font: 12px "Segoe UI", Arial, sans-serif; border: 1px solid #9ca3af; border-radius: 3px; background: #fff; cursor: pointer; }
+.sikteli button[aria-current="true"] { background: #2e75b6; border-color: #1f4e79; color: #fff; font-weight: bold; }
+.piezimes { padding: 8px 12px; background: #fff; border: 1px solid #d1d5db; font-size: 13px; min-height: 92px; }
+.piezimes b { display: block; margin-bottom: 2px; color: #6b7280; font-size: 11px; font-weight: normal; text-transform: uppercase; letter-spacing: .04em; }
+
+/* Izdales materiāls: 3 slaidi lapā ar līnijām piezīmēm */
+.lapa { max-width: 520px; margin: 0 auto 18px; padding: 34px 34px 26px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.lapa-rinda { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
+.linijas { background: repeating-linear-gradient(#fff 0 21px, #9ca3af 21px 22px); }
+.lapas-nr { margin: 0; font-size: 11px; color: #6b7280; text-align: right; }
+@media (max-width: 480px) { .lapa { padding: 20px 14px; } .lapa-rinda { gap: 10px; } }
+</style>
+</head>
+<body>
+<nav class="faili" role="tablist" aria-label="Iesniedzamie faili">
+  <button type="button" role="tab" aria-selected="true" aria-controls="prezentacija" data-cilne="prezentacija">prezentacija_65.pptx</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="izdales" data-cilne="izdales">prezentacija_65_izdales.pdf</button>
+</nav>
+
+<section class="panelis" id="prezentacija" role="tabpanel" aria-label="Prezentācija ar runātāja piezīmēm">
+  <p class="piezime">8 slaidi klases spēļu turnīram, 3 minūtes. Visos slaidos ir viens fonts un viena krāsu shēma no slaidu šablona, un katrā slaidā ir viena doma. Zem slaida ir runātāja piezīmes — klausītāji tās neredz. Pārslēdz slaidus ar pogām vai bultiņām.</p>
+  <div class="skats">
+    <div class="slaids" id="lielaisSlaids" aria-live="polite"></div>
+    <div class="vadiba">
+      <button type="button" id="atpakal">← Iepriekšējais</button>
+      <span id="numurs">1. slaids no 8</span>
+      <button type="button" id="uzpriekšu">Nākamais →</button>
+    </div>
+    <div class="sikteli" id="sikteli" aria-label="Slaidu saraksts"></div>
+    <div class="piezimes" style="margin-top:8px"><b>Notes</b><span id="piezimes"></span></div>
+  </div>
+</section>
+
+<section class="panelis" id="izdales" role="tabpanel" aria-label="Izdales materiāls PDF" hidden>
+  <p class="piezime">File → Export → Create PDF/XPS → Options…: <b>Publish what: Handouts</b>, <b>Slides per page: 3</b>. Katrā lapā trīs slaidi un blakus līnijas piezīmēm; 8 slaidi aizņem 3 lapas.</p>
+  <div id="lapas"></div>
+</section>
+
+<script>
+const ekrans = '<svg viewBox="0 0 300 230" role="img" aria-label="Spēles ekrāns: zils spēlētājs, sarkans pretinieks un dzeltena monēta"><rect width="300" height="230" fill="#fff"/><text x="12" y="26" font-size="17" font-weight="bold" fill="#111">Zvaigžņu mednieks</text><text x="12" y="50" font-size="10" fill="#111">Punkti: 30 | Dzīvības: 2</text><rect x="12" y="60" width="276" height="130" fill="#eef5fd" stroke="#2a5d8f" stroke-width="2"/><rect x="88" y="110" width="26" height="26" fill="#245c94"/><circle cx="174" cy="165" r="13" fill="#f6c026"/><rect x="192" y="152" width="26" height="26" fill="#b22222"/><g font-size="10" fill="#111" text-anchor="middle"><rect x="12" y="196" width="34" height="26" rx="2" fill="#efefef" stroke="#767676"/><text x="29" y="213">←</text><rect x="52" y="196" width="34" height="26" rx="2" fill="#efefef" stroke="#767676"/><text x="69" y="213">→</text><rect x="92" y="196" width="34" height="26" rx="2" fill="#efefef" stroke="#767676"/><text x="109" y="213">↑</text><rect x="132" y="196" width="34" height="26" rx="2" fill="#efefef" stroke="#767676"/><text x="149" y="213">↓</text><rect x="172" y="196" width="76" height="26" rx="2" fill="#efefef" stroke="#767676"/><text x="210" y="213">Beigt spēli</text></g></svg>';
+
+const slaidi = [
+  {
+    html: '<div class="ieksa titulslaids"><h2>Zvaigžņu mednieks</h2><p>Prezentācija klases spēļu turnīram · 9.b klase</p></div>',
+    piezimes: "Sveiki! Mēs parādīsim spēli „Zvaigžņu mednieks”, ko izveidojām datorikas stundās. Turnīrā jūs to spēlēsiet paši, tāpēc pastāstīšu, kā tajā uzvarēt. Mēģinājums: 2:45"
+  },
+  {
+    html: '<div class="ieksa"><h2>Par spēli</h2><p class="doma">Izvairies no sarkanā pretinieka un savāc 100 punktus.</p></div>',
+    piezimes: "Zvaigžņu mednieks ir vienkārša pārlūkspēle vienam spēlētājam, ko izveidojām 5. tēmā. Tu vadi zilo kvadrātu un izvairies no sarkanā pretinieka. Par katru pretinieka skrējienu cauri laukumam saņem 5 punktus, par dzelteno monētu — 25. Uzvari ar 100 punktiem un zaudē, kad beigušās trīs dzīvības."
+  },
+  {
+    html: '<div class="ieksa"><h2>Kā spēlēt</h2><p class="liels">Bultiņas vai pogas — kustība<br>Pieskāriens pretiniekam — mīnus dzīvība</p></div>',
+    piezimes: "Spēlētāju vada ar bultiņām vai ar pogām zem laukuma, tāpēc var spēlēt arī telefonā. Ja pieskaries pretiniekam, zaudē vienu dzīvību, un abi atgriežas sākumā. Monēta pēc savākšanas pārlec citur, tāpēc pirms tās ķeršanas paskaties, kur ir pretinieks."
+  },
+  {
+    html: '<div class="ieksa"><h2>Spēles ekrāns</h2><div class="divas"><div>' + ekrans + '<p class="avots">Avots: ebSkola, MIT licence</p></div><div><p>Zils — tu</p><p>Sarkans — pretinieks</p><p>Dzeltens — monēta (+25)</p><p style="margin-top:3cqw"><a href="https://ebskola.lv/datorika9/sakuma-kodi/56.html" target="_blank" rel="noopener noreferrer">Spēlē pats</a></p></div></div></div>',
+    piezimes: "Šādi izskatās spēle: augšā ir punkti un dzīvības, zilais kvadrāts esi tu, sarkanais — pretinieks. Dzeltenā monēta dod 25 punktus. Saite „Spēlē pats” atver spēli, un to varat izmēģināt jau tagad."
+  },
+  {
+    html: '<div class="ieksa blivs"><h2>Kā mūsu spēle izskatās blakus citām</h2><table><thead><tr><th>Kritērijs</th><th>Zvaigžņu mednieks</th><th>Surf (Edge)</th><th>Dinozaurs (Chrome)</th></tr></thead><tbody><tr><th>Mērķis</th><td>sakrāt 100 punktus</td><td>noslīdēt pēc iespējas tālāk</td><td>noskriet pēc iespējas tālāk</td></tr><tr><th>Vadība</th><td>bultiņas vai pogas</td><td>bultiņas vai pele</td><td>atstarpe vai ↑ — lēciens</td></tr><tr><th>Grūtība</th><td>3 dzīvības, 3 līmeņi</td><td>3 dzīvības, ātrums pieaug</td><td>1 sadursme — beigas, ātrums pieaug</td></tr><tr><th>Izskats</th><td>vienkrāsaini kvadrāti</td><td>krāsaina pikseļu grafika</td><td>melnbalta pikseļu grafika</td></tr></tbody></table><p class="secinajums">Mūsu spēlei ir skaidrs mērķis un pogas telefonam, bet grūtība spēles laikā nepieaug un izskats ir vienkāršāks.</p></div>',
+    piezimes: "Salīdzinājām ar divām līdzīgām spēlēm — Edge Surf un Chrome dinozauru — un katru spēlējām 3 minūtes. Visās trijās jāizvairās no šķēršļiem, bet tajās ātrums pieaug, tāpēc spēle kļūst arvien grūtāka. Mūsu spēlei ir skaidrs mērķis un pogas telefonam, bet pieaugošu grūtību un izskatu vēl varam uzlabot."
+  },
+  {
+    html: '<div class="ieksa"><h2>Testu rezultāti</h2><p>60 testa spēles trīs līmeņos — vidējie punkti:</p><div class="skaitli"><div><b>87</b><span>1. līmenis</span></div><div><b>81</b><span>2. līmenis</span></div><div><b>67,5</b><span>3. līmenis</span></div></div><p class="liels">3. līmenis ir visgrūtākais</p></div>',
+    piezimes: "Klasesbiedri nospēlēja 60 testa spēles trīs līmeņos ar dažādu pretinieka ātrumu. Jo ātrāks pretinieks, jo mazāk punktu, tāpēc 3. līmenis ir visgrūtākais. Turnīrā iesakām sākt ar 1. līmeni."
+  },
+  {
+    html: '<div class="ieksa"><h2>Avoti</h2><ul class="atsauces"><li>“Zvaigžņu mednieks” — ebSkola — https://ebskola.lv/datorika9/sakuma-kodi/56.html — MIT, skatīts 09.12.2026.</li><li>Surf — Microsoft — edge://surf — © visas tiesības aizsargātas, skatīts 09.12.2026.</li><li>Dinozaura spēle — Google — chrome://dino — © visas tiesības aizsargātas, skatīts 09.12.2026.</li></ul></div>',
+    piezimes: "Šeit ir avoti visām spēlēm, ko rādījām. Parauga spēlei ir MIT licence, tāpēc tās ekrānuzņēmumu drīkstam rādīt ar autora norādi. Surf un dinozaurs pieder Microsoft un Google, tāpēc tos tikai salīdzinājām un to attēlus neizmantojām."
+  },
+  {
+    html: '<div class="ieksa titulslaids"><h2>Paldies!</h2><p>Jautājumi?</p></div>',
+    piezimes: "Paldies par uzmanību! Tagad varat uzdot jautājumus, un pēc tam sākam turnīru."
+  }
+];
+
+// Failu cilnes.
+document.querySelectorAll("[data-cilne]").forEach(function (poga) {
+  poga.addEventListener("click", function () {
+    document.querySelectorAll("[data-cilne]").forEach(function (cita) {
+      const izveleta = cita === poga;
+      cita.setAttribute("aria-selected", izveleta ? "true" : "false");
+      document.getElementById(cita.dataset.cilne).hidden = !izveleta;
+    });
+  });
+});
+
+// Normal skats: viens slaids un tā piezīmes.
+let aktivais = 0;
+const sikteli = document.getElementById("sikteli");
+slaidi.forEach(function (s, i) {
+  const poga = document.createElement("button");
+  poga.type = "button";
+  poga.textContent = i + 1;
+  poga.setAttribute("aria-label", (i + 1) + ". slaids");
+  poga.addEventListener("click", function () { paradit(i); });
+  sikteli.appendChild(poga);
+});
+function paradit(i) {
+  aktivais = Math.max(0, Math.min(slaidi.length - 1, i));
+  document.getElementById("lielaisSlaids").innerHTML = slaidi[aktivais].html;
+  document.getElementById("piezimes").textContent = slaidi[aktivais].piezimes;
+  document.getElementById("numurs").textContent = (aktivais + 1) + ". slaids no " + slaidi.length;
+  document.getElementById("atpakal").disabled = aktivais === 0;
+  document.getElementById("uzpriekšu").disabled = aktivais === slaidi.length - 1;
+  sikteli.querySelectorAll("button").forEach(function (b, k) {
+    b.setAttribute("aria-current", k === aktivais ? "true" : "false");
+  });
+}
+document.getElementById("atpakal").addEventListener("click", function () { paradit(aktivais - 1); });
+document.getElementById("uzpriekšu").addEventListener("click", function () { paradit(aktivais + 1); });
+document.addEventListener("keydown", function (e) {
+  if (document.getElementById("prezentacija").hidden) { return; }
+  if (e.key === "ArrowRight") { paradit(aktivais + 1); }
+  if (e.key === "ArrowLeft") { paradit(aktivais - 1); }
+});
+paradit(0);
+
+// Izdales materiāls: pa trim slaidiem lapā.
+const lapas = document.getElementById("lapas");
+for (let sakums = 0; sakums < slaidi.length; sakums += 3) {
+  const lapa = document.createElement("article");
+  lapa.className = "lapa";
+  lapa.setAttribute("aria-label", (sakums / 3 + 1) + ". lapa");
+  slaidi.slice(sakums, sakums + 3).forEach(function (s) {
+    const rinda = document.createElement("div");
+    rinda.className = "lapa-rinda";
+    rinda.innerHTML = '<div class="slaids">' + s.html + '</div><div class="linijas" aria-hidden="true"></div>';
+    lapa.appendChild(rinda);
+  });
+  const nr = document.createElement("p");
+  nr.className = "lapas-nr";
+  nr.textContent = sakums / 3 + 1;
+  lapa.appendChild(nr);
+  lapas.appendChild(lapa);
+}
+</script>
+</body>
+</html>

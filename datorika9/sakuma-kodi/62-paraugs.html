@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.2 piemērs: noformēts iesniegums un atrisināts paziņojums</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #1f2933; background: #e5e7eb; line-height: 1.45; }
+.faili { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px 0; background: #d1d5db; border-bottom: 1px solid #9ca3af; }
+.faili button { font: 13px Consolas, monospace; padding: 7px 12px; border: 1px solid #9ca3af; border-bottom: 0; border-radius: 6px 6px 0 0; background: #e5e7eb; color: #374151; cursor: pointer; }
+.faili button[aria-selected="true"] { background: #fff; color: #111827; font-weight: bold; }
+.panelis { padding: 14px 12px 28px; }
+.panelis[hidden] { display: none; }
+.piezime { max-width: 560px; margin: 0 auto 10px; font-size: 13px; color: #4b5563; }
+.riki { max-width: 560px; margin: 0 auto 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.riki button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid #9ca3af; border-radius: 4px; background: #fff; cursor: pointer; }
+.riki button[aria-pressed="true"] { background: #c7dcf2; border-color: #2b579a; }
+.josla { max-width: 560px; margin: 0 auto 8px; padding: 6px 10px; border: 1px solid #9fb8d8; background: #eaf1fa; font-size: 12.5px; }
+/* A4: 21 cm = 560 px, tātad 1 cm ≈ 26,7 px. Malas: kreisā 3 cm, pārējās 2 cm. */
+.lapa { position: relative; max-width: 560px; min-height: 792px; margin: 0 auto 18px; padding: 53px 53px 53px 80px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.iesniegums { font-family: "Times New Roman", Times, serif; font-size: 12.5px; line-height: 1.2; color: #000; }
+.iesniegums p { margin: 0; }
+.iesniegums .pec { margin-bottom: 14px; }
+.centrs { text-align: center; }
+.adresats { margin-left: 240px; }
+.taisnots { text-align: justify; }
+.pa-labi { text-align: right; }
+.zimes .atst { position: relative; }
+.zimes .atst::after { content: "·"; position: absolute; left: 50%; top: 0; transform: translateX(-50%); color: #2b579a; }
+.zimes p::after { content: "¶"; margin-left: 1px; color: #2b579a; }
+/* Word Info skats */
+.info { max-width: 560px; margin: 0 auto; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); font-size: 13px; }
+.info h2 { margin: 0; padding: 14px 18px 10px; font-weight: normal; font-size: 22px; border-bottom: 1px solid #e5e7eb; }
+.info-rinda { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #e5e7eb; }
+.info-rinda .ikona { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px; border: 1px solid #d1d5db; font-size: 12px; text-align: center; }
+.info-rinda .ikona span { font-size: 22px; }
+.info-rinda h3 { margin: 0 0 2px; font-size: 14px; }
+.info-rinda p { margin: 0; color: #374151; }
+.ipasibas { padding: 12px 18px 16px; }
+.ipasibas table { border-collapse: collapse; font-size: 12.5px; }
+.ipasibas td { padding: 3px 14px 3px 0; }
+.ipasibas td:first-child { color: #4b5563; }
+.tukss { color: #6b7280; font-style: italic; }
+/* kluda_62.docx */
+.dok { font-size: 13px; }
+.dok h1 { margin: 0 0 10px; color: #2f5496; font-family: "Calibri Light", "Segoe UI", Arial, sans-serif; font-size: 22px; font-weight: normal; }
+.dok h2 { margin: 18px 0 6px; color: #2f5496; font-family: "Calibri Light", "Segoe UI", Arial, sans-serif; font-size: 16px; font-weight: normal; }
+.dok ol { margin: 0 0 8px; padding-left: 22px; }
+.dok p { margin: 0 0 8px; }
+.dok a { color: #1d4ed8; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .lapa { padding: 40px 22px 40px 30px; min-height: 0; }
+  .adresats { margin-left: 45%; }
+  .info-rinda { grid-template-columns: 80px 1fr; }
+}
+</style>
+</head>
+<body>
+<nav class="faili" role="tablist" aria-label="Iesniedzamie faili">
+  <button type="button" role="tab" aria-selected="true" aria-controls="iesniegums" data-cilne="iesniegums">iesniegums_62.docx</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="info" data-cilne="info">File → Info</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="kluda" data-cilne="kluda">kluda_62.docx</button>
+</nav>
+
+<section class="panelis" id="iesniegums" role="tabpanel" aria-label="Iesniegums">
+  <p class="piezime">Noformēts iesniegums vienā A4 lappusē. Ieslēdz formatējuma zīmes: starp vārdiem ir tikai viena atstarpe (·), un nav tukšu rindkopu (¶ vienā rindā). Adresāts ir pa labi ar atkāpi, nevis atstarpēm. <code>iesniegums_62.pdf</code> izskatās tāpat, tikai bez zīmēm.</p>
+  <div class="riki"><button type="button" id="zimesPoga" aria-pressed="false">¶ Show/Hide</button></div>
+  <p class="josla">🔒 <b>Restrict Editing:</b> This document is protected from unintentional editing. You may only view this region.</p>
+  <article class="lapa iesniegums" id="lapa" aria-label="Iesniegums, A4 lappuse">
+    <p class="centrs">Anna Kalniņa</p>
+    <p class="centrs">Paraugu pamatskolas 9.b klases skolniece</p>
+    <p class="centrs pec">e-pasts anna.kalnina@example.com</p>
+    <p class="adresats">Paraugu pamatskolas direktorei</p>
+    <p class="adresats pec">Inārai Ozoliņai</p>
+    <p class="centrs"><b>IESNIEGUMS</b></p>
+    <p class="centrs pec">Rīgā</p>
+    <p class="pec">09.12.2026.</p>
+    <p class="pec"><b>Par datorklases izmantošanu klases spēļu turnīram</b></p>
+    <p class="taisnots">Lūdzu atļaut 9.b klasei 2026. gada 11. decembrī no plkst. 14.30 līdz 16.30 izmantot datorklasi 214. kabinetā klases spēļu turnīram. Turnīrā klasesbiedri spēlēs cits cita spēles, kuras izveidojām un publicējām datorikas stundās.</p>
+    <p class="taisnots pec">Pēc turnīra datorklasi atstāsim kārtībā, un datori tiks izslēgti. Par kārtību klasē atbildēs klases audzinātāja Līga Bērziņa, kura turnīrā būs klāt visu laiku.</p>
+    <p class="pa-labi">_______________ Anna Kalniņa</p>
+  </article>
+</section>
+
+<section class="panelis" id="info" role="tabpanel" aria-label="File → Info" hidden>
+  <p class="piezime">iesniegums_62.docx pēc <b>Inspect Document</b> un <b>Restrict Editing</b>: komentāra un autora vārda vairs nav, un fails atveras tikai lasīšanai.</p>
+  <div class="info">
+    <h2>Info</h2>
+    <div class="info-rinda">
+      <div class="ikona"><span aria-hidden="true">🔒</span>Protect Document</div>
+      <div><h3>Protect Document</h3><p>Restrict Editing ir ieslēgts: <b>No changes (Read only)</b>, bez paroles. Skolotājs aizsardzību var noņemt ar Stop Protection.</p></div>
+    </div>
+    <div class="info-rinda">
+      <div class="ikona"><span aria-hidden="true">🔍</span>Check for Issues</div>
+      <div><h3>Inspect Document</h3><p>Komentāri un dokumenta īpašības ar personas datiem noņemti ar <b>Remove All</b>. Word tos neieraksta arī turpmāk, kad failu saglabā.</p></div>
+    </div>
+    <div class="ipasibas">
+      <table>
+        <tr><td>Pages</td><td>1</td></tr>
+        <tr><td>Comments</td><td>0</td></tr>
+        <tr><td>Author</td><td class="tukss">Add an author</td></tr>
+        <tr><td>Last Modified By</td><td class="tukss">—</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="panelis" id="kluda" role="tabpanel" aria-label="kluda_62.docx" hidden>
+  <p class="piezime">Turnīra noteikumi pēc 3. uzdevuma: zem virsraksta „Ko es noskaidroju” ir divi teikumi un saite uz avotu.</p>
+  <article class="lapa dok" aria-label="kluda_62.docx">
+    <h1>Klases spēļu turnīra noteikumi</h1>
+    <ol>
+      <li>Katrs spēlē vismaz trīs klasesbiedru spēles.</li>
+      <li>Pēc katras spēles ieraksti tabulā punktus un laiku sekundēs.</li>
+      <li>Spēles autors neiejaucas, kamēr cits spēlē — vēro un piezīmē, kas spēlētājam bija neskaidrs.</li>
+      <li>Uzvar spēle ar labāko klasesbiedru vērtējumu, nevis ar lielāko punktu skaitu.</li>
+    </ol>
+    <h2>Ko es noskaidroju</h2>
+    <p>Failu nevarēja rediģēt, jo autors to bija atzīmējis kā galīgu (<i>Marked as Final</i>): tas ir tikai lūgums failu nemainīt, nevis aizsardzība ar paroli. Problēmu atrisināju, dzeltenajā joslā loga augšā nospiežot <b>Edit Anyway</b>.</p>
+    <p>Avots: Microsoft Support, „Help prevent changes to a final version of a file”, <a href="https://support.microsoft.com/en-us/office/help-prevent-changes-to-a-final-version-of-a-file-b1af610f-f172-42c9-85fc-a178a503cc81" target="_blank" rel="noopener noreferrer">https://support.microsoft.com/en-us/office/help-prevent-changes-to-a-final-version-of-a-file-b1af610f-f172-42c9-85fc-a178a503cc81</a></p>
+  </article>
+</section>
+
+<script>
+// Failu cilnes: rāda vienu failu vienlaikus.
+document.querySelectorAll("[data-cilne]").forEach(function (poga) {
+  poga.addEventListener("click", function () {
+    document.querySelectorAll("[data-cilne]").forEach(function (cita) {
+      const izveleta = cita === poga;
+      cita.setAttribute("aria-selected", izveleta ? "true" : "false");
+      document.getElementById(cita.dataset.cilne).hidden = !izveleta;
+    });
+  });
+});
+
+// Formatējuma zīmes: katru atstarpi ietin, lai to varētu parādīt kā punktu ·.
+const lapa = document.getElementById("lapa");
+const teksti = [];
+const staigatajs = document.createTreeWalker(lapa, NodeFilter.SHOW_TEXT);
+while (staigatajs.nextNode()) { teksti.push(staigatajs.currentNode); }
+teksti.forEach(function (mezgls) {
+  if (!mezgls.nodeValue.trim()) { return; }
+  const dalas = mezgls.nodeValue.split(" ");
+  const fragments = document.createDocumentFragment();
+  dalas.forEach(function (dala, i) {
+    if (i > 0) {
+      const atstarpe = document.createElement("span");
+      atstarpe.className = "atst";
+      atstarpe.textContent = " ";
+      fragments.appendChild(atstarpe);
+    }
+    fragments.appendChild(document.createTextNode(dala));
+  });
+  mezgls.parentNode.replaceChild(fragments, mezgls);
+});
+document.getElementById("zimesPoga").addEventListener("click", function () {
+  const ieslegts = lapa.classList.toggle("zimes");
+  this.setAttribute("aria-pressed", ieslegts ? "true" : "false");
+});
+</script>
+</body>
+</html>

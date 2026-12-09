@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ābolu ķērājs: grozs dārzā</title>
+<style>
+/* Pamata izkārtojums un laukuma pozicionēšana — izmērus un position nemaini */
+body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #f8fafc; color: #1e293b; }
+#laukums { position: relative; width: 300px; height: 220px; max-width: 100%; margin: 14px 0; background: #edf5ff; outline: 2px solid #245b91; border-radius: 4px; overflow: hidden; }
+#speletajs, #pretinieks, #moneta { position: absolute; width: 30px; height: 30px; }
+/* 1. UZDEVUMS: drīksti mainīt #speletajs krāsu (background) un noapaļojumu */
+#speletajs { background: #92400e; left: 20px; top: 160px; border-radius: 4px; }
+#pretinieks { background: #b3261e; left: 220px; top: 160px; }
+/* PAPILDU UZDEVUMS: maini #moneta koordinātes left un top */
+#moneta { background: #ffca28; left: 140px; top: 160px; border-radius: 50%; }
+button { font: inherit; padding: 10px 14px; margin: 4px 6px 4px 0; cursor: pointer; background-color: #245b91; color: #ffffff; border: 0; border-radius: 8px; }
+button.secondary { background-color: #475569; }
+#vieta { font-size: 18px; font-weight: bold; color: #1e3a8a; }
+img { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Ābolu ķērājs: grozs dārzā</h1>
+<p id="noteikumi">Vadi brūno grozu pa dārzu visos četros virzienos ar pogām ←, →, ↑ un ↓.</p>
+
+<div id="laukums">
+  <div id="speletajs"></div>
+</div>
+
+<button onclick="kustinat(-10, 0)">←</button>
+<button onclick="kustinat(10, 0)">→</button>
+<button onclick="kustinat(0, -10)">↑</button>
+<button onclick="kustinat(0, 10)">↓</button>
+<button class="secondary" onclick="sakumaVieta()">Sākuma vieta</button>
+
+<p id="vieta"></p>
+
+<script>
+// === SPĒLĒTĀJA KOORDINĀTES (1. uzdevumā maini uz x = 40 un y = 100) ===
+let x = 40;
+let y = 100;
+
+// === ATTĒLOŠANAS FUNKCIJA (šo daļu nemaini) ===
+function paradit() {
+  const speletajs = document.getElementById("speletajs");
+  speletajs.style.left = x + "px";
+  speletajs.style.top = y + "px";
+  document.getElementById("vieta").textContent = "X: " + x + ", Y: " + y;
+}
+
+// === KUSTĪBAS UN ČETRU MALU ROBEŽU FUNKCIJA (šo daļu nemaini) ===
+function kustinat(dx, dy) {
+  x = x + dx;
+  y = y + dy;
+  const laukums = document.getElementById("laukums");
+  x = Math.max(0, Math.min(laukums.clientWidth - 30, x));
+  y = Math.max(0, Math.min(laukums.clientHeight - 30, y));
+  paradit();
+}
+
+// === 3. UZDEVUMS: šeit izveido funkciju sakumaVieta() ===
+function sakumaVieta() {
+  x = 40;
+  y = 100;
+  paradit();
+}
+
+// Parāda sākotnējo atrašanās vietu uzreiz pēc lapas atvēršanas
+paradit();
+</script>
+</body>
+</html>
