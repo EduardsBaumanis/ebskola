@@ -134,7 +134,8 @@ public partial class Dispecers : Node
 
 <p>Pirmajā uzdevumā pilnveidosim spēlētāja klasi <code>Scripts/Player.cs</code>, lai tā apvienotu 8 virzienu normalizētu kustību, mērķēšanu uz peli (<code>LookAt</code>), šaušanu no <code>BulletPool</code> un dzīvības punktu (<code>HP</code>) uzskaiti.</p>
 <ol class="step-list">
-<li><b>Pārbaudi</b> <b>Project → Project Settings → Input Map</b>: pārliecinies, ka projektā ir darbības <code>move_left</code> (<code>A</code>), <code>move_right</code> (<code>D</code>), <code>move_up</code> (<code>W</code>), <code>move_down</code> (<code>S</code>), <code>shoot</code> (peles kreisā poga) un pievieno jaunu darbību <code>restart</code> ar taustiņu <code>R</code> (lai pēc spēles beigām varētu sākt no jauna).</li>
+<li class="step-test"><b>Pārbaudi</b> <b>Project → Project Settings → Input Map</b>: pārliecinies, ka projektā ir darbības <code>move_left</code> (<code>A</code>), <code>move_right</code> (<code>D</code>), <code>move_up</code> (<code>W</code>), <code>move_down</code> (<code>S</code>), <code>shoot</code> (peles kreisā poga).</li>
+<li><b>Pievieno</b> jaunu darbību <code>restart</code> ar taustiņu <code>R</code> (lai pēc spēles beigām varētu sākt no jauna).</li>
 <li><b>Atver</b> failu <code>Scripts/Player.cs</code> un pievieno spēlētāja dzīvības punktu īpašības <code>MaxHp</code>, <code>Hp</code> un <code>IsAlive</code>:
 <pre><code class="language-csharp">[Export] public int MaxHp { get; set; } = 100;
 public int Hp { get; private set; } = 100;
@@ -147,7 +148,7 @@ public bool IsAlive =&gt; Hp &gt; 0;</code></pre>
     return;
 }</code></pre>
 </li>
-<li><b>Pārbaudi</b>, ka <code>_PhysicsProcess(double delta)</code> normalizē 8 virzienu kustības vektoru (<code>if (inputDir != Vector2.Zero) inputDir = inputDir.Normalized();</code>), pagriež spēlētāju pret kursoru ar <code>LookAt(GetGlobalMousePosition());</code> un šauj <code>Transform.X</code> virzienā, izmantojot <code>bulletPool.GetBullet()</code>.</li>
+<li class="step-think"><b>Pārbaudi</b>, ka <code>_PhysicsProcess(double delta)</code> normalizē 8 virzienu kustības vektoru (<code>if (inputDir != Vector2.Zero) inputDir = inputDir.Normalized();</code>), pagriež spēlētāju pret kursoru ar <code>LookAt(GetGlobalMousePosition());</code> un šauj <code>Transform.X</code> virzienā, izmantojot <code>bulletPool.GetBullet()</code>.</li>
 <li><b>Faila <code>Scripts/Player.cs</code> beigās</b> pievieno metodes <code>TakeDamage(int amount)</code> un <code>Heal(int amount)</code>:
 <pre><code class="language-csharp">public void TakeDamage(int amount)
 {
@@ -169,7 +170,7 @@ public void Heal(int amount)
     Hp = Mathf.Min(MaxHp, Hp + amount);
 }</code></pre>
 </li>
-<li><b>Nospied</b> <b>Build</b> un palaid <code>Scenes/Arena.tscn</code> (<code>F5</code>): pārliecinies, ka diagonālā kustība (<code>W + D</code>) ir tikpat ātra kā taisnā, spēlētājs vienmēr skatās uz kursoru un šauj lādiņus tieši kursora virzienā.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid <code>Scenes/Arena.tscn</code> (<code>F5</code>): pārliecinies, ka diagonālā kustība (<code>W + D</code>) ir tikpat ātra kā taisnā, spēlētājs vienmēr skatās uz kursoru un šauj lādiņus tieši kursora virzienā.</li>
 </ol>
 <div class="table-scroll" role="region" aria-label="Projekta failu pienākumi" tabindex="0"><table><thead><tr><th scope="col">Fails</th><th scope="col">Mezgls / loma</th><th scope="col">Ko tas glabā vai dara</th></tr></thead><tbody>
 <tr><td><code>Scripts/Player.cs</code></td><td><code>Scenes/Player.tscn</code> (<code>CharacterBody2D</code>)</td><td>8 virzienu <code>WASD</code> kustība, <code>LookAt</code> pret peli, šaušana ar <code>BulletPool</code>, <code>Hp</code> un <code>TakeDamage</code>.</td></tr>
@@ -249,7 +250,7 @@ public partial class Shooter : Enemy
     }
 }</code></pre>
 </li>
-<li><b>Pārbaudi</b>, kā strādā polimorfisms: gan <code>Chaser</code>, gan <code>Shooter</code> var ievietot vienā sarakstā <code>List&lt;Enemy&gt; activeEnemies</code>, jo abas klases ir <code>Enemy</code> apakšklases, tomēr <code>Chaser</code> skrien līdz <code>48 px</code> tuvumam, bet <code>Shooter</code> apstājas jau pie <code>240 px</code> un šauj.</li>
+<li class="step-think"><b>Pārbaudi</b>, kā strādā polimorfisms: gan <code>Chaser</code>, gan <code>Shooter</code> var ievietot vienā sarakstā <code>List&lt;Enemy&gt; activeEnemies</code>, jo abas klases ir <code>Enemy</code> apakšklases, tomēr <code>Chaser</code> skrien līdz <code>48 px</code> tuvumam, bet <code>Shooter</code> apstājas jau pie <code>240 px</code> un šauj.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> projektā ir bāzes klase <code>Scripts/Enemy.cs</code> un abas atvasinātās klases <code>Scripts/Chaser.cs</code> un <code>Scripts/Shooter.cs</code> ar atšķirīgiem parametriem un uzvedību.</p>
 </section>
@@ -273,21 +274,22 @@ public partial class Shooter : Enemy
     ├── StatusLabel (Label — kreisajā augšējā stūrī, Position: X = 16, Y = 12)
     └── MessageLabel (Label — ekrāna vidū, Position: X = 320, Y = 80)</code></pre>
 </li>
-<li><b>Izveido</b> jaunu C# skriptu <code>Scripts/WaveManager.cs</code>, piesaisti to <code>WaveManager</code> mezglam un ievieto tajā pilno viļņu vadības kodu (no sadaļas <b>Pilnie faili salīdzināšanai</b> zemāk). Izpēti trīs galvenās vietas kodā:
+<li><b>Izveido</b> jaunu C# skriptu <code>Scripts/WaveManager.cs</code>, piesaisti to <code>WaveManager</code> mezglam un ievieto tajā pilno viļņu vadības kodu (no sadaļas <b>Pilnie faili salīdzināšanai</b> zemāk). </li>
+<li class="step-think"><b>Izpēti</b> trīs galvenās vietas kodā:
 <ul>
 <li><code>List&lt;WavePlan&gt; waves</code> definē 3 viļņus: 1. vilnī <code>2 Chaser + 1 Shooter</code>, 2. vilnī <code>3 Chaser + 2 Shooter</code>, 3. vilnī <code>4 Chaser + 3 Shooter</code>;</li>
 <li><code>Dictionary&lt;string, int&gt; stats</code> ar atslēgām <code>"wave"</code>, <code>"score"</code> un <code>"defeated"</code> glabā spēles statistiku;</li>
 <li>metode <code>RemoveDefeatedEnemies()</code> ar <code>defeatedBuffer</code> droši izņem uzveiktos ienaidniekus (<code>!enemy.IsAlive</code>), piešķir punktus un brīdī, kad <code>activeEnemies.Count == 0</code>, palaiž nākamo vilni.</li>
 </ul>
 </li>
-<li><b>Nospied</b> <b>Build</b> un palaid <code>Scenes/Arena.tscn</code> (<code>F5</code>): izspēlē visus 3 viļņus un pārbaudi, ka <code>StatusLabel</code> nepārtraukti rāda aktuālo vilni, aktīvo ienaidnieku skaitu, punktus un spēlētāja <code>HP</code>.</li>
-<li><b>Pārbaudi</b> abus spēles noslēguma stāvokļus:
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid <code>Scenes/Arena.tscn</code> (<code>F5</code>): izspēlē visus 3 viļņus un pārbaudi, ka <code>StatusLabel</code> nepārtraukti rāda aktuālo vilni, aktīvo ienaidnieku skaitu, punktus un spēlētāja <code>HP</code>.</li>
+<li class="step-test"><b>Pārbaudi</b> abus spēles noslēguma stāvokļus:
 <ul>
 <li>uzveicot visus 3 viļņus, <code>MessageLabel</code> parāda <code>UZVARA! Visi 3 viļņi pieveikti! (R — sākt no jauna)</code>;</li>
 <li>ļaujot ienaidniekiem samazināt spēlētāja <code>HP</code> līdz <code>0</code>, parādās <code>SPĒLE BEIGUSIES! Nospied R, lai mēģinātu vēlreiz.</code>, un taustiņš <code>R</code> pārlādē scēnu.</li>
 </ul>
 </li>
-<li><b>Projekta saknē</b> atver <code>README.md</code> un pieraksti īsu kopsavilkumu: kā atšķiras <code>Chaser</code> un <code>Shooter</code> uzvedība, kāpēc abus var apstrādāt vienā <code>List&lt;Enemy&gt;</code> ciklā un kur projektā izmantots <code>Dictionary</code> un <code>BulletPool</code>.</li>
+<li class="step-think"><b>Projekta saknē</b> atver <code>README.md</code> un pieraksti īsu kopsavilkumu: kā atšķiras <code>Chaser</code> un <code>Shooter</code> uzvedība, kāpēc abus var apstrādāt vienā <code>List&lt;Enemy&gt;</code> ciklā un kur projektā izmantots <code>Dictionary</code> un <code>BulletPool</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> spēle secīgi izlaiž 3 pieaugošus viļņus ar <code>Chaser</code> un <code>Shooter</code> ienaidniekiem, atjauno HUD un korekti apstrādā uzvaru, zaudējumu un <code>R</code> restartu.</p>
 </section>

@@ -154,7 +154,8 @@ Scripts/ mape:
 <li><b>Izveido</b> jaunu scēnu ar <code>Node</code> sakni <code>StatsDemo</code>, saglabā to kā <code>res://Scenes/StatsDemo.tscn</code> un piesaisti tās saknei jaunu skriptu <code>res://Scripts/StatsDemo.cs</code> (<code class="language-csharp">public partial class StatsDemo : Node</code>).</li>
 <li><b>Ieraksti</b> failā <code>Scripts/StatsDemo.cs</code> metodē <code>_Ready()</code> tukšas struktūras pārbaudi <code class="language-csharp">Stats empty = new Stats();</code> un izdrukā <code>empty.Energy</code>, <code>empty.MaxEnergy</code> un <code>empty.Focus</code> (visiem jābūt <code>0</code>).</li>
 <li><b>Izveido</b> turpat metodē <code>_Ready()</code> sākuma datus <code class="language-csharp">Stats original = new Stats(100, 10);</code>, nokopē tos jaunā mainīgajā <code class="language-csharp">Stats copy = original;</code> un izmaini tikai kopiju: <code class="language-csharp">copy.Energy = 40;</code>.</li>
-<li><b>Palaid</b> scēnu <code>Scenes/StatsDemo.tscn</code> ar <b>F6</b>, izdrukā gan <code>original.Energy</code> (<code>100</code>), gan <code>copy.Energy</code> (<code>40</code>) un failā <code>README.md</code> izskaidro, kāpēc <code>original</code> nemainījās (pretstatā klases atsaucei <code>Participant second = anna;</code>).</li>
+<li class="step-test"><b>Palaid</b> scēnu <code>Scenes/StatsDemo.tscn</code> ar <b>F6</b>, izdrukā gan <code>original.Energy</code> (<code>100</code>), gan <code>copy.Energy</code> (<code>40</code>).</li>
+<li class="step-think"><b>Izskaidro</b> failā <code>README.md</code>, kāpēc <code>original</code> nemainījās (pretstatā klases atsaucei <code>Participant second = anna;</code>).</li>
 </ol>
 <pre><code class="language-csharp">// 1. Fails: Scripts/Stats.cs (1. uzdevuma versija)
 public struct Stats
@@ -185,8 +186,10 @@ GD.Print("Kopija: ", copy.Energy);        // 40</code></pre>
 <li><b>Atver</b> failu <code>Scripts/Participant.cs</code>, izdzēs veco lauku <code>private int energy = 100;</code> un tā vietā ieraksti <code class="language-csharp">private Stats stats = new Stats(100, 10);</code>.</li>
 <li><b>Atjauno</b> failā <code>Scripts/Participant.cs</code> metodes <code>Setup</code>, <code>ApplyPenalty</code>, <code>GetEnergy</code> un <code>IsActive</code>, lai tās lasītu un mainītu <code>stats.Energy</code> (saglabājot <code>Finished</code> signāla raidīšanu pie <code>stats.Energy == 0</code>).</li>
 <li><b>Pievieno</b> failā <code>Scripts/Participant.cs</code> divas jaunas metodes: <code class="language-csharp">public Stats GetStats() { return stats; }</code> un <code class="language-csharp">public void Heal(int amount) { if (IsActive()) stats.Heal(amount); }</code>.</li>
-<li><b>Atver</b> failu <code>Scripts/StatsDemo.cs</code> un metodē <code>_Ready()</code> izveido dalībnieku (<code class="language-csharp">Participant anna = new Participant(); AddChild(anna); anna.Setup("Anna", 100);</code>), piemēro <code>anna.ApplyPenalty(30);</code> un pēc tam <code>anna.Heal(50);</code> — pārbaudi, ka <code>anna.GetEnergy()</code> izdrukā <code>100</code> (nevis <code>120</code>).</li>
-<li><b>Pārbaudi</b> turpat <code>_Ready()</code> metodē, ka <code class="language-csharp">Stats copy = anna.GetStats(); copy.Energy = 1;</code> maina tikai lokālo kopiju, bet <code>anna.GetEnergy()</code> joprojām ir <code>100</code>.</li>
+<li><b>Atver</b> failu <code>Scripts/StatsDemo.cs</code> un metodē <code>_Ready()</code> izveido dalībnieku (<code class="language-csharp">Participant anna = new Participant(); AddChild(anna); anna.Setup("Anna", 100);</code>), piemēro <code>anna.ApplyPenalty(30);</code> un pēc tam <code>anna.Heal(50);</code>.</li>
+<li class="step-test"><b>Palaid</b> scēnu ar <b>F6</b> un pārbaudi, ka <code>anna.GetEnergy()</code> izdrukā <code>100</code> (nevis <code>120</code>).</li>
+<li><b>Pievieno</b> turpat <code>_Ready()</code> metodē rindu <code class="language-csharp">Stats copy = anna.GetStats(); copy.Energy = 1;</code>.</li>
+<li class="step-test"><b>Pārbaudi</b>, ka tā maina tikai lokālo kopiju, bet <code>anna.GetEnergy()</code> joprojām ir <code>100</code>.</li>
 </ol>
 <pre><code class="language-csharp">// 1. Pievieno failā Scripts/Stats.cs:
 public void Heal(int amount)
@@ -219,7 +222,8 @@ public void Heal(int amount)
 <code class="language-csharp">anna.AddBuff(new Buff { Name = "Atbalsts", FocusBonus = 5 });</code> un
 <code class="language-csharp">anna.AddBuff(new Buff { Name = "Atpūta", FocusBonus = 3 });</code>.</li>
 <li><b>Izdrukā</b> <code>anna.GetTotalFocus()</code> divas reizes pēc kārtas (abās reizēs jābūt <code>18</code>, nevis <code>26</code>), tad izsauc <code class="language-csharp">anna.RemoveBuffAt(0);</code> un izdrukā vēlreiz (jāpaliek <code>13</code>).</li>
-<li><b>Salīdzini</b> rezultātus ar tabulu zemāk un pieraksti tos failā <code>README.md</code>.</li>
+<li class="step-test"><b>Salīdzini</b> rezultātus ar tabulu zemāk.</li>
+<li class="step-think"><b>Pieraksti</b> tos failā <code>README.md</code>.</li>
 </ol>
 <pre><code class="language-csharp">// 1. Fails: Scripts/Buff.cs
 public struct Buff
@@ -256,7 +260,8 @@ public int GetTotalFocus()
 <ol class="step-list">
 <li><b>Pievieno</b> failā <code>Scripts/Buff.cs</code> publisku lauku <code class="language-csharp">public int TurnsLeft;</code>.</li>
 <li><b>Pievieno</b> failā <code>Scripts/Participant.cs</code> metodi <code>public void AdvanceBuffs()</code>, kas ar <code>for</code> ciklu no saraksta beigām uz sākumu samazina <code>TurnsLeft</code> un izņem bonusus, kuriem <code>TurnsLeft &lt;= 0</code> (skat. kodu zemāk).</li>
-<li><b>Izsauc</b> failā <code>Scripts/StatsDemo.cs</code> metodi <code>anna.AdvanceBuffs()</code> divas reizes un pārbaudi, ka bonuss ar <code>TurnsLeft = 2</code> pēc otrās kārtas pazūd.</li>
+<li><b>Izsauc</b> failā <code>Scripts/StatsDemo.cs</code> metodi <code>anna.AdvanceBuffs()</code> divas reizes.</li>
+<li class="step-test"><b>Pārbaudi</b>, ka bonuss ar <code>TurnsLeft = 2</code> pēc otrās kārtas pazūd.</li>
 </ol>
 <pre><code class="language-csharp">public void AdvanceBuffs()
 {

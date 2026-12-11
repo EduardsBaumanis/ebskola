@@ -246,7 +246,7 @@ Un zem <code>_PhysicsProcess()</code> pievieno metodi <code>Shoot()</code>:
     bullet.Fire(GlobalPosition, Transform.X, false);
 }</code></pre>
 </li>
-<li><b>Nospied</b> <b>Build</b> un palaid <code>Scenes/Arena.tscn</code> (<code>F5</code>): pārvietojies ar <code>WASD</code>, mērķē ar peli un ar kreiso klikšķi izšauj uz <code>Enemy</code> mezglu — trāpot 3 reizes (<code>3 × 10 = 30 HP</code>), ienaidnieks pāriet stāvoklī <code>Dead</code>.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid <code>Scenes/Arena.tscn</code> (<code>F5</code>): pārvietojies ar <code>WASD</code>, mērķē ar peli un ar kreiso klikšķi izšauj uz <code>Enemy</code> mezglu — trāpot 3 reizes (<code>3 × 10 = 30 HP</code>), ienaidnieks pāriet stāvoklī <code>Dead</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> spēlētājs pagriežas pret peles kursoru, ar katru klikšķi izšauj lādiņu no <code>Scenes/Bullet.tscn</code>, un lādiņš trāpot atņem ienaidniekam <code>HP</code> vai izdziest pēc 2 sekundēm.</p>
 </section>
@@ -335,8 +335,8 @@ private void SetupPool()
     }
 }</code></pre>
 </li>
-<li><b>Nospied</b> <b>Build</b> un palaid <code>Scenes/Arena.tscn</code> (<code>F5</code>): pārliecinies, ka Output konsolē parādās <code>[BulletPool] Sagatavoti 50 rezerves lādiņi.</code>.</li>
-<li><b>Kamēr spēle darbojas</b>, Godot redaktora kreisajā panelī virs scēnas koka pārslēdz cilni no <b>Local</b> uz <b>Remote</b>: zem <code>Arena</code> redzēsi tieši 50 <code>Bullet</code> mezglus, un šaujot jauni mezgli klāt vairs nerodas.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid <code>Scenes/Arena.tscn</code> (<code>F5</code>): pārliecinies, ka Output konsolē parādās <code>[BulletPool] Sagatavoti 50 rezerves lādiņi.</code>.</li>
+<li class="step-test"><b>Kamēr spēle darbojas</b>, Godot redaktora kreisajā panelī virs scēnas koka pārslēdz cilni no <b>Local</b> uz <b>Remote</b>: zem <code>Arena</code> redzēsi tieši 50 <code>Bullet</code> mezglus, un šaujot jauni mezgli klāt vairs nerodas.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> šaujot lādiņi lido un trāpa kā iepriekš, bet cilnē <b>Scene → Remote</b> mezglu skaits šaušanas laikā paliek nemainīgs.</p>
 </section>
@@ -360,11 +360,11 @@ if (Input.IsActionPressed("shoot") &amp;&amp; cooldownTimer &lt;= 0.0)
     cooldownTimer = FireCooldown;
 }</code></pre>
 </li>
-<li><b>1. mērījums (bez krātuves — <code>Instantiate</code> + <code>QueueFree</code>):</b> atver <code>Scenes/Arena.tscn</code>, atzīmē <code>Player</code> mezglu, Inspector panelī izslēdz <b>Use Pooling</b> (neatzīmēts), palaid spēli (<code>F5</code>) un 4–5 sekundes turi nospiestu peles kreiso pogu (~200–250 lādiņi).</li>
-<li><b>Spēles darbības laikā</b> Godot apakšējā panelī atver <b>Debugger → Monitors</b>, kreisajā sarakstā ieslēdz <b>Time → FPS</b> un <b>Object → Nodes</b>, kā arī apskati <b>Scene → Remote</b> koku — pieraksti novēroto `FPS` un maksimālo `Nodes` skaitu.</li>
-<li><b>2. mērījums (ar <code>BulletPool</code>):</b> apturi spēli, Inspector panelī pie `Player` ieslēdz <b>Use Pooling</b> (atzīmēts), palaid spēli (<code>F5</code>), atkal 4–5 sekundes turi nospiestu peles kreiso pogu un pieraksti `FPS` un `Nodes` skaitu no <b>Debugger → Monitors</b>.</li>
+<li class="step-test"><b>1. mērījums (bez krātuves — <code>Instantiate</code> + <code>QueueFree</code>):</b> atver <code>Scenes/Arena.tscn</code>, atzīmē <code>Player</code> mezglu, Inspector panelī izslēdz <b>Use Pooling</b> (neatzīmēts), palaid spēli (<code>F5</code>) un 4–5 sekundes turi nospiestu peles kreiso pogu (~200–250 lādiņi).</li>
+<li class="step-test"><b>Spēles darbības laikā</b> Godot apakšējā panelī atver <b>Debugger → Monitors</b>, kreisajā sarakstā ieslēdz <b>Time → FPS</b> un <b>Object → Nodes</b>, kā arī apskati <b>Scene → Remote</b> koku — pieraksti novēroto `FPS` un maksimālo `Nodes` skaitu.</li>
+<li class="step-test"><b>2. mērījums (ar <code>BulletPool</code>):</b> apturi spēli, Inspector panelī pie `Player` ieslēdz <b>Use Pooling</b> (atzīmēts), palaid spēli (<code>F5</code>), atkal 4–5 sekundes turi nospiestu peles kreiso pogu un pieraksti `FPS` un `Nodes` skaitu no <b>Debugger → Monitors</b>.</li>
 <li><b>Pēc mērījumiem</b> failā <code>Scripts/Player.cs</code> (vai Inspector panelī) iestati normālu spēles šaušanas tempu <code>FireCooldown = 0.18f</code> un atstāj <code>UsePooling = true</code>.</li>
-<li><b>Projekta saknē</b> atver (vai izveido) failu <code>README.md</code> un ievieto mērījumu tabulu un secinājumu:
+<li class="step-think"><b>Projekta saknē</b> atver (vai izveido) failu <code>README.md</code> un ievieto mērījumu tabulu un secinājumu:
 <pre><code class="language-markdown">## 4.5. Object Pooling salīdzinājums (~200 lādiņi)
 | Pieeja | FPS (Debugger → Monitors) | Mezglu skaits (Object → Nodes) | Vai rodas jauni mezgli šaušanas laikā? |
 | :--- | :--- | :--- | :--- |

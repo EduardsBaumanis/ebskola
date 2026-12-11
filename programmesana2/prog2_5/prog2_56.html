@@ -157,8 +157,8 @@ sesija.Atiestatit();        // Notīra tikai īslaicīgos sesijas datus</code></
 }</code></pre>
 <i>(Neaizmirsti faila <code>Scripts/MazeGenerator.cs</code> augšā pievienot <code>using System.Collections.Generic;</code>.)</i></li>
 <li><b>Izveido</b> skriptu <code>Scripts/MazeGame.cs</code>, piesaisti to <code>MazeGame</code> saknei un ievieto tajā līmeņa ģenerēšanas metodi <code>StartLevel()</code> un izejas <code>Area2D</code> izveidi <code>SpawnExit()</code> (skat. pilno kodu sadaļā <b>Pilnie faili salīdzināšanai</b> zemāk).</li>
-<li><b>Pārbaudi</b>, kā strādā izejas zona: kad <code>Player</code> ieiet zaļajā izejas <code>Area2D</code> mezglā, nostrādā signāls <code>BodyEntered</code> → metode <code>OnExitReached(Node2D body)</code> palielina <code>currentLevel++</code> un ar <code>CallDeferred(nameof(StartLevel))</code> uzģenerē nākamo labirintu.</li>
-<li><b>Nospied</b> <b>Build</b> un palaid <code>Scenes/MazeGame.tscn</code> (<code>F5</code>): izej trīs labirintus pēc kārtas un pārliecinies, ka katrs līmenis ir citāds, izejams un <code>StatusLabel</code> rāda aktuālo līmeņa numuru.</li>
+<li class="step-think"><b>Pārbaudi</b>, kā strādā izejas zona: kad <code>Player</code> ieiet zaļajā izejas <code>Area2D</code> mezglā, nostrādā signāls <code>BodyEntered</code> → metode <code>OnExitReached(Node2D body)</code> palielina <code>currentLevel++</code> un ar <code>CallDeferred(nameof(StartLevel))</code> uzģenerē nākamo labirintu.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid <code>Scenes/MazeGame.tscn</code> (<code>F5</code>): izej trīs labirintus pēc kārtas un pārliecinies, ka katrs līmenis ir citāds, izejams un <code>StatusLabel</code> rāda aktuālo līmeņa numuru.</li>
 </ol>
 <div class="table-scroll" role="region" aria-label="Projekta failu pienākumi" tabindex="0"><table><thead><tr><th scope="col">Fails</th><th scope="col">Mezgls / loma</th><th scope="col">Ko tas glabā vai dara</th></tr></thead><tbody>
 <tr><td><code>Scripts/MazeGenerator.cs</code></td><td>Palīgklase</td><td>Ģenerē <code>15×15</code> labirintu ar <code>Random Walk</code>, pārbauda izejamību ar <code>Flood Fill</code> un atgriež brīvās šūnas <code>GetFreeFloorCells()</code>.</td></tr>
@@ -176,16 +176,16 @@ sesija.Atiestatit();        // Notīra tikai īslaicīgos sesijas datus</code></
 
 <p>Katram līmenim brīvajās gaiteņu šūnās izvietosim 5 dzeltenus kristālus (katrs dod <code>+15 XP</code>) un sarkanus slazdus (katrs atņem <code>1</code> dzīvību no <code>3</code> mēģinājuma dzīvībām).</p>
 <ol class="step-list">
-<li><b>Atver</b> failu <code>Scripts/MazeGame.cs</code> un pārliecinies, ka metode <code>SpawnItemsAndHazards(int seed)</code> iegūst brīvo šūnu sarakstu <code>List&lt;Vector2I&gt; freeCells = generator.GetFreeFloorCells();</code> un sajauc to, lai priekšmeti <b>nekad</b> neiedzimtu sienā vai virs spēlētāja/izejas.</li>
-<li><b>Tajā pašā <code>Scripts/MazeGame.cs</code> failā</b> izpēti metodi <code>CreateCollectible(Vector2 pos)</code>: tā izveido dzeltenu <code>Area2D</code> mezglu, kas pieskāriena brīdī palielina <code>runXp += 15</code>, atjauno HUD un izdzēš sevi ar <code>QueueFree()</code>.</li>
-<li><b>Izpēti</b> metodi <code>CreateHazard(Vector2 pos)</code>: tā izveido sarkanu <code>Area2D</code> slazdu, kas pieskāriena brīdī samazina <code>lives--</code>, izdzēš slazdu un, ja <code>lives &lt;= 0</code>, izsauc mēģinājuma beigas <code>OnRunFailed()</code>.</li>
-<li><b>Pārbaudi</b> metodi <code>UpdateHud()</code>: tai <code>StatusLabel</code> tekstā skaidri jāparāda abas datu grupas:
+<li class="step-think"><b>Atver</b> failu <code>Scripts/MazeGame.cs</code> un pārliecinies, ka metode <code>SpawnItemsAndHazards(int seed)</code> iegūst brīvo šūnu sarakstu <code>List&lt;Vector2I&gt; freeCells = generator.GetFreeFloorCells();</code> un sajauc to, lai priekšmeti <b>nekad</b> neiedzimtu sienā vai virs spēlētāja/izejas.</li>
+<li class="step-think"><b>Tajā pašā <code>Scripts/MazeGame.cs</code> failā</b> izpēti metodi <code>CreateCollectible(Vector2 pos)</code>: tā izveido dzeltenu <code>Area2D</code> mezglu, kas pieskāriena brīdī palielina <code>runXp += 15</code>, atjauno HUD un izdzēš sevi ar <code>QueueFree()</code>.</li>
+<li class="step-think"><b>Izpēti</b> metodi <code>CreateHazard(Vector2 pos)</code>: tā izveido sarkanu <code>Area2D</code> slazdu, kas pieskāriena brīdī samazina <code>lives--</code>, izdzēš slazdu un, ja <code>lives &lt;= 0</code>, izsauc mēģinājuma beigas <code>OnRunFailed()</code>.</li>
+<li class="step-think"><b>Pārbaudi</b> metodi <code>UpdateHud()</code>: tai <code>StatusLabel</code> tekstā skaidri jāparāda abas datu grupas:
 <ul>
 <li><b>Pašreizējais mēģinājums (sesija):</b> <code>Līmenis</code>, <code>Dzīvības (3)</code> un <code>Mēģinājuma XP</code>;</li>
 <li><b>Pastāvīgais meta-progress:</b> <code>Kopējais XP</code>, <code>Rekorda līmenis</code> un <code>Mēģinājumu skaits</code>.</li>
 </ul>
 </li>
-<li><b>Nospied</b> <b>Build</b> un palaid spēli (<code>F5</code>): savāc dažus dzeltenos kristālus (vēro, kā aug <code>Mēģinājuma XP</code>) un uzkāp uz sarkana slazda (vēro, kā samazinās <code>Dzīvības</code>).</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid spēli (<code>F5</code>): savāc dažus dzeltenos kristālus (vēro, kā aug <code>Mēģinājuma XP</code>) un uzkāp uz sarkana slazda (vēro, kā samazinās <code>Dzīvības</code>).</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> katrā līmenī brīvajās ejās parādās 5 dzelteni savācamie kristāli un sarkanie slazdi, neviens objekts nav sienā un HUD rāda aktuālos skaitļus.</p>
 </section>
@@ -198,7 +198,7 @@ sesija.Atiestatit();        // Notīra tikai īslaicīgos sesijas datus</code></
 
 <p>Noslēdzošajā solī savienosim 5.1.–5.3. stundā izveidoto <code>SaveManager</code> un <code>ISaveable</code> ar labirinta spēli: kad spēlētājs pabeidz līmeni vai zaudē visas dzīvības, savāktie <code>XP</code> un sasniegtais līmenis tiek saglabāti pastāvīgajā JSON failā <code>user://slot1.json</code>, bet pats mēģinājums var sākties no 1. līmeņa.</p>
 <ol class="step-list">
-<li><b>Atver</b> failu <code>Scripts/MazeGame.cs</code> un pārliecinies, ka klase implementē <code>ISaveable</code>:
+<li class="step-think"><b>Atver</b> failu <code>Scripts/MazeGame.cs</code> un pārliecinies, ka klase implementē <code>ISaveable</code>:
 <pre><code class="language-csharp">public partial class MazeGame : Node2D, ISaveable
 {
     public string SaveKey =&gt; "meta_progress";
@@ -213,16 +213,16 @@ sesija.Atiestatit();        // Notīra tikai īslaicīgos sesijas datus</code></
     private int bestLevel = 1;
     private int runsCount = 0;</code></pre>
 </li>
-<li><b>Pārbaudi</b> metodes <code>SaveState()</code> un <code>LoadState(Dictionary state)</code> failā <code>Scripts/MazeGame.cs</code>: tās eksportē un importē <b>tikai</b> pastāvīgos laukus (<code>"total_xp"</code>, <code>"best_level"</code>, <code>"runs_count"</code>), savukārt metodē <code>_Ready()</code> spēle reģistrējas pie <code>saveManager.RegisterSaveable(this)</code> un izsauc <code>saveManager.Load(1)</code>.</li>
-<li><b>Izpēti</b> metodi <code>OnRunFailed()</code> (kad <code>lives &lt;= 0</code>):
+<li class="step-think"><b>Pārbaudi</b> metodes <code>SaveState()</code> un <code>LoadState(Dictionary state)</code> failā <code>Scripts/MazeGame.cs</code>: tās eksportē un importē <b>tikai</b> pastāvīgos laukus (<code>"total_xp"</code>, <code>"best_level"</code>, <code>"runs_count"</code>), savukārt metodē <code>_Ready()</code> spēle reģistrējas pie <code>saveManager.RegisterSaveable(this)</code> un izsauc <code>saveManager.Load(1)</code>.</li>
+<li class="step-think"><b>Izpēti</b> metodi <code>OnRunFailed()</code> (kad <code>lives &lt;= 0</code>):
 <ul>
 <li>vispirms tā pieskaita mēģinājumā nopelnīto <code>totalXp += runXp</code>, atjauno <code>bestLevel = Mathf.Max(bestLevel, currentLevel)</code>, palielina <code>runsCount++</code> un izsauc <code>saveManager.Save(1)</code>;</li>
 <li>pēc tam aptur spēlētāju un parāda paziņojumu <code>MĒĢINĀJUMS BEIDZIES! Nospied R jaunam mēģinājumam.</code>;</li>
 <li>nospiežot <code>R</code> (<code>StartNewRun()</code>), tiek atiestatīti tikai mēģinājuma dati (<code>currentLevel = 1; lives = 3; runXp = 0;</code>), bet <code>totalXp</code> un <code>bestLevel</code> saglabājas!</li>
 </ul>
 </li>
-<li><b>Nospied</b> <b>Build</b> un palaid spēli (<code>F5</code>): savāc dažus kristālus, izej uz 2. līmeni, tad uzkāp uz slazdiem līdz <code>0</code> dzīvībām, aizver spēli pilnībā un palaid no jauna (<code>F5</code>) — pārliecinies, ka <code>Kopējais XP</code> un <code>Rekorda līmenis</code> ir saglabājušies no <code>user://slot1.json</code>!</li>
-<li><b>Projekta saknē</b> atver <code>README.md</code> un pieraksti:
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid spēli (<code>F5</code>): savāc dažus kristālus, izej uz 2. līmeni, tad uzkāp uz slazdiem līdz <code>0</code> dzīvībām, aizver spēli pilnībā un palaid no jauna (<code>F5</code>) — pārliecinies, ka <code>Kopējais XP</code> un <code>Rekorda līmenis</code> ir saglabājušies no <code>user://slot1.json</code>!</li>
+<li class="step-think"><b>Projekta saknē</b> atver <code>README.md</code> un pieraksti:
 <ul>
 <li>kuri mainīgie tavā spēlē ir īslaicīgie mēģinājuma dati un kuri — pastāvīgais meta-progress;</li>
 <li>kā <code>Flood Fill</code> un <code>GetFreeFloorCells()</code> garantē, ka katrs līmenis ir izspēlējams.</li>

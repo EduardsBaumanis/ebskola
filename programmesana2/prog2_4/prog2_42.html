@@ -118,12 +118,13 @@ if (iestatijumi.ContainsKey("versija")) GD.Print(iestatijumi["versija"]);</code>
 
 <p>Beigās priekšmetu skaitu vai spēles rādītājus varēsi uzreiz atrast pēc teksta atslēgas, nevis meklējot pēc kārtas numura.</p>
 <ol class="step-list">
-<li>Godot redaktorā izveido jaunu scēnu ar saknes mezglu <code>Node</code>, pārdēvē to par <code>InventoryDemo</code> un saglabā kā <code>Scenes/InventoryDemo.tscn</code>. Ar <b>Attach Script</b> pievieno tam skriptu <code>Scripts/Inventory.cs</code>.</li>
-<li>Faila <code>Scripts/Inventory.cs</code> pašā sākumā (zem <code>using Godot;</code>) pievieno <code class="language-csharp">using System.Collections.Generic;</code>.</li>
-<li>Klases <code>Inventory</code> iekšienē (pirms metodes <code>_Ready()</code>) deklarē vārdnīcas lauku <code class="language-csharp">private Dictionary&lt;string, int&gt; inventory = new();</code>, lai tas būtu pieejams visās šīs klases metodēs.</li>
-<li>Faila <code>Scripts/Inventory.cs</code> metodē <code>_Ready()</code> pievieno trīs ierakstus: <code class="language-csharp">inventory["Health Potion"] = 5;</code>, <code class="language-csharp">inventory["Mana Potion"] = 3;</code> un <code class="language-csharp">inventory["Ammo Pack"] = 20;</code>.</li>
-<li>Tajā pašā metodē <code>_Ready()</code> izdrukā viena priekšmeta daudzumu pēc atslēgas (<code class="language-csharp">GD.Print("Health Potion: ", inventory["Health Potion"]);</code>) un zem tā ar ciklu <code class="language-csharp">foreach (var pair in inventory)</code> izdrukā visus atslēgu un vērtību pārus.</li>
-<li>Saglabā failu, nospied <b>Build</b> un palaid scēnu ar <b>F6</b>. Pārbaudi <b>Output</b> paneli un <code>README.md</code> pieraksti, kāpēc <code>Dictionary</code> ir paredzēts ātrai piekļuvei pēc atslēgas un kāpēc uz elementu secību tajā nevajag paļauties.</li>
+<li>Godot redaktorā <b>izveido</b> jaunu scēnu ar saknes mezglu <code>Node</code>, pārdēvē to par <code>InventoryDemo</code> un saglabā kā <code>Scenes/InventoryDemo.tscn</code>. Ar <b>Attach Script</b> pievieno tam skriptu <code>Scripts/Inventory.cs</code>.</li>
+<li>Faila <code>Scripts/Inventory.cs</code> pašā sākumā (zem <code>using Godot;</code>) <b>pievieno</b> <code class="language-csharp">using System.Collections.Generic;</code>.</li>
+<li>Klases <code>Inventory</code> iekšienē (pirms metodes <code>_Ready()</code>) <b>deklarē</b> vārdnīcas lauku <code class="language-csharp">private Dictionary&lt;string, int&gt; inventory = new();</code>, lai tas būtu pieejams visās šīs klases metodēs.</li>
+<li>Faila <code>Scripts/Inventory.cs</code> metodē <code>_Ready()</code> <b>pievieno</b> trīs ierakstus: <code class="language-csharp">inventory["Health Potion"] = 5;</code>, <code class="language-csharp">inventory["Mana Potion"] = 3;</code> un <code class="language-csharp">inventory["Ammo Pack"] = 20;</code>.</li>
+<li>Tajā pašā metodē <code>_Ready()</code> <b>izdrukā</b> viena priekšmeta daudzumu pēc atslēgas (<code class="language-csharp">GD.Print("Health Potion: ", inventory["Health Potion"]);</code>) un zem tā ar ciklu <code class="language-csharp">foreach (var pair in inventory)</code> izdrukā visus atslēgu un vērtību pārus.</li>
+<li class="step-test"><b>Saglabā</b> failu, nospied <b>Build</b> un palaid scēnu ar <b>F6</b>. Pārbaudi <b>Output</b> paneli.</li>
+<li class="step-think"><b>Pieraksti</b> failā <code>README.md</code>, kāpēc <code>Dictionary</code> ir paredzēts ātrai piekļuvei pēc atslēgas un kāpēc uz elementu secību tajā nevajag paļauties.</li>
 </ol>
 <pre><code class="language-csharp">// Scripts/Inventory.cs — klases lauks un _Ready() sākums:
 private Dictionary&lt;string, int&gt; inventory = new();
@@ -148,11 +149,13 @@ public override void _Ready()
 
 <p>Beigās neesoša priekšmeta vai rādītāja pieprasījums neapturēs spēli ar kļūdu.</p>
 <ol class="step-list">
-<li>Faila <code>Scripts/Inventory.cs</code> metodē <code>_Ready()</code> (zem 1. uzdevuma cikla) uz brīdi pievieno rindu <code class="language-csharp">GD.Print(inventory["Nav tada"]);</code> un palaid ar <b>F6</b>. Cilnē <b>Debugger → Errors</b> izlasi kļūdas nosaukumu (<code>KeyNotFoundException</code>), pieraksti to <code>README.md</code> un pēc tam šo kļūdaino rindu izdzēs.</li>
-<li>Metodē <code>_Ready()</code> tās vietā ieraksti drošu pārbaudi ar <code class="language-csharp">if (inventory.TryGetValue("Health Potion", out int amount)) { GD.Print("Atrasts: ", amount); }</code>.</li>
-<li>Klases <code>Inventory</code> iekšienē (ārpus <code>_Ready()</code>, pirms klases pēdējās <code>}</code>) pievieno metodi <code class="language-csharp">public int GetAmount(string name)</code> pēc parauga zemāk — tā ar <code>TryGetValue</code> atgriež priekšmeta skaitu vai <code>0</code>, ja atslēgas vārdnīcā nav.</li>
-<li>Metodē <code>_Ready()</code> izsauc <code>GetAmount("Ammo Pack")</code> (esoša atslēga, jāatgriež <code>20</code>) un <code>GetAmount("Shield")</code> (neesoša atslēga, jāatgriež <code>0</code>), un izdrukā abus rezultātus kopā ar <code>inventory.Count</code>.</li>
-<li>Saglabā failu, nospied <b>Build</b> un <b>F6</b>, un pārliecinies, ka pēc neesošas atslēgas pārbaudes vārdnīcas izmērs <code>inventory.Count</code> nemainās (paliek <code>3</code>).</li>
+<li class="step-test">Faila <code>Scripts/Inventory.cs</code> metodē <code>_Ready()</code> (zem 1. uzdevuma cikla) uz brīdi <b>pievieno</b> rindu <code class="language-csharp">GD.Print(inventory["Nav tada"]);</code> un palaid ar <b>F6</b>. </li>
+<li class="step-think"><b>Izlasi</b> cilnē <b>Debugger → Errors</b> kļūdas nosaukumu (<code>KeyNotFoundException</code>) un pieraksti to failā <code>README.md</code>.</li>
+<li><b>Izdzēs</b> šo kļūdaino rindu.</li>
+<li>Metodē <code>_Ready()</code> tās vietā <b>ieraksti</b> drošu pārbaudi ar <code class="language-csharp">if (inventory.TryGetValue("Health Potion", out int amount)) { GD.Print("Atrasts: ", amount); }</code>.</li>
+<li>Klases <code>Inventory</code> iekšienē (ārpus <code>_Ready()</code>, pirms klases pēdējās <code>}</code>) <b>pievieno</b> metodi <code class="language-csharp">public int GetAmount(string name)</code> pēc parauga zemāk — tā ar <code>TryGetValue</code> atgriež priekšmeta skaitu vai <code>0</code>, ja atslēgas vārdnīcā nav.</li>
+<li>Metodē <code>_Ready()</code> <b>izsauc</b> <code>GetAmount("Ammo Pack")</code> (esoša atslēga, jāatgriež <code>20</code>) un <code>GetAmount("Shield")</code> (neesoša atslēga, jāatgriež <code>0</code>), un izdrukā abus rezultātus kopā ar <code>inventory.Count</code>.</li>
+<li class="step-test"><b>Saglabā</b> failu, nospied <b>Build</b> un <b>F6</b>, un pārliecinies, ka pēc neesošas atslēgas pārbaudes vārdnīcas izmērs <code>inventory.Count</code> nemainās (paliek <code>3</code>).</li>
 </ol>
 <pre><code class="language-csharp">// Scripts/Inventory.cs — drošas nolasīšanas metode klasē:
 public int GetAmount(string name)
@@ -174,11 +177,13 @@ GD.Print("Vārdnīcas Count: ", inventory.Count);         // 3</code></pre>
 
 <p>Beigās tu zināsi, kuru vārdnīcu lietot iekšējiem C# aprēķiniem un kuru — datu saglabāšanai vai saziņai ar Godot.</p>
 <ol class="step-list">
-<li>Faila <code>Scripts/Inventory.cs</code> metodes <code>_Ready()</code> beigās izveido Godot vārdnīcu <code class="language-csharp">Godot.Collections.Dictionary saveData = new();</code>.</li>
-<li>Tajā pašā <code>saveData</code> vārdnīcā ievieto gan teksta, gan skaitļa vērtību: <code class="language-csharp">saveData["player_name"] = "Anna";</code> un <code class="language-csharp">saveData["level"] = 5;</code>, un ar <code>ContainsKey</code> pārbaudi izdrukā abas vērtības.</li>
-<li>Zem tā uz brīdi pamēģini C# vārdnīcai <code>inventory</code> (kas deklarēta kā <code>Dictionary&lt;string, int&gt;</code>) piešķirt tekstu <code class="language-csharp">inventory["player_name"] = "Anna";</code>. Nospied <b>Build</b>, izlasi kompilatora kļūdu un pēc tam šo rindu izdzēs.</li>
-<li>Saglabā failu, nospied <b>Build</b> un <b>F6</b>, lai pārliecinātos, ka viss <code>Scripts/Inventory.cs</code> kods izpildās bez kļūdām.</li>
-<li>Failā <code>README.md</code> pieraksti: kāpēc tieša kvadrātiekavu lasīšana ar neesošu atslēgu ir bīstama, kāpēc inventāra un viļņu statistikas skaitļiem C# kodā izvēlas <code>Dictionary&lt;string, int&gt;</code> un kad noder <code>Godot.Collections.Dictionary</code>.</li>
+<li>Faila <code>Scripts/Inventory.cs</code> metodes <code>_Ready()</code> beigās <b>izveido</b> Godot vārdnīcu <code class="language-csharp">Godot.Collections.Dictionary saveData = new();</code>.</li>
+<li>Tajā pašā <code>saveData</code> vārdnīcā <b>ievieto</b> gan teksta, gan skaitļa vērtību: <code class="language-csharp">saveData["player_name"] = "Anna";</code> un <code class="language-csharp">saveData["level"] = 5;</code>, un ar <code>ContainsKey</code> pārbaudi izdrukā abas vērtības.</li>
+<li class="step-test">Zem tā uz brīdi <b>pamēģini</b> C# vārdnīcai <code>inventory</code> (kas deklarēta kā <code>Dictionary&lt;string, int&gt;</code>) piešķirt tekstu <code class="language-csharp">inventory["player_name"] = "Anna";</code>. Nospied <b>Build</b>.</li>
+<li class="step-think"><b>Izlasi</b> kompilatora kļūdu.</li>
+<li><b>Izdzēs</b> šo rindu.</li>
+<li class="step-test"><b>Saglabā</b> failu, nospied <b>Build</b> un <b>F6</b>, lai pārliecinātos, ka viss <code>Scripts/Inventory.cs</code> kods izpildās bez kļūdām.</li>
+<li class="step-think">Failā <code>README.md</code> <b>pieraksti</b>: kāpēc tieša kvadrātiekavu lasīšana ar neesošu atslēgu ir bīstama, kāpēc inventāra un viļņu statistikas skaitļiem C# kodā izvēlas <code>Dictionary&lt;string, int&gt;</code> un kad noder <code>Godot.Collections.Dictionary</code>.</li>
 </ol>
 <pre><code class="language-csharp">// Scripts/Inventory.cs metodē _Ready():
 Godot.Collections.Dictionary saveData = new();
@@ -197,9 +202,10 @@ if (saveData.ContainsKey("player_name"))
 
 <p>Ja pamatdarbs ir gatavs, salīdzini parasto <code>Dictionary</code> ar automātiski sakārtotu <code>SortedDictionary</code>.</p>
 <ol class="step-list">
-<li>Faila <code>Scripts/Inventory.cs</code> metodes <code>_Ready()</code> beigās izveido <code class="language-csharp">SortedDictionary&lt;string, int&gt; sortedInv = new(inventory);</code>.</li>
-<li>Ar ciklu <code class="language-csharp">foreach (var pair in sortedInv)</code> izdrukā visas atslēgas un vērtības un salīdzini secību ar parasto <code>inventory</code> vārdnīcu.</li>
-<li>Failā <code>README.md</code> pieraksti, kura struktūra vienmēr kārto atslēgas alfabētiski un kura ir ātrāka ikdienas meklēšanai spēles ciklā.</li>
+<li>Faila <code>Scripts/Inventory.cs</code> metodes <code>_Ready()</code> beigās <b>izveido</b> <code class="language-csharp">SortedDictionary&lt;string, int&gt; sortedInv = new(inventory);</code>.</li>
+<li>Ar ciklu <code class="language-csharp">foreach (var pair in sortedInv)</code> <b>izdrukā</b> visas atslēgas un vērtības.</li>
+<li class="step-think"><b>Salīdzini</b> secību ar parasto <code>inventory</code> vārdnīcu.</li>
+<li class="step-think">Failā <code>README.md</code> <b>pieraksti</b>, kura struktūra vienmēr kārto atslēgas alfabētiski un kura ir ātrāka ikdienas meklēšanai spēles ciklā.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> <code>SortedDictionary</code> izdrukā atslēgas alfabētiskā secībā (<code>Ammo Pack</code>, <code>Health Potion</code>, <code>Mana Potion</code>).</p>
 </details>

@@ -173,8 +173,8 @@ public partial class FileDemo : Node
     }
 }</code></pre>
 </li>
-<li><b>Nospied</b> <b>Build</b> (āmura ikonu augšējā labajā stūrī) un palaid scēnu ar <code>F5</code> (izvēloties <code>Scenes/FileDemo.tscn</code> kā galveno scēnu).</li>
-<li><b>Pārbaudi</b> <b>Output</b> paneli un atver <b>Project → Open User Data Folder</b>: pārliecinies, ka atvērtajā datora mapē ir parādījies fails <code>save.txt</code>, un atver to jebkurā teksta redaktorā.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> (āmura ikonu augšējā labajā stūrī) un palaid scēnu ar <code>F5</code> (izvēloties <code>Scenes/FileDemo.tscn</code> kā galveno scēnu).</li>
+<li class="step-test"><b>Pārbaudi</b> <b>Output</b> paneli un atver <b>Project → Open User Data Folder</b>: pārliecinies, ka atvērtajā datora mapē ir parādījies fails <code>save.txt</code>, un atver to jebkurā teksta redaktorā.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> Output panelī izdrukājas <code>Sveiks, fails! Šis teksts glabājas diskā.</code> un fails <code>save.txt</code> ir redzams <b>Open User Data Folder</b> mapē.</p>
 </section>
@@ -222,8 +222,9 @@ saveManager.SaveScore(150);
 int score = saveManager.LoadScore();
 GD.Print("[FileDemo] Pašreizējais rekords: ", score);</code></pre>
 </li>
-<li><b>Nospied</b> <b>Build</b> un palaid scēnu (<code>F5</code>): pārliecinies, ka Output panelī parādās <code>Rezultāts 150 saglabāts</code> un <code>Ielādēts rezultāts: 150</code>.</li>
-<li><b>Pārbaudi pastāvīgumu starp sesijām:</b> failā <code>Scripts/FileDemo.cs</code> aizkomentē rindu <code>// saveManager.SaveScore(150);</code>, nospied <b>Build</b> un palaid spēli no jauna (<code>F5</code>) — pārliecinies, ka <code>LoadScore()</code> no diska joprojām nolasa <code>150</code>!</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid scēnu (<code>F5</code>): pārliecinies, ka Output panelī parādās <code>Rezultāts 150 saglabāts</code> un <code>Ielādēts rezultāts: 150</code>.</li>
+<li><b>Aizkomentē saglabāšanu:</b> failā <code>Scripts/FileDemo.cs</code> aizkomentē rindu <code>// saveManager.SaveScore(150);</code>.</li>
+<li class="step-test"><b>Pārbaudi pastāvīgumu starp sesijām:</b> nospied <b>Build</b> un palaid spēli no jauna (<code>F5</code>) — pārliecinies, ka <code>LoadScore()</code> no diska joprojām nolasa <code>150</code>!</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> arī ar aizkomentētu <code>SaveScore(150)</code> rindu jaunā spēles palaišanā no diska tiek nolasīts rezultāts <code>150</code>.</p>
 </section>
@@ -236,8 +237,8 @@ GD.Print("[FileDemo] Pašreizējais rekords: ", score);</code></pre>
 
 <p>Kad spēlētājs palaiž spēli pašā pirmajā reizē, saglabāšanas faila diskā vēl nav. Pārbaudīsim, kas notiek, ja mēģina lasīt neesošu failu, un pievienosim drošu pārbaudi.</p>
 <ol class="step-list">
-<li><b>Atver</b> <b>Project → Open User Data Folder</b> un izdzēs failu <code>score.bin</code> (pārliecinies, ka failā <code>Scripts/FileDemo.cs</code> rinda <code>saveManager.SaveScore(150);</code> joprojām ir aizkomentēta).</li>
-<li><b>Palaid</b> spēli (<code>F5</code>) un apskati Godot apakšējo cilni <b>Debugger → Errors</b>: mēģinājums atvērt neesošu failu lasīšanai (`ModeFlags.Read`) atgriež <code>null</code> un reģistrē kļūdu.</li>
+<li class="step-test"><b>Atver</b> <b>Project → Open User Data Folder</b> un izdzēs failu <code>score.bin</code> (pārliecinies, ka failā <code>Scripts/FileDemo.cs</code> rinda <code>saveManager.SaveScore(150);</code> joprojām ir aizkomentēta).</li>
+<li class="step-test"><b>Palaid</b> spēli (<code>F5</code>) un apskati Godot apakšējo cilni <b>Debugger → Errors</b>: mēģinājums atvērt neesošu failu lasīšanai (`ModeFlags.Read`) atgriež <code>null</code> un reģistrē kļūdu.</li>
 <li><b>Atver</b> failu <code>Scripts/SaveManager.cs</code> un metodes <code>LoadScore()</code> pašā sākumā pievieno <code>FileAccess.FileExists(ScorePath)</code> pārbaudi:
 <pre><code class="language-csharp">public int LoadScore()
 {
@@ -257,9 +258,10 @@ GD.Print("[FileDemo] Pašreizējais rekords: ", score);</code></pre>
     return 0;
 }</code></pre>
 </li>
-<li><b>Nospied</b> <b>Build</b> un palaid spēli (<code>F5</code>) ar izdzēstu <code>score.bin</code> failu: pārliecinies, ka <b>Debugger → Errors</b> cilnē vairs nav nevienas kļūdas un Output panelī izdrukājas noklusējuma vērtība <code>0</code>.</li>
-<li><b>Failā <code>Scripts/FileDemo.cs</code></b> atkomentē rindu <code>saveManager.SaveScore(150);</code>, lai saglabāšana atkal strādātu, un pārbaudi, ka rezultāts <code>150</code> tiek saglabāts un nolasīts.</li>
-<li><b>Projekta saknē</b> izveido failu <code>README.md</code> un īsi pieraksti:
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid spēli (<code>F5</code>) ar izdzēstu <code>score.bin</code> failu: pārliecinies, ka <b>Debugger → Errors</b> cilnē vairs nav nevienas kļūdas un Output panelī izdrukājas noklusējuma vērtība <code>0</code>.</li>
+<li><b>Failā <code>Scripts/FileDemo.cs</code></b> atkomentē rindu <code>saveManager.SaveScore(150);</code>, lai saglabāšana atkal strādātu.</li>
+<li class="step-test"><b>Pārbaudi</b>, ka rezultāts <code>150</code> tiek saglabāts un nolasīts.</li>
+<li class="step-think"><b>Projekta saknē</b> izveido failu <code>README.md</code> un īsi pieraksti:
 <ul>
 <li>kāpēc spēlētāja progresu nedrīkst rakstīt mapē <code>res://</code>, bet jāraksta <code>user://</code>;</li>
 <li>kā <code>FileAccess.FileExists(...)</code> pārbaude pasargā spēli pirmajā palaišanas reizē (līdzīgi kā <code>FileNotFoundError</code> apstrāde Python valodā).</li>
@@ -276,7 +278,8 @@ GD.Print("[FileDemo] Pašreizējais rekords: ", score);</code></pre>
 <ol class="step-list">
 <li><b>Failā <code>Scripts/SaveManager.cs</code></b> pievieno metodi <code>SaveStats(int hp, int level, string name)</code>, kas failā <code>user://stats.bin</code> pēc kārtas ieraksta <code>file.Store32((uint)hp);</code>, <code>file.Store32((uint)level);</code> un <code>file.StorePascalString(name);</code>.</li>
 <li><b>Tajā pašā failā</b> pievieno metodi <code>LoadStats()</code>, kas šīs trīs vērtības nolasa tieši tādā pašā secībā ar <code>Get32()</code>, <code>Get32()</code> un <code>GetPascalString()</code> un izdrukā konsolē.</li>
-<li><b>Pamēģini</b> metodē <code>LoadStats()</code> apmainīt vietām <code>hp</code> un <code>level</code> nolasīšanu un pieraksti <code>README.md</code>, kas notiek ar nolasītajām vērtībām.</li>
+<li class="step-test"><b>Pamēģini</b> metodē <code>LoadStats()</code> apmainīt vietām <code>hp</code> un <code>level</code> nolasīšanu.</li>
+<li class="step-think"><b>Pieraksti</b> failā <code>README.md</code>, kas notiek ar nolasītajām vērtībām.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> visas trīs vērtības (<code>hp</code>, <code>level</code>, <code>name</code>) ielādējas pareizi un esi novērojis, kas notiek, sajaucot nolasīšanas secību.</p>
 </details>

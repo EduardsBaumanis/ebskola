@@ -123,12 +123,13 @@ public override void _PhysicsProcess(double delta)
 
 <p>Beigās Godot redaktorā redzēsi zilu navigācijas tīklu, kas aptver brīvo grīdu un automātiski apiet abas sienas.</p>
 <ol class="step-list">
-<li>Godot redaktorā atver <code>Scenes/Arena.tscn</code>. <b>Scene</b> panelī atlasi sakni <code>Arena</code>, ar <b>+</b> pievieno mezglu <code>NavigationRegion2D</code> un pārvelc to saraksta augšgalā (pirms <code>Player</code> un <code>Enemy</code>).</li>
-<li>Atlasi <code>NavigationRegion2D</code> un kā tā bērnmezglu pievieno <code>StaticBody2D</code> ar nosaukumu <code>Wall1</code> pozīcijā <code>(450, 260)</code>. Zem <code>Wall1</code> pievieno <code>CollisionShape2D</code> (<code>New RectangleShape2D</code> ar izmēru <code>40 × 260</code>) un pelēku <code>Polygon2D</code> (<code>Visual</code>, punkti <code>(-20,-130)</code>, <code>(20,-130)</code>, <code>(20,130)</code>, <code>(-20,130)</code>).</li>
-<li>Atlasi <code>Wall1</code>, nospied <b>Ctrl+D</b>, lai izveidotu otru sienu <code>Wall2</code> zem <code>NavigationRegion2D</code>, un novieto <code>Wall2</code> pozīcijā <code>(800, 460)</code> (tagad <code>Wall1</code> atrodas tieši starp <code>Player</code> <code>(200, 360)</code> un <code>Enemy</code> <code>(700, 360)</code>).</li>
-<li>Atlasi <code>NavigationRegion2D</code> un <b>Inspector</b> panelī laukā <b>Navigation Polygon</b> izvēlies <b>New NavigationPolygon</b>. Noklikšķini uz izveidotā resursa, atver sadaļu <b>Geometry → Parsed Geometry Type</b> un izvēlies <code>Static Colliders</code> (lai cepot tiktu izgrieztas <code>StaticBody2D</code> sienas).</li>
-<li>2D skatloga augšējā rīkjoslā izvēlies punktu zīmēšanas rīku (<b>Create Points</b>) un apvelc ārējo četrstūri pa spēles laukuma malām: <code>(20, 20)</code> → <code>(1260, 20)</code> → <code>(1260, 700)</code> → <code>(20, 700)</code> un noslēdz kontūru sākumpunktā.</li>
-<li>Augšējā rīkjoslā nospied <b>Bake NavigationPolygon</b>. Pārliecinies, ka zilā zona klāj laukumu, bet ap <code>Wall1</code> un <code>Wall2</code> ir izgriezti caurumi, un saglabā <code>Scenes/Arena.tscn</code>.</li>
+<li>Godot redaktorā <b>atver</b> <code>Scenes/Arena.tscn</code>. <b>Scene</b> panelī atlasi sakni <code>Arena</code>, ar <b>+</b> pievieno mezglu <code>NavigationRegion2D</code> un pārvelc to saraksta augšgalā (pirms <code>Player</code> un <code>Enemy</code>).</li>
+<li><b>Atlasi</b> <code>NavigationRegion2D</code> un kā tā bērnmezglu pievieno <code>StaticBody2D</code> ar nosaukumu <code>Wall1</code> pozīcijā <code>(450, 260)</code>. Zem <code>Wall1</code> pievieno <code>CollisionShape2D</code> (<code>New RectangleShape2D</code> ar izmēru <code>40 × 260</code>) un pelēku <code>Polygon2D</code> (<code>Visual</code>, punkti <code>(-20,-130)</code>, <code>(20,-130)</code>, <code>(20,130)</code>, <code>(-20,130)</code>).</li>
+<li><b>Atlasi</b> <code>Wall1</code>, nospied <b>Ctrl+D</b>, lai izveidotu otru sienu <code>Wall2</code> zem <code>NavigationRegion2D</code>, un novieto <code>Wall2</code> pozīcijā <code>(800, 460)</code> (tagad <code>Wall1</code> atrodas tieši starp <code>Player</code> <code>(200, 360)</code> un <code>Enemy</code> <code>(700, 360)</code>).</li>
+<li><b>Atlasi</b> <code>NavigationRegion2D</code> un <b>Inspector</b> panelī laukā <b>Navigation Polygon</b> izvēlies <b>New NavigationPolygon</b>. Noklikšķini uz izveidotā resursa, atver sadaļu <b>Geometry → Parsed Geometry Type</b> un izvēlies <code>Static Colliders</code> (lai cepot tiktu izgrieztas <code>StaticBody2D</code> sienas).</li>
+<li>2D skatloga augšējā rīkjoslā <b>izvēlies</b> punktu zīmēšanas rīku (<b>Create Points</b>) un apvelc ārējo četrstūri pa spēles laukuma malām: <code>(20, 20)</code> → <code>(1260, 20)</code> → <code>(1260, 700)</code> → <code>(20, 700)</code> un noslēdz kontūru sākumpunktā.</li>
+<li>Augšējā rīkjoslā <b>nospied</b> <b>Bake NavigationPolygon</b>.</li>
+<li class="step-test"><b>Pārliecinies</b>, ka zilā zona klāj laukumu, bet ap <code>Wall1</code> un <code>Wall2</code> ir izgriezti caurumi, un saglabā <code>Scenes/Arena.tscn</code>.</li>
 </ol>
 <pre><code>Arena (Node2D) — Scenes/Arena.tscn
 ├── NavigationRegion2D (ar izceptu NavigationPolygon 1280×720)
@@ -144,12 +145,12 @@ public override void _PhysicsProcess(double delta)
 
 <p>Beigās ienaidnieks pats atradīs ceļu apkārt sienai un nonāks pie spēlētāja.</p>
 <ol class="step-list">
-<li>Godot redaktorā atver <code>Scenes/Enemy.tscn</code>, atlasi sakni <code>Enemy</code>, ar <b>+</b> pievieno bērnmezglu <code>NavigationAgent2D</code> (atstāj nosaukumu <code>NavigationAgent2D</code>) un saglabā scēnu.</li>
-<li>Atver failu <code>Scripts/Enemy.cs</code> un klases <code>Enemy</code> laukos pievieno <code class="language-csharp">protected NavigationAgent2D navAgent;</code> un <code class="language-csharp">[Export] public bool UsePathfinding = true;</code>.</li>
-<li>Faila <code>Scripts/Enemy.cs</code> metodē <code>_Ready()</code> (blakus <code>player</code> atrašanai) atrodi aģenta mezglu: <code class="language-csharp">navAgent = GetNodeOrNull&lt;NavigationAgent2D&gt;("NavigationAgent2D");</code>.</li>
-<li>Failā <code>Scripts/Enemy.cs</code> pievieno metodi <code class="language-csharp">protected void ChasePlayer()</code> pēc parauga zemāk: tā uzdod mērķi <code class="language-csharp">navAgent.TargetPosition = player.GlobalPosition;</code>, nolasa nākamo pagrieziena punktu ar <code class="language-csharp">navAgent.GetNextPathPosition()</code> un virza ienaidnieku uz to ar <code>MoveAndSlide()</code>.</li>
-<li>Metodē <code>_PhysicsProcess(double delta)</code> failā <code>Scripts/Enemy.cs</code> palielini pamanīšanas attālumu no <code>300.0f</code> uz <code>600.0f</code> (un atgriešanās slieksni uz <code>700.0f</code>), bet <code>case EnemyState.Chase:</code> zarā aizstāj veco taisno kustību ar izsaukumu <code class="language-csharp">ChasePlayer();</code>.</li>
-<li>Saglabā failu, nospied <b>Build</b> un palaid <code>Scenes/Arena.tscn</code> ar <b>F6</b>. Nostājies ar spēlētāju aiz <code>Wall1</code> vai <code>Wall2</code> un pārliecinies, ka ienaidnieks apiet sienu apkārt.</li>
+<li>Godot redaktorā <b>atver</b> <code>Scenes/Enemy.tscn</code>, atlasi sakni <code>Enemy</code>, ar <b>+</b> pievieno bērnmezglu <code>NavigationAgent2D</code> (atstāj nosaukumu <code>NavigationAgent2D</code>) un saglabā scēnu.</li>
+<li><b>Atver</b> failu <code>Scripts/Enemy.cs</code> un klases <code>Enemy</code> laukos pievieno <code class="language-csharp">protected NavigationAgent2D navAgent;</code> un <code class="language-csharp">[Export] public bool UsePathfinding = true;</code>.</li>
+<li>Faila <code>Scripts/Enemy.cs</code> metodē <code>_Ready()</code> (blakus <code>player</code> atrašanai) <b>atrodi</b> aģenta mezglu: <code class="language-csharp">navAgent = GetNodeOrNull&lt;NavigationAgent2D&gt;("NavigationAgent2D");</code>.</li>
+<li>Failā <code>Scripts/Enemy.cs</code> <b>pievieno</b> metodi <code class="language-csharp">protected void ChasePlayer()</code> pēc parauga zemāk: tā uzdod mērķi <code class="language-csharp">navAgent.TargetPosition = player.GlobalPosition;</code>, nolasa nākamo pagrieziena punktu ar <code class="language-csharp">navAgent.GetNextPathPosition()</code> un virza ienaidnieku uz to ar <code>MoveAndSlide()</code>.</li>
+<li>Metodē <code>_PhysicsProcess(double delta)</code> failā <code>Scripts/Enemy.cs</code> <b>palielini</b> pamanīšanas attālumu no <code>300.0f</code> uz <code>600.0f</code> (un atgriešanās slieksni uz <code>700.0f</code>), bet <code>case EnemyState.Chase:</code> zarā aizstāj veco taisno kustību ar izsaukumu <code class="language-csharp">ChasePlayer();</code>.</li>
+<li class="step-test"><b>Saglabā</b> failu, nospied <b>Build</b> un palaid <code>Scenes/Arena.tscn</code> ar <b>F6</b>. Nostājies ar spēlētāju aiz <code>Wall1</code> vai <code>Wall2</code> un pārliecinies, ka ienaidnieks apiet sienu apkārt.</li>
 </ol>
 <pre><code class="language-csharp">// Scripts/Enemy.cs — lauki, _Ready() un ChasePlayer() metode:
 protected NavigationAgent2D navAgent;
@@ -186,11 +187,13 @@ protected void ChasePlayer()
 
 <p>Beigās tu praktiski redzēsi un varēsi izskaidrot, ko atrisina A* ceļa meklēšana.</p>
 <ol class="step-list">
-<li>Atver <code>Scenes/Arena.tscn</code>, atlasi mezglu <code>Enemy</code> un <b>Inspector</b> panelī izslēdz <b>Use Pathfinding</b> (<code>false</code>), lai metodē <code>ChasePlayer()</code> izpildītos taisnās kustības <code>else</code> zars.</li>
-<li>Palaid scēnu ar <b>F6</b>, novieto spēlētāju tieši aiz <code>Wall1</code> un novēro, kur ienaidnieks apstājas. Pieraksti šo novērojumu <code>README.md</code>.</li>
-<li>Apturi spēli, <code>Enemy</code> mezgla <b>Inspector</b> panelī atkal ieslēdz <b>Use Pathfinding</b> (<code>true</code>), palaid ar <b>F6</b> un atkārto to pašu testu aiz sienas.</li>
-<li>Ar <code>WASD</code> aizved spēlētāju pašā ekrāna malā ārpus zilās <code>NavigationRegion2D</code> zonas un pārbaudi, ka ienaidnieks pieiet līdz tuvākajai sasniedzamajai navigācijas tīkla robežai.</li>
-<li>Failā <code>README.md</code> pieraksti abu testu salīdzinājumu un vienā teikumā paskaidro, ko A* novērtējuma formulā <code>f(n) = g(n) + h(n)</code> nozīmē <code>g(n)</code> un ko — <code>h(n)</code>.</li>
+<li><b>Atver</b> <code>Scenes/Arena.tscn</code>, atlasi mezglu <code>Enemy</code> un <b>Inspector</b> panelī izslēdz <b>Use Pathfinding</b> (<code>false</code>), lai metodē <code>ChasePlayer()</code> izpildītos taisnās kustības <code>else</code> zars.</li>
+<li class="step-test"><b>Palaid</b> scēnu ar <b>F6</b>, novieto spēlētāju tieši aiz <code>Wall1</code> un novēro, kur ienaidnieks apstājas.</li>
+<li class="step-think"><b>Pieraksti</b> šo novērojumu failā <code>README.md</code>.</li>
+<li><b>Apturi</b> spēli un <code>Enemy</code> mezgla <b>Inspector</b> panelī atkal ieslēdz <b>Use Pathfinding</b> (<code>true</code>).</li>
+<li class="step-test"><b>Palaid</b> ar <b>F6</b> un atkārto to pašu testu aiz sienas.</li>
+<li class="step-test">Ar <code>WASD</code> <b>aizved</b> spēlētāju pašā ekrāna malā ārpus zilās <code>NavigationRegion2D</code> zonas un pārbaudi, ka ienaidnieks pieiet līdz tuvākajai sasniedzamajai navigācijas tīkla robežai.</li>
+<li class="step-think">Failā <code>README.md</code> <b>pieraksti</b> abu testu salīdzinājumu un vienā teikumā paskaidro, ko A* novērtējuma formulā <code>f(n) = g(n) + h(n)</code> nozīmē <code>g(n)</code> un ko — <code>h(n)</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> <code>UsePathfinding = true</code> ir atjaunots, un <code>README.md</code> ir salīdzināta kustība ar un bez pathfinding, kā arī izskaidrots <code>g</code> un <code>h</code>.</p>
 </section>
@@ -200,10 +203,10 @@ protected void ChasePlayer()
 
 <p>Ja pamatdarbs ir gatavs, uzzīmē ekrānā līniju, pa kuru <code>NavigationAgent2D</code> plāno vest ienaidnieku.</p>
 <ol class="step-list">
-<li>Atver <code>Scenes/Enemy.tscn</code>, atlasi sakni <code>Enemy</code> un pievieno bērnmezglu <code>Line2D</code> ar nosaukumu <code>PathLine</code> (<b>Inspector</b> iestati <b>Width</b> = <code>2</code>).</li>
-<li>Failā <code>Scripts/Enemy.cs</code> pievieno lauku <code class="language-csharp">private Line2D pathLine;</code> un metodē <code>_Ready()</code> ieraksti: <code class="language-csharp">pathLine = GetNodeOrNull&lt;Line2D&gt;("PathLine"); if (pathLine != null) pathLine.TopLevel = true;</code> (<code>TopLevel = true</code> nodrošina, ka pasaules koordinātu punkti nezīmējas ar nobīdi).</li>
-<li>Metodē <code>ChasePlayer()</code> (kad <code>UsePathfinding</code> ir patiess) pievieno: <code class="language-csharp">if (pathLine != null) pathLine.Points = navAgent.GetCurrentNavigationPath();</code>.</li>
-<li>Palaid <code>Scenes/Arena.tscn</code> ar <b>F6</b>, kustini spēlētāju ap abām sienām un vēro, kā līnija reāllaikā pārrēķina īsāko maršrutu.</li>
+<li><b>Atver</b> <code>Scenes/Enemy.tscn</code>, atlasi sakni <code>Enemy</code> un pievieno bērnmezglu <code>Line2D</code> ar nosaukumu <code>PathLine</code> (<b>Inspector</b> iestati <b>Width</b> = <code>2</code>).</li>
+<li>Failā <code>Scripts/Enemy.cs</code> <b>pievieno</b> lauku <code class="language-csharp">private Line2D pathLine;</code> un metodē <code>_Ready()</code> ieraksti: <code class="language-csharp">pathLine = GetNodeOrNull&lt;Line2D&gt;("PathLine"); if (pathLine != null) pathLine.TopLevel = true;</code> (<code>TopLevel = true</code> nodrošina, ka pasaules koordinātu punkti nezīmējas ar nobīdi).</li>
+<li>Metodē <code>ChasePlayer()</code> (kad <code>UsePathfinding</code> ir patiess) <b>pievieno</b>: <code class="language-csharp">if (pathLine != null) pathLine.Points = navAgent.GetCurrentNavigationPath();</code>.</li>
+<li class="step-test"><b>Palaid</b> <code>Scenes/Arena.tscn</code> ar <b>F6</b>, kustini spēlētāju ap abām sienām un vēro, kā līnija reāllaikā pārrēķina īsāko maršrutu.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> spēles logā redzama līnija no ienaidnieka līdz spēlētājam, kas apliecas ap sienu stūriem.</p>
 </details>

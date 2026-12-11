@@ -155,8 +155,8 @@ public void SaveJson(string playerName, int level, int score)
 <pre><code class="language-csharp">SaveManager saveManager = new();
 saveManager.SaveJson("Anna", 5, 150);</code></pre>
 </li>
-<li><b>Nospied</b> <b>Build</b> un palaid scēnu <code>Scenes/FileDemo.tscn</code> (<code>F5</code>).</li>
-<li><b>Atver</b> <b>Project → Open User Data Folder</b>, atrodi failu <code>save.json</code> un atver to teksta redaktorā — pārliecinies, ka tajā ir skaisti formatēts JSON objekts ar atslēgām <code>"player_name"</code>, <code>"level"</code> un <code>"score"</code>.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid scēnu <code>Scenes/FileDemo.tscn</code> (<code>F5</code>).</li>
+<li class="step-test"><b>Atver</b> <b>Project → Open User Data Folder</b>, atrodi failu <code>save.json</code> un atver to teksta redaktorā — pārliecinies, ka tajā ir skaisti formatēts JSON objekts ar atslēgām <code>"player_name"</code>, <code>"level"</code> un <code>"score"</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> lietotāja datu mapē ir izveidots fails <code>save.json</code> ar atkāpēm un visām trim atslēgām (<code>"player_name"</code>, <code>"level"</code>, <code>"score"</code>).</p>
 </section>
@@ -192,9 +192,9 @@ int score = loaded["score"].AsInt32();
 
 GD.Print($"[FileDemo] Ielādēts — Spēlētājs: {name}, Līmenis: {level} (+1 = {level + 1}), Punkti: {score}");</code></pre>
 </li>
-<li><b>Nospied</b> <b>Build</b> un palaid scēnu (<code>F5</code>): pārliecinies, ka Output konsolē parādās <code>Spēlētājs: Anna, Līmenis: 5 (+1 = 6), Punkti: 150</code> (kas pierāda, ka <code>level</code> ir nolasīts kā vesels skaitlis <code>int</code>, nevis teksts).</li>
-<li><b>Pārbaudi manuālu rediģēšanu:</b> failā <code>Scripts/FileDemo.cs</code> aizkomentē rindu <code>// saveManager.SaveJson("Anna", 5, 150);</code>, tad atver <code>user://save.json</code> teksta redaktorā, nomaini <code>"level": 5</code> uz <code>"level": 99</code> un saglabā failu.</li>
-<li><b>Nospied</b> <b>Build</b> un palaid spēli (<code>F5</code>): pārliecinies, ka spēle ielādē tavu ar roku ierakstīto <code>Līmenis: 99</code>!</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid scēnu (<code>F5</code>): pārliecinies, ka Output konsolē parādās <code>Spēlētājs: Anna, Līmenis: 5 (+1 = 6), Punkti: 150</code> (kas pierāda, ka <code>level</code> ir nolasīts kā vesels skaitlis <code>int</code>, nevis teksts).</li>
+<li><b>Rediģē saglabāto failu ar roku:</b> failā <code>Scripts/FileDemo.cs</code> aizkomentē rindu <code>// saveManager.SaveJson("Anna", 5, 150);</code>, tad atver <code>user://save.json</code> teksta redaktorā, nomaini <code>"level": 5</code> uz <code>"level": 99</code> un saglabā failu.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid spēli (<code>F5</code>): pārliecinies, ka spēle ielādē tavu ar roku ierakstīto <code>Līmenis: 99</code>!</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> spēle korekti nolasa <code>save.json</code> laukus kā <code>string</code> un <code>int</code>, un atspoguļo izmaiņas, ko veici failā ar teksta redaktoru.</p>
 </section>
@@ -243,10 +243,10 @@ GD.Print($"[FileDemo] Ielādēts — Spēlētājs: {name}, Līmenis: {level} (+1
     return json.Data.AsGodotDictionary();
 }</code></pre>
 </li>
-<li><b>Pārbaudi aizsardzību:</b> pārliecinies, ka <code>Scripts/FileDemo.cs</code> rinda <code>SaveJson(...)</code> ir aizkomentēta, atver <code>user://save.json</code> teksta redaktorā, izdzēs pašu pēdējo figūriekavu <code>}</code> un saglabā failu.</li>
-<li><b>Nospied</b> <b>Build</b> un palaid spēli (<code>F5</code>): pārliecinies, ka spēle <b>neavarē</b>, bet Output konsolē izdrukā brīdinājumu <code>Bojāts JSON fails ... lietojam noklusējumus!</code> un ielādē <code>Spēlētājs: Viesis, Līmenis: 1, Punkti: 0</code>.</li>
+<li class="step-test"><b>Pārbaudi aizsardzību:</b> pārliecinies, ka <code>Scripts/FileDemo.cs</code> rinda <code>SaveJson(...)</code> ir aizkomentēta, atver <code>user://save.json</code> teksta redaktorā, izdzēs pašu pēdējo figūriekavu <code>}</code> un saglabā failu.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid spēli (<code>F5</code>): pārliecinies, ka spēle <b>neavarē</b>, bet Output konsolē izdrukā brīdinājumu <code>Bojāts JSON fails ... lietojam noklusējumus!</code> un ielādē <code>Spēlētājs: Viesis, Līmenis: 1, Punkti: 0</code>.</li>
 <li><b>Atkomentē</b> <code>saveManager.SaveJson("Anna", 5, 150);</code> failā <code>Scripts/FileDemo.cs</code> un palaid spēli vēlreiz, lai atjaunotu derīgu <code>save.json</code> failu.</li>
-<li><b>Projekta saknē</b> atver <code>README.md</code> un pieraksti:
+<li class="step-think"><b>Projekta saknē</b> atver <code>README.md</code> un pieraksti:
 <ul>
 <li>ko dara otrais arguments metodē <code>Json.Stringify(saveData, ...)</code>;</li>
 <li>kāpēc salasāms JSON saglabāšanas fails izstrādātājam ir ērts, bet kāpēc tam nekad nedrīkst uzticēties bez <code>Error.Ok</code> pārbaudes.</li>

@@ -123,13 +123,14 @@ private void IestatitKopnesSkalumu(string kopnesNosaukums, double vertibaDb)
       ├── SFX (AudioStreamPlayer - Bus: "SFX")
       └── Music (AudioStreamPlayer - Bus: "Music")</code></pre>
 <ol class="step-list">
-<li><b>Iekopē</b> īsu klikšķa skaņas failu projekta mapē <code>res://Sounds/click.ogg</code> (vai <code>res://Sounds/click.wav</code>; ja faila vēl nav, pilnajā piemērā zemāk ir iekļauta metode, kas skaņas vilni uzģenerē automātiski kodā).</li>
+<li class="step-personal"><b>Iekopē</b> savu īsu klikšķa skaņas failu projekta mapē <code>res://Sounds/click.ogg</code> (vai <code>res://Sounds/click.wav</code>; ja faila vēl nav, pilnajā piemērā zemāk ir iekļauta metode, kas skaņas vilni uzģenerē automātiski kodā).</li>
 <li><b>Atver</b> <code>Scenes/Menu.tscn</code> un pievieno saknei <code>Menu</code> bērna mezglu <code>Node</code> ar nosaukumu <code>AudioManager</code>, bet tam — bērnu <code>AudioStreamPlayer</code> ar nosaukumu <code>SFX</code>.</li>
 <li><b>Izveido</b> skriptu <code>res://Scripts/AudioManager.cs</code> (<code>public partial class AudioManager : Node</code>) un piesaisti to mezglam <code>AudioManager</code>.</li>
 <li><b>Atrodi</b> metodē <code>_Ready()</code> atskaņotāju <code class="language-csharp">sfxPlayer = GetNode&lt;AudioStreamPlayer&gt;("SFX");</code> un ielādē skaņu (vai piešķir to <b>Inspector</b> laukā <code>Stream</code>).</li>
 <li><b>Izveido</b> metodi <code class="language-csharp">public void PlaySfx()</code>, kas izsauc <code class="language-csharp">sfxPlayer.Play();</code>, un izsauc to no <code>Scripts/MainMenu.cs</code> pogu nospiešanas metodēs (piemēram, <code>OnSettingsPressed()</code> un <code>OnBackPressed()</code>).</li>
-<li><b>Nospied</b> <b>Build</b>, palaid spēli (<b>F5</b>) un pārbaudi, ka pogu klikšķi atskaņo skaņu.</li>
-<li><b>Nospied</b> pogu ļoti ātri vairākas reizes pēc kārtas un pieraksti failā <code>README.md</code>, kas notiek ar vienu <code>AudioStreamPlayer</code>, kad <code>Play()</code> izsauc atkārtoti pirms iepriekšējās skaņas beigām.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b>, palaid spēli (<b>F5</b>) un pārbaudi, ka pogu klikšķi atskaņo skaņu.</li>
+<li class="step-test"><b>Nospied</b> pogu ļoti ātri vairākas reizes pēc kārtas.</li>
+<li class="step-think"><b>Pieraksti</b> failā <code>README.md</code>, kas notiek ar vienu <code>AudioStreamPlayer</code>, kad <code>Play()</code> izsauc atkārtoti pirms iepriekšējās skaņas beigām.</li>
 </ol>
 <pre><code class="language-csharp">// Fragments no Scripts/AudioManager.cs:
 private AudioStreamPlayer sfxPlayer;
@@ -155,14 +156,15 @@ public void PlaySfx()
 
 <p>Beigās fona mūzika spēles sākumā pakāpeniski pieņemsies spēkā no klusuma (<code>-40 dB</code>) līdz normālam skaļumam (<code>0 dB</code>), nevis sāksies ar pēkšņu lēcienu.</p>
 <ol class="step-list">
-<li><b>Pievieno</b> mezglam <code>AudioManager</code> scēnā <code>Scenes/Menu.tscn</code> bērnu <code>AudioStreamPlayer</code> ar nosaukumu <code>Music</code> un piešķir tam mūzikas failu (piemēram, <code>res://Sounds/music.ogg</code> ar ieslēgtu <b>Loop</b> importa iestatījumos).</li>
+<li><b>Pievieno</b> mezglam <code>AudioManager</code> scēnā <code>Scenes/Menu.tscn</code> bērnu <code>AudioStreamPlayer</code> ar nosaukumu <code>Music</code>.</li>
+<li class="step-personal"><b>Piešķir</b> tam savu mūzikas failu (piemēram, <code>res://Sounds/music.ogg</code> ar ieslēgtu <b>Loop</b> importa iestatījumos).</li>
 <li><b>Atrodi</b> metodē <code>_Ready()</code> (failā <code>Scripts/AudioManager.cs</code>) mūzikas atskaņotāju:
 <code class="language-csharp">musicPlayer = GetNode&lt;AudioStreamPlayer&gt;("Music");</code>.</li>
 <li><b>Izveido</b> metodi <code class="language-csharp">public void StartMusicFadeIn(double duration = 1.5)</code>, kurā iestati sākuma skaļumu <code class="language-csharp">musicPlayer.VolumeDb = -40.0f;</code>, palaid <code class="language-csharp">musicPlayer.Play();</code> un ar <code>Tween</code> pacel skaļumu līdz <code>0.0f</code> dB:
 <code class="language-csharp">CreateTween().TweenProperty(musicPlayer, "volume_db", 0.0f, duration);</code>.</li>
 <li><b>Izveido</b> metodi <code class="language-csharp">public Tween FadeOutMusic(double duration = 0.6)</code>, kas ar <code>TweenProperty(musicPlayer, "volume_db", -40.0f, duration)</code> klusina mūziku pirms scēnas maiņas.</li>
-<li><b>Nospied</b> <b>Build</b>, palaid spēli un ieklausies, kā mūzika 1.5 sekunžu laikā plūdeni ienāk.</li>
-<li><b>Pieraksti</b> failā <code>README.md</code>, kāpēc skaņas dzinējos skaļumu mēra decibelos (<code>dB</code>, kur <code>0 dB</code> ir pilns skaļums un negatīvas vērtības samazina skaļumu logaritmiski), nevis lineāros procentos.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b>, palaid spēli un ieklausies, kā mūzika 1.5 sekunžu laikā plūdeni ienāk.</li>
+<li class="step-think"><b>Pieraksti</b> failā <code>README.md</code>, kāpēc skaņas dzinējos skaļumu mēra decibelos (<code>dB</code>, kur <code>0 dB</code> ir pilns skaļums un negatīvas vērtības samazina skaļumu logaritmiski), nevis lineāros procentos.</li>
 </ol>
 <pre><code class="language-csharp">public void StartMusicFadeIn(double duration = 1.5)
 {
@@ -181,12 +183,13 @@ public void PlaySfx()
 <ol class="step-list">
 <li><b>Atver</b> Godot redaktora apakšējā joslā cilni <b>Audio</b> un divreiz nospied <b>Add Bus</b>, lai blakus <code>Master</code> izveidotu divas jaunas skaņas kopnes ar precīziem nosaukumiem <code>Music</code> un <code>SFX</code>.</li>
 <li><b>Atver</b> <code>Scenes/Menu.tscn</code>, izvēlies mezglu <code>AudioManager/Music</code> un <b>Inspector</b> laukā <code>Bus</code> izvēlies <code>Music</code>; mezglam <code>AudioManager/SFX</code> laukā <code>Bus</code> izvēlies <code>SFX</code>.</li>
-<li><b>Pārliecinies</b>, ka iekš <code>SettingsPanel/SettingsVBox</code> ir divi <code>HSlider</code> mezgli: <code>MusicSlider</code> un <code>SfxSlider</code>, un abiem <b>Inspector</b> panelī iestati <code>Min Value = -40</code>, <code>Max Value = 0</code>, <code>Step = 0.5</code> un <code>Value = 0</code>.</li>
+<li class="step-test"><b>Pārliecinies</b>, ka iekš <code>SettingsPanel/SettingsVBox</code> ir divi <code>HSlider</code> mezgli: <code>MusicSlider</code> un <code>SfxSlider</code>.</li>
+<li><b>Iestati</b> abiem slīdņiem <b>Inspector</b> panelī <code>Min Value = -40</code>, <code>Max Value = 0</code>, <code>Step = 0.5</code> un <code>Value = 0</code>.</li>
 <li><b>Atver</b> <code>Scripts/MainMenu.cs</code> un metodē <code>_Ready()</code> atrodi abus slīdņus un pieslēdz notikumu <code>ValueChanged</code>:
 <code class="language-csharp">musicSlider.ValueChanged += OnMusicVolumeChanged;</code> un
 <code class="language-csharp">sfxSlider.ValueChanged += OnSfxVolumeChanged;</code>.</li>
 <li><b>Izveido</b> palīgmetodi <code class="language-csharp">private void SetBusVolume(string busName, double valueDb)</code>, kas atrod kopnes indeksu ar <code class="language-csharp">int busIndex = AudioServer.GetBusIndex(busName);</code> un uzstāda skaļumu ar <code class="language-csharp">AudioServer.SetBusVolumeDb(busIndex, (float)valueDb);</code> un apklusināšanu pie minimuma <code class="language-csharp">AudioServer.SetBusMute(busIndex, valueDb &lt;= -40.0);</code>.</li>
-<li><b>Palaid</b> spēli, atver „Iestatījumi", pavelc <code>MusicSlider</code> pa kreisi līdz galam (<code>-40 dB</code>) un nospied pogu „Aizvērt" — pārliecinies, ka mūzika apklust, bet klikšķa skaņas efekts (<code>SFX</code>) joprojām skan pilnā skaļumā.</li>
+<li class="step-test"><b>Palaid</b> spēli, atver „Iestatījumi", pavelc <code>MusicSlider</code> pa kreisi līdz galam (<code>-40 dB</code>) un nospied pogu „Aizvērt" — pārliecinies, ka mūzika apklust, bet klikšķa skaņas efekts (<code>SFX</code>) joprojām skan pilnā skaļumā.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> abi slīdņi (<code>MusicSlider</code> un <code>SfxSlider</code>) neatkarīgi regulē katrs savas kopnes skaļumu un pie <code>-40 dB</code> pilnībā apklusina attiecīgo kopni.</p>
 </section>
@@ -199,7 +202,7 @@ public void PlaySfx()
 <li><b>Izveido</b> metodi <code>SaveAudioSettings(double musicDb, double sfxDb)</code>, kas <code>Godot.Collections.Dictionary</code> vārdnīcā ieraksta abas vērtības un ar <code>FileAccess.Open("user://audio_settings.json", FileAccess.ModeFlags.Write)</code> saglabā JSON virkni.</li>
 <li><b>Izsauc</b> saglabāšanu, kad spēlētājs maina slīdņa vērtību vai aizver iestatījumu paneli.</li>
 <li><b>Izveido</b> metodi <code>LoadAudioSettings()</code> un izsauc to <code>_Ready()</code> sākumā: ja fails <code>user://audio_settings.json</code> eksistē, nolasi abas vērtības un uzstādi <code>musicSlider.Value</code> un <code>sfxSlider.Value</code>.</li>
-<li><b>Aizver</b> spēli, palaid no jauna un pārbaudi, ka slīdņi un skaļums ir saglabājušies.</li>
+<li class="step-test"><b>Aizver</b> spēli, palaid no jauna un pārbaudi, ka slīdņi un skaļums ir saglabājušies.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> pēc spēles aizvēršanas un atkārtotas palaišanas skaļuma slīdņi paliek iepriekš iestatītajā pozīcijā.</p>
 </details>

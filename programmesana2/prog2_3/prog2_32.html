@@ -142,11 +142,13 @@ foreach (Bilete b in biletes)
 <section class="logic-box lesson-task" id="uzdevums-1"><p class="task-number">1. uzdevums</p><h2>Izveido atvasināto kapteiņa klasi <code>Scripts/Captain.cs</code></h2>
 <p class="task-files"><b>Kur strādāt:</b> Turpini 3.1. stundas projektu <code>TournamentSim</code>. Izveido jaunu C# failu <code>Scripts/Captain.cs</code> (mezglam <b>nepievieno</b>). Kapteiņa objekta izveidi un izdrukas raksti failā <code>Scripts/LessonDemo.cs</code> metodē <code>_Ready()</code>.</p>
 <ol class="step-list">
-<li><b>Pārliecinies</b>, ka failā <code>Scripts/Participant.cs</code> ir 3.1. stundas gala versija ar privātu lauku <code>private int energy;</code> un divu parametru konstruktoru <code>public Participant(string name, int energy)</code>.</li>
+<li class="step-test"><b>Pārliecinies</b>, ka failā <code>Scripts/Participant.cs</code> ir 3.1. stundas gala versija ar privātu lauku <code>private int energy;</code> un divu parametru konstruktoru <code>public Participant(string name, int energy)</code>.</li>
 <li><b>Izveido</b> mapē <code>Scripts/</code> jaunu C# failu <code>res://Scripts/Captain.cs</code> (nepievienojot to scēnas mezglam) ar deklarāciju <code class="language-csharp">public class Captain : Participant</code>.</li>
 <li><b>Pievieno</b> failā <code>Scripts/Captain.cs</code> konstruktoru <code class="language-csharp">public Captain(string name) : base(name, 150) { }</code>, kas nodod saņemto vārdu un kapteiņa sākuma enerģiju <code>150</code> bāzes klases <code>Participant</code> konstruktoram.</li>
 <li><b>Atver</b> failu <code>Scripts/LessonDemo.cs</code> un metodē <code>_Ready()</code> izveido kapteiņa objektu <code class="language-csharp">Captain anna = new Captain("Anna");</code> un izdrukā mantoto lauku un metožu rezultātus: <code>anna.Name</code>, <code>anna.GetEnergy()</code> un <code>anna.IsActive()</code>.</li>
-<li><b>Izmēģini</b> failā <code>Scripts/Captain.cs</code> uz brīdi izdzēst daļu <code>: base(name, 150)</code> un nospied <b>Build</b> — izlasi kompilatora kļūdu (jo <code>Participant</code> klasei nav konstruktora bez parametriem), pieraksti secinājumu <code>README.md</code> un pēc tam atjauno <code>: base(name, 150)</code>.</li>
+<li class="step-test"><b>Izmēģini</b> failā <code>Scripts/Captain.cs</code> uz brīdi izdzēst daļu <code>: base(name, 150)</code> un nospied <b>Build</b>.</li>
+<li class="step-think"><b>Izlasi</b> kompilatora kļūdu (jo <code>Participant</code> klasei nav konstruktora bez parametriem) un pieraksti secinājumu failā <code>README.md</code>.</li>
+<li><b>Atjauno</b> <code>: base(name, 150)</code>.</li>
 </ol>
 <pre><code class="language-csharp">// 1. Fails: Scripts/Captain.cs (1. uzdevuma versija)
 public class Captain : Participant
@@ -169,7 +171,9 @@ GD.Print(anna.Name, ": ", anna.GetEnergy(), ", aktīva: ", anna.IsActive()); // 
 <li><b>Pievieno</b> failā <code>Scripts/Captain.cs</code> pārrakstīto metodi <code class="language-csharp">public override void ApplyPenalty(int amount)</code>, kas samazina pozitīvu sodu par <code>stability</code> (bet atstāj vismaz <code>1</code> punktu ar <code>Math.Max(1, amount - stability)</code>) un nodod to bāzes metodei ar <code class="language-csharp">base.ApplyPenalty(reduced);</code>.</li>
 <li><b>Atver</b> failu <code>Scripts/LessonDemo.cs</code> un metodē <code>_Ready()</code> pārbaudi abus robežgadījumus katram ar jaunu kapteiņa objektu (lai abi sāktu no <code>150</code>):
 pirmajam piemēro <code>ApplyPenalty(20)</code> (zaudē <code>20 - 10 = 10</code>, paliek <code>140</code>), otrajam — <code>ApplyPenalty(6)</code> (izvēlas <code>Math.Max(1, -4) = 1</code>, paliek <code>149</code>).</li>
-<li><b>Izmēģini</b> failā <code>Scripts/Participant.cs</code> uz brīdi noņemt vārdu <code>virtual</code> un nospied <b>Build</b> — pieraksti <code>README.md</code>, kāpēc bez <code>virtual</code> atvasinātā klase nedrīkst lietot <code>override</code>, un pēc tam atjauno <code>virtual</code>.</li>
+<li class="step-test"><b>Izmēģini</b> failā <code>Scripts/Participant.cs</code> uz brīdi noņemt vārdu <code>virtual</code> un nospied <b>Build</b>.</li>
+<li class="step-think"><b>Pieraksti</b> failā <code>README.md</code>, kāpēc bez <code>virtual</code> atvasinātā klase nedrīkst lietot <code>override</code>.</li>
+<li><b>Atjauno</b> <code>virtual</code>.</li>
 </ol>
 <pre><code class="language-csharp">// 1. Fails: Scripts/Participant.cs — atjauno metodes galveni:
 public virtual void ApplyPenalty(int amount)
@@ -198,7 +202,8 @@ public class Captain : Participant
 <li><b>Atver</b> failu <code>Scripts/LessonDemo.cs</code>, faila augšgalā pievieno <code class="language-csharp">using System.Collections.Generic;</code> un metodē <code>_Ready()</code> izveido sarakstu <code class="language-csharp">List&lt;Participant&gt; party = new List&lt;Participant&gt;();</code>.</li>
 <li><b>Pievieno</b> sarakstam <code>party</code> trīs dažādu klašu objektus: <code>new Participant("Ieva", 100)</code>, <code>new Captain("Anna")</code> un <code>new Presenter("Jānis")</code>.</li>
 <li><b>Uzraksti</b> <code>foreach (Participant p in party)</code> ciklu, kas katram saglabā enerģiju pirms soda, izsauc <code>p.ApplyPenalty(20);</code> un izdrukā enerģiju pirms un pēc soda.</li>
-<li><b>Salīdzini</b> <b>Output</b> rezultātus ar tabulu zemāk un <code>README.md</code> paskaidro, kāpēc vienā <code>foreach</code> ciklā nav jāraksta atsevišķi <code>if</code> nosacījumi katrai lomai.</li>
+<li class="step-test"><b>Salīdzini</b> <b>Output</b> rezultātus ar tabulu zemāk.</li>
+<li class="step-think"><b>Paskaidro</b> failā <code>README.md</code>, kāpēc vienā <code>foreach</code> ciklā nav jāraksta atsevišķi <code>if</code> nosacījumi katrai lomai.</li>
 </ol>
 <pre><code class="language-csharp">// 1. Fails: Scripts/Presenter.cs
 public class Presenter : Participant
@@ -236,7 +241,8 @@ foreach (Participant p in party)
 <ol class="step-list">
 <li><b>Izveido</b> failu <code>res://Scripts/TimeKeeper.cs</code> ar klasi <code class="language-csharp">public class TimeKeeper : Participant</code> un konstruktoru <code class="language-csharp">public TimeKeeper(string name) : base(name, 100) { }</code>.</li>
 <li><b>Pievieno</b> tajā pārrakstītu metodi <code class="language-csharp">public override void ApplyPenalty(int amount)</code>, kas pozitīvam sodam pieskaita <code>10</code> un izsauc <code class="language-csharp">base.ApplyPenalty(amount + 10);</code>.</li>
-<li><b>Pievieno</b> failā <code>Scripts/LessonDemo.cs</code> sarakstam <code>party.Add(new TimeKeeper("Kārlis"));</code> un pārbaudi, ka pēc soda <code>20</code> tam enerģija mainās <code>100 → 70</code>.</li>
+<li><b>Pievieno</b> failā <code>Scripts/LessonDemo.cs</code> sarakstam <code>party.Add(new TimeKeeper("Kārlis"));</code>.</li>
+<li class="step-test"><b>Pārbaudi</b>, ka pēc soda <code>20</code> tam enerģija mainās <code>100 → 70</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> <code>TimeKeeper</code> objekts vienā sarakstā ar pārējām lomām pēc soda <code>20</code> uzrāda <code>100 → 70</code>.</p></details>
 <details class="course-help" id="pilnais-piemers"><summary>Pilnie faili salīdzināšanai — gatavs 3.2. stundas risinājums</summary><p>Katru piemēru liec norādītajā failā. Aizstāj iepriekšējo tās pašas klases versiju; divas vienādi nosauktas klases vienā projektā neveido.</p><h3>1. fails: <code>Scripts/Participant.cs</code></h3>

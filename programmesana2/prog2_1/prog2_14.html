@@ -134,8 +134,8 @@ Main (Node2D)
 
 <ol class="step-list"><li><b>Izveido un piesaisti skriptu <code>Scripts/Paddle.cs</code> scēnā <code>Scenes/Paddle.tscn</code>:</b> atver cilni <code>Scenes/Paddle.tscn</code>, <b>Scene</b> panelī ar labo peles pogu klikšķini uz saknes mezgla <code>Paddle</code> (<code>CharacterBody2D</code>) → <b>Attach Script</b>. Izvēlies <b>Language: C#</b>, ceļu <code>res://Scripts/Paddle.cs</code> un spied <b>Create</b>.</li>
 <li><b>Ievieto pilno kodu failā <code>Scripts/Paddle.cs</code>:</b> atver <code>Scripts/Paddle.cs</code> savā VS Code redaktorā, izdzēs Godot automātiski ģenerēto paraugu un aizstāj ar pilno kodu zemāk. Saglabā failu (<b>Ctrl+S</b>) un saglabā scēnu <code>Paddle.tscn</code>.</li>
-<li><b>Pārbaudi deklarētos laukus failā <code>Scripts/Paddle.cs</code>:</b> atrodi eksportētos laukus <code>Speed</code> (<code>float</code>), <code>InputUp</code> un <code>InputDown</code> (<code>string</code>), kā arī īpašību <code>IsActive</code> (<code>bool</code>), kas vēlāk 1.6. stundā ļaus apturēt raketes pēc uzvaras.</li>
-<li><b>Kompilē un pārbaudi <code>Output</code> paneli:</b> Godot nospied <b>Build</b>, pārslēdzies uz <code>Scenes/Main.tscn</code> un palaid spēli ar <b>F5</b>. Apakšējā <b>Output</b> panelī jāparādās <b>divām</b> izdrukām — pa vienai no <code>PaddleLeft</code> un <code>PaddleRight</code> (projektā ir tikai viens fails <code>Paddle.cs</code>, un abi eksemplāri to izmanto).</li>
+<li class="step-think"><b>Apskati deklarētos laukus failā <code>Scripts/Paddle.cs</code>:</b> atrodi eksportētos laukus <code>Speed</code> (<code>float</code>), <code>InputUp</code> un <code>InputDown</code> (<code>string</code>), kā arī īpašību <code>IsActive</code> (<code>bool</code>), kas vēlāk 1.6. stundā ļaus apturēt raketes pēc uzvaras.</li>
+<li class="step-test"><b>Kompilē un pārbaudi <code>Output</code> paneli:</b> Godot nospied <b>Build</b>, pārslēdzies uz <code>Scenes/Main.tscn</code> un palaid spēli ar <b>F5</b>. Apakšējā <b>Output</b> panelī jāparādās <b>divām</b> izdrukām — pa vienai no <code>PaddleLeft</code> un <code>PaddleRight</code> (projektā ir tikai viens fails <code>Paddle.cs</code>, un abi eksemplāri to izmanto).</li>
 </ol>
 <details class="course-help" id="pilnais-piemers"><summary>1.4 Paddle.cs - pilns fails salīdzināšanai</summary>
 <p><a href="kods/1_4/Paddle.cs" download>Lejupielādēt Paddle.cs</a>. Atver failu <code>Scripts/Paddle.cs</code> un aizstāj tā saturu ar šo kodu.</p>
@@ -160,10 +160,14 @@ public partial class Paddle : CharacterBody2D
 <h2>Iestati katrai raketei savus datus</h2>
 <p class="task-files"><b>Kur strādāt:</b> Katras raketes individuālās vērtības (<code>Input Up</code>, <code>Input Down</code>, <code>Speed</code>) iestati scēnā <code>Scenes/Main.tscn</code> <b>Inspector</b> panelī; pagaidu pozīcijas izdruku uz laiku pievieno failā <code>Scripts/Paddle.cs</code> metodē <code>_Ready()</code>.</p>
 
-<ol class="step-list"><li><b>Pārbaudi <code>PaddleLeft</code> datus scēnā <code>Scenes/Main.tscn</code>:</b> atver cilni <code>Main.tscn</code>, <b>Scene</b> panelī atlasi <code>PaddleLeft</code> un <b>Inspector</b> panelī pārliecinies, ka zem skripta sadaļas redzami lauki <b>Speed</b> = <code>420</code>, <b>Input Up</b> = <code>p1_up</code>, <b>Input Down</b> = <code>p1_down</code>.</li>
+<ol class="step-list"><li class="step-test"><b>Pārbaudi <code>PaddleLeft</code> datus scēnā <code>Scenes/Main.tscn</code>:</b> atver cilni <code>Main.tscn</code>, <b>Scene</b> panelī atlasi <code>PaddleLeft</code> un <b>Inspector</b> panelī pārliecinies, ka zem skripta sadaļas redzami lauki <b>Speed</b> = <code>420</code>, <b>Input Up</b> = <code>p1_up</code>, <b>Input Down</b> = <code>p1_down</code>.</li>
 <li><b>Nomaini <code>PaddleRight</code> ievades nosaukumus scēnā <code>Scenes/Main.tscn</code>:</b> <b>Scene</b> panelī atlasi <code>PaddleRight</code> un tikai šim eksemplāram <b>Inspector</b> panelī nomaini <b>Input Up</b> uz <code>p2_up</code> un <b>Input Down</b> uz <code>p2_down</code> (pašus taustiņus Input Map pievienosim 1.5. stundā).</li>
-<li><b>Izmēģini individuālu <code>Speed</code> scēnā <code>Scenes/Main.tscn</code>:</b> atlasi <code>PaddleRight</code>, uz laiku iestati <b>Speed</b> = <code>300</code>, saglabā un palaid ar <b>F5</b> — <b>Output</b> panelī kreisajai raketei paliek <code>420</code>, bet labajai ir <code>300</code>. Apturi ar <b>F8</b> un <b>atjauno <code>PaddleRight</code> Speed = <code>420</code></b>.</li>
-<li><b>Pārbaudi pozīciju izdruku failā <code>Scripts/Paddle.cs</code>:</b> atver <code>Scripts/Paddle.cs</code> un metodes <code>_Ready()</code> beigās uz laiku pievieno <code>GD.Print($"Pozīcija: {Position}");</code>. Saglabā, nospied <b>Build</b> un <b>F5</b> — <b>Output</b> panelī jābūt <code>(60, 360)</code> un <code>(1220, 360)</code>. Pēc pārbaudes izdzēs šo <code>GD.Print</code> rindu no <code>Scripts/Paddle.cs</code>.</li>
+<li><b>Iestati individuālu <code>Speed</code> scēnā <code>Scenes/Main.tscn</code>:</b> atlasi <code>PaddleRight</code>, uz laiku iestati <b>Speed</b> = <code>300</code> un saglabā.</li>
+<li class="step-test"><b>Palaid ar F5:</b> nospied <b>F5</b> — <b>Output</b> panelī kreisajai raketei paliek <code>420</code>, bet labajai ir <code>300</code>. Apturi ar <b>F8</b>.</li>
+<li><b>Atjauno ātrumu:</b> iestati <code>PaddleRight</code> <b>Speed</b> = <code>420</code>.</li>
+<li><b>Pievieno pagaidu pozīcijas izdruku failā <code>Scripts/Paddle.cs</code>:</b> atver <code>Scripts/Paddle.cs</code> un metodes <code>_Ready()</code> beigās uz laiku pievieno <code>GD.Print($"Pozīcija: {Position}");</code>. Saglabā failu.</li>
+<li class="step-test"><b>Kompilē un palaid:</b> nospied <b>Build</b> un <b>F5</b> — <b>Output</b> panelī jābūt <code>(60, 360)</code> un <code>(1220, 360)</code>. </li>
+<li><b>Izdzēs pagaidu izdruku:</b> izdzēs šo <code>GD.Print</code> rindu no <code>Scripts/Paddle.cs</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> scēnā <code>Scenes/Main.tscn</code> kreisajai raketei ir <code>p1_up / p1_down</code>, labajai <code>p2_up / p2_down</code>, abām <code>Speed = 420</code> un pareizas pozīcijas.</p>
 </section>
@@ -171,14 +175,19 @@ public partial class Paddle : CharacterBody2D
 <h2>Paskaidro vērtības un saglabā strādājošo versiju</h2>
 <p class="task-files"><b>Kur strādāt:</b> Datu tipu tabulu un skaidrojumu raksti failā <code>README.md</code>; pagaidu skaitīšanas eksperimentu veic failā <code>Scripts/Paddle.cs</code> metodē <code>_Ready()</code>; diagnostikas mezglu <code>BuildCheck</code> noņem no scēnas <code>Scenes/Main.tscn</code>.</p>
 
-<ol class="step-list"><li><b>Izveido mainīgo tabulu failā <code>README.md</code>:</b> projekta <code>README.md</code> failā pievieno tabulu ar piecām kolonnām: <i>Lauks</i>, <i>C# tips</i> (<code>float</code>, <code>string</code>, <code>bool</code>), <i>PaddleLeft vērtība</i>, <i>PaddleRight vērtība</i> un <i>Nozīme spēlē</i>.</li>
-<li><b>Veic pagaidu <code>testScore</code> pārbaudi failā <code>Scripts/Paddle.cs</code>:</b> metodes <code>_Ready()</code> sākumā uz laiku ieraksti:
+<ol class="step-list"><li class="step-think"><b>Izveido mainīgo tabulu failā <code>README.md</code>:</b> projekta <code>README.md</code> failā pievieno tabulu ar piecām kolonnām: <i>Lauks</i>, <i>C# tips</i> (<code>float</code>, <code>string</code>, <code>bool</code>), <i>PaddleLeft vērtība</i>, <i>PaddleRight vērtība</i> un <i>Nozīme spēlē</i>.</li>
+<li><b>Pievieno pagaidu <code>testScore</code> pārbaudi failā <code>Scripts/Paddle.cs</code>:</b> metodes <code>_Ready()</code> sākumā uz laiku ieraksti:
 <pre><code class="language-csharp">int testScore = 0;
 testScore += 1;
 GD.Print(testScore);</code></pre>
-Saglabā, spied <b>Build</b> un <b>F5</b> — abas raketes katrā spēles palaišanā izdrukā <code>1</code>, jo lokālais mainīgais <code>testScore</code> katru reizi sākas no <code>0</code>. Pieraksti šo secinājumu <code>README.md</code> un pēc tam <b>izdzēs visas 3 <code>testScore</code> rindas</b> no <code>Scripts/Paddle.cs</code>.</li>
-<li><b>Paskaidro Inspector un koda noklusējuma prioritāti (<code>README.md</code>):</b> vienā teikumā failā <code>README.md</code> pieraksti, kāpēc scēnā <b>Inspector</b> panelī iestatītā vērtība pārraksta <code>[Export]</code> noklusējuma vērtību C# kodā.</li>
-<li><b>Attīri scēnu <code>Scenes/Main.tscn</code> un saglabā GitHub:</b> atver <code>Scenes/Main.tscn</code>, ar labo peles pogu uz 1.3. stundas diagnostikas mezgla <code>BuildCheck</code> → <b>Delete Node(s)</b> (pašu failu <code>Scripts/BuildCheck.cs</code> drīkst atstāt). Saglabā, spied <b>Build</b> un <b>F5</b>, lai <b>Output</b> panelī paliek tikai abas raketes izdrukas, tad veic <b>Commit</b> un <b>Push</b>.</li>
+Saglabā failu.</li>
+<li class="step-test"><b>Kompilē un palaid:</b> spied <b>Build</b> un <b>F5</b> — abas raketes katrā spēles palaišanā izdrukā <code>1</code>, jo lokālais mainīgais <code>testScore</code> katru reizi sākas no <code>0</code>. </li>
+<li class="step-think"><b>Pieraksti</b> šo secinājumu failā <code>README.md</code>.</li>
+<li><b>Izdzēs pagaidu kodu:</b> izdzēs visas 3 <code>testScore</code> rindas no <code>Scripts/Paddle.cs</code>.</li>
+<li class="step-think"><b>Paskaidro Inspector un koda noklusējuma prioritāti (<code>README.md</code>):</b> vienā teikumā failā <code>README.md</code> pieraksti, kāpēc scēnā <b>Inspector</b> panelī iestatītā vērtība pārraksta <code>[Export]</code> noklusējuma vērtību C# kodā.</li>
+<li><b>Attīri scēnu <code>Scenes/Main.tscn</code>:</b> atver <code>Scenes/Main.tscn</code>, ar labo peles pogu uz 1.3. stundas diagnostikas mezgla <code>BuildCheck</code> → <b>Delete Node(s)</b> (pašu failu <code>Scripts/BuildCheck.cs</code> drīkst atstāt). Saglabā scēnu.</li>
+<li class="step-test"><b>Kompilē un palaid:</b> spied <b>Build</b> un <b>F5</b> un pārbaudi, ka <b>Output</b> panelī paliek tikai abas raketes izdrukas.</li>
+<li><b>Saglabā GitHub:</b> veic <b>Commit</b> un <b>Push</b>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> projekts ir bez pagaidu <code>BuildCheck</code> mezgla un pagaidu izdrukām, <code>README.md</code> satur datu tabulu un izmaiņas ir nosūtītas uz GitHub.</p>
 </section>

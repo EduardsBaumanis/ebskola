@@ -157,13 +157,14 @@ public partial class DarbaSkats : Control
       ├── SFX (AudioStreamPlayer - Bus: "SFX")
       └── Music (AudioStreamPlayer - Bus: "Music")</code></pre>
 <ol class="step-list">
-<li><b>Izvēlies</b> vienu režģa puzles mehāniku un ieraksti <code>README.md</code> īsu plānu (kā izskatās laukums, kādi gājieni ir atļauti un kas ir uzvara). Ieteicamais pamata variants ar pilnu parauga kodu zemāk ir <b>4×4 bīdāmā skaitļu mozaīka</b> (<i>Sliding Puzzle</i>, kur tukšais lauciņš ir <code>0</code>), bet vari izvēlēties arī Sokoban, Match-3 vai Lights-Out.</li>
+<li class="step-personal"><b>Izvēlies</b> vienu režģa puzles mehāniku. Ieteicamais pamata variants ar pilnu parauga kodu zemāk ir <b>4×4 bīdāmā skaitļu mozaīka</b> (<i>Sliding Puzzle</i>, kur tukšais lauciņš ir <code>0</code>), bet vari izvēlēties arī Sokoban, Match-3 vai Lights-Out.</li>
+<li class="step-think"><b>Ieraksti</b> failā <code>README.md</code> īsu plānu (kā izskatās laukums, kādi gājieni ir atļauti un kas ir uzvara).</li>
 <li><b>Atver</b> scēnu <code>Scenes/Puzzle.tscn</code> un izveido augstāk redzamo UI mezglu struktūru ar <code>GridContainer</code> mezglu <code>MainVBox/BoardGrid</code> (<b>Inspector</b> iestati <code>Columns = 4</code>).</li>
 <li><b>Izveido</b> skriptu <code>res://Scripts/PuzzleBoard.cs</code> (<code>public partial class PuzzleBoard : Control</code>) un piesaisti to <code>Scenes/Puzzle.tscn</code> saknei <code>Puzzle</code>.</li>
 <li><b>Definē</b> klases lauku <code class="language-csharp">private readonly int[,] grid = new int[4, 4];</code> un metodi <code>RenderBoard()</code>, kas pēc <code>grid[x, y]</code> vērtībām atjauno 16 lauciņu pogu tekstus un krāsas iekš <code>BoardGrid</code>.</li>
 <li><b>Uzraksti</b> gājiena metodi <code class="language-csharp">private void OnTilePressed(int x, int y)</code>, kas pārbauda, vai nospiestais lauciņš ir tiešs kaimiņš (pa kreisi, pa labi, augšā vai apakšā) tukšajam lauciņam (<code>0</code>) ar Manhetenas attālumu <code class="language-csharp">Math.Abs(x - emptyX) + Math.Abs(y - emptyY) == 1</code>.</li>
 <li><b>Ja</b> gājiens ir atļauts, apmaini <code>grid[x, y]</code> un <code>grid[emptyX, emptyY]</code> vērtības vietām, palielini <code>moves++</code>, izsauc <code>RenderBoard()</code> un ar <code>Tween</code> animē pārvietoto lauciņu; ja gājiens nav atļauts, noraidi to (nemainot <code>moves</code>).</li>
-<li><b>Nospied</b> <b>Build</b>, palaid spēli un pārbaudi, ka pārbīdīt var tikai tukšajam lauciņam blakus esošos kauliņus.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b>, palaid spēli un pārbaudi, ka pārbīdīt var tikai tukšajam lauciņam blakus esošos kauliņus.</li>
 </ol>
 <p><b>Atjautības spēles žanru varianti izvēlei:</b> (1) <b>4×4 bīdāmā mozaīka (Sliding Puzzle)</b> - sakārto skaitļus <code>1..15</code>; (2) <b>Sokoban</b> - bīdi kastes uz mērķa vietām; (3) <b>Match-3</b> - savieno 3+ vienādas krāsas figūras; (4) <b>Lights-Out / Takuzu</b> - loģiskā režģa aizpildīšana.</p>
 <p class="done-when"><b>Gatavs, kad:</b> ekrānā redzamais laukums vienmēr atbilst <code>grid[,]</code> masīva datiem, derīgi gājieni darbojas ar <code>Tween</code> animāciju, un neatļauts gājiens netiek pieņemts.</p>
@@ -179,7 +180,7 @@ public partial class DarbaSkats : Control
 <li><b>Izsauc</b> <code>IsSolved()</code> pēc katra derīga gājiena: ja tā atgriež <code>true</code>, parādi uzvaras paziņojumu <code>MessageLabel</code> uzrakstā, atskaņo uzvaras <code>Tween</code> animāciju un pārej uz nākamo līmeni (<code>currentLevel++</code>).</li>
 <li><b>Atjauno</b> pēc katra gājiena <code>StatusLabel.Text</code> ar pašreizējo līmeni un veikto gājienu skaitu (<code>moves</code>).</li>
 <li><b>Savieno</b> pogu <code>RestartButton</code> (<code>MainVBox/ButtonsHBox/RestartButton</code>) ar metodi <code>OnRestartPressed()</code>, kas izsauc <code>LoadLevel(currentLevel)</code>.</li>
-<li><b>Izspēlē</b> visus trīs līmeņus pēc kārtas un pārliecinies, ka katrs līmenis ir atrisināms un pēc 3. līmeņa parādās pilnas uzvaras apsveikums.</li>
+<li class="step-test"><b>Izspēlē</b> visus trīs līmeņus pēc kārtas un pārliecinies, ka katrs līmenis ir atrisināms un pēc 3. līmeņa parādās pilnas uzvaras apsveikums.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> visus trīs līmeņus var iziet pēc kārtas, <code>IsSolved()</code> precīzi atpazīst uzvaru un poga „Sākt no jauna" atjauno pašreizējo līmeni.</p>
 </section>
@@ -189,12 +190,16 @@ public partial class DarbaSkats : Control
 
 <p>Beigās tava atjautības spēle būs pilnībā pabeigts, noslīpēts un publicēts produkts ar sākuma izvēlni, skaņas kopnēm, saglabātiem līmeņu rekordiem un publisku lejupielādes saiti.</p>
 <ol class="step-list">
-<li><b>Pārbaudi</b> pāreju abos virzienos: sākuma izvēlnē (<code>Scenes/Menu.tscn</code>) poga „Sākt spēli" atver <code>res://Scenes/Puzzle.tscn</code>, bet spēles ekrānā poga <code>MenuButton</code> („Uz izvēlni") atver <code>res://Scenes/Menu.tscn</code>.</li>
+<li class="step-test"><b>Pārbaudi</b> pāreju abos virzienos: sākuma izvēlnē (<code>Scenes/Menu.tscn</code>) poga „Sākt spēli" atver <code>res://Scenes/Puzzle.tscn</code>, bet spēles ekrānā poga <code>MenuButton</code> („Uz izvēlni") atver <code>res://Scenes/Menu.tscn</code>.</li>
 <li><b>Pievieno</b> skaņas izsaukumus <code>Scripts/PuzzleBoard.cs</code>: pie katra derīga gājiena izsauc <code>audioManager?.PlaySfx(1.0f)</code>, pie neatļauta gājiena — zemāku toni <code>audioManager?.PlaySfx(0.6f)</code>, bet pie līmeņa uzvaras — <code>audioManager?.PlaySfx(1.35f)</code>.</li>
 <li><b>Pievieno</b> rekordu saglabāšanu failā <code>user://puzzle_save.json</code> (metodes <code>SaveBestMoves()</code> un <code>LoadBestMoves()</code>): ja spēlētājs pabeidz līmeni ar mazāku gājienu skaitu nekā iepriekšējais rekords, saglabā jauno rekordu un parādi to <code>StatusLabel</code> tekstā.</li>
 <li><b>Kompilē</b> projektu (<b>Build</b> / <code>dotnet build</code>) un eksportē darbvirsmas būvējumu uz mapi <code>build/</code> pēc 8.5. stundas soļiem.</li>
-<li><b>Saspied</b> visu <code>build/</code> mapes saturu arhīvā <code>PuzzleGame_Desktop.zip</code>, pārbaudi to izpakotā veidā ārpus Godot redaktora un augšupielādē savā <code>itch.io</code> projekta lapā.</li>
-<li><b>Pārbaudi</b>, ka <code>build/</code> un <code>*.zip</code> ir iekļauti <code>.gitignore</code>, papildini <code>README.md</code> ar publisko <code>itch.io</code> saiti, video demonstrāciju un 5–8 teikumu kopsavilkumu, tad veic <code>git commit</code> un <code>git push</code>.</li>
+<li><b>Saspied</b> visu <code>build/</code> mapes saturu arhīvā <code>PuzzleGame_Desktop.zip</code>.</li>
+<li class="step-test"><b>Pārbaudi</b> arhīvu izpakotā veidā ārpus Godot redaktora.</li>
+<li><b>Augšupielādē</b> to savā <code>itch.io</code> projekta lapā.</li>
+<li class="step-test"><b>Pārbaudi</b>, ka <code>build/</code> un <code>*.zip</code> ir iekļauti <code>.gitignore</code>.</li>
+<li class="step-think"><b>Papildini</b> <code>README.md</code> ar publisko <code>itch.io</code> saiti, video demonstrāciju un 5–8 teikumu kopsavilkumu.</li>
+<li><b>Veic</b> <code>git commit</code> un <code>git push</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> spēle sākas ar izvēlni, darbojas 3 līmeņi ar skaņu un <code>Tween</code> animācijām, labākais gājienu skaits saglabājas <code>user://puzzle_save.json</code>, un <code>itch.io</code> lejupielādes saite strādā.</p>
 </section>

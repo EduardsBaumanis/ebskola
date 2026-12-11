@@ -133,12 +133,14 @@ foreach (string pietura in dzesamie)
 
 <p>Beigās viens <code>List&lt;Enemy&gt;</code> saraksts glabās visus ienaidniekus un vienāds <code>foreach</code> cikls apstrādās jebkuru to skaitu.</p>
 <ol class="step-list">
-<li>Izveido jaunu Godot .NET projektu <code>TopDownShooter</code> (režīms <b>Compatibility</b>, loga izmērs <code>1280 × 720</code>) un <b>FileSystem</b> panelī zem <code>res://</code> izveido divas mapes: <code>Scenes</code> un <code>Scripts</code>.</li>
-<li>Mapē <code>Scripts</code> izveido failu <code>Scripts/Enemy.cs</code> un ieraksti tajā sākuma klasi <code>public partial class Enemy : CharacterBody2D</code> ar publiskiem laukiem <code>EnemyName</code> un <code>Hp</code> pēc parauga zemāk (šo pašu klasi papildināsi 4.3.–4.6. stundā).</li>
-<li>Izveido jaunu scēnu ar saknes mezglu <code>Node</code>, pārdēvē to par <code>EnemyListDemo</code> un saglabā kā <code>Scenes/EnemyListDemo.tscn</code>. Ar <b>Attach Script</b> pievieno saknei C# skriptu <code>Scripts/EnemyListDemo.cs</code>.</li>
-<li>Faila <code>Scripts/EnemyListDemo.cs</code> pašā sākumā (zem <code>using Godot;</code>) pievieno <code class="language-csharp">using System.Collections.Generic;</code>, bet klases <code>EnemyListDemo</code> iekšienē (pirms <code>_Ready()</code>) pievieno lauku <code class="language-csharp">private List&lt;Enemy&gt; enemies = new();</code>.</li>
-<li>Faila <code>Scripts/EnemyListDemo.cs</code> metodē <code>_Ready()</code> izveido trīs <code>Enemy</code> objektus (<code>"Skauts"</code>, <code>"Sargs"</code>, <code>"Snaiperis"</code>), pievieno tos sarakstam ar <code class="language-csharp">enemies.Add(...);</code>, izdrukā kopējo skaitu <code class="language-csharp">enemies.Count</code> un ar ciklu <code class="language-csharp">foreach (Enemy enemy in enemies)</code> izdrukā katra <code>enemy.EnemyName</code>.</li>
-<li>Saglabā abus failus, nospied <b>Build</b> un palaid scēnu ar <b>F6</b>. Pēc tam faila <code>Scripts/EnemyListDemo.cs</code> metodē <code>_Ready()</code> pirms <code>foreach</code> cikla pievieno ceturto ienaidnieku (<code>"Smagais"</code>), palaid vēlreiz un pārliecinies, ka pats <code>foreach</code> cikls nebija jāmaina.</li>
+<li><b>Izveido</b> jaunu Godot .NET projektu <code>TopDownShooter</code> (režīms <b>Compatibility</b>, loga izmērs <code>1280 × 720</code>) un <b>FileSystem</b> panelī zem <code>res://</code> izveido divas mapes: <code>Scenes</code> un <code>Scripts</code>.</li>
+<li>Mapē <code>Scripts</code> <b>izveido</b> failu <code>Scripts/Enemy.cs</code> un ieraksti tajā sākuma klasi <code>public partial class Enemy : CharacterBody2D</code> ar publiskiem laukiem <code>EnemyName</code> un <code>Hp</code> pēc parauga zemāk (šo pašu klasi papildināsi 4.3.–4.6. stundā).</li>
+<li><b>Izveido</b> jaunu scēnu ar saknes mezglu <code>Node</code>, pārdēvē to par <code>EnemyListDemo</code> un saglabā kā <code>Scenes/EnemyListDemo.tscn</code>. Ar <b>Attach Script</b> pievieno saknei C# skriptu <code>Scripts/EnemyListDemo.cs</code>.</li>
+<li>Faila <code>Scripts/EnemyListDemo.cs</code> pašā sākumā (zem <code>using Godot;</code>) <b>pievieno</b> <code class="language-csharp">using System.Collections.Generic;</code>, bet klases <code>EnemyListDemo</code> iekšienē (pirms <code>_Ready()</code>) pievieno lauku <code class="language-csharp">private List&lt;Enemy&gt; enemies = new();</code>.</li>
+<li>Faila <code>Scripts/EnemyListDemo.cs</code> metodē <code>_Ready()</code> <b>izveido</b> trīs <code>Enemy</code> objektus (<code>"Skauts"</code>, <code>"Sargs"</code>, <code>"Snaiperis"</code>), pievieno tos sarakstam ar <code class="language-csharp">enemies.Add(...);</code>, izdrukā kopējo skaitu <code class="language-csharp">enemies.Count</code> un ar ciklu <code class="language-csharp">foreach (Enemy enemy in enemies)</code> izdrukā katra <code>enemy.EnemyName</code>.</li>
+<li class="step-test"><b>Saglabā</b> abus failus, nospied <b>Build</b> un palaid scēnu ar <b>F6</b>.</li>
+<li><b>Pievieno</b> faila <code>Scripts/EnemyListDemo.cs</code> metodē <code>_Ready()</code> pirms <code>foreach</code> cikla ceturto ienaidnieku (<code>"Smagais"</code>).</li>
+<li class="step-test"><b>Palaid</b> vēlreiz un pārliecinies, ka pats <code>foreach</code> cikls nebija jāmaina.</li>
 </ol>
 <pre><code class="language-csharp">// 1. Scripts/Enemy.cs sākuma versija:
 using Godot;
@@ -167,11 +169,14 @@ foreach (Enemy enemy in enemies)
 
 <p>Beigās tu pratīsi droši pārbaudīt indeksa robežas un izņemt elementus, neizraisot kļūdu cikla laikā.</p>
 <ol class="step-list">
-<li>Faila <code>Scripts/EnemyListDemo.cs</code> metodē <code>_Ready()</code> (zem 1. uzdevuma cikla) izņem otro ienaidnieku ar <code class="language-csharp">enemies.RemoveAt(1);</code> (indekss <code>1</code> ir otrais elements, jo numerācija sākas ar <code>0</code>) un izdrukā jauno <code>enemies.Count</code>.</li>
-<li>Tajā pašā metodē <code>_Ready()</code> uz brīdi izmēģini tiešu piekļuvi neesošam indeksam <code class="language-csharp">GD.Print(enemies[10].EnemyName);</code> un palaid ar <b>F6</b>. Cilnē <b>Debugger → Errors</b> izlasi kļūdu (<code>ArgumentOutOfRangeException</code>) un pieraksti to <code>README.md</code>.</li>
-<li>Failā <code>Scripts/EnemyListDemo.cs</code> aizstāj kļūdaino rindu ar drošu robežu pārbaudi: <code class="language-csharp">int index = 10; if (index &gt;= 0 &amp;&amp; index &lt; enemies.Count) GD.Print(enemies[index].EnemyName);</code>.</li>
-<li>Zem tās uz brīdi izmēģini dzēšanu tieši <code>foreach</code> cikla iekšienē: <code class="language-csharp">foreach (Enemy enemy in enemies) { if (enemy.EnemyName == "Skauts") enemies.Remove(enemy); }</code> un palaid ar <b>F6</b>, lai redzētu kļūdu <code>InvalidOperationException: Collection was modified</code>.</li>
-<li>Aizstāj kļūdaino ciklu failā <code>Scripts/EnemyListDemo.cs</code> ar drošu divu posmu dzēšanu pēc parauga zemāk (vispirms savāc dzēšamos <code>toRemove</code> sarakstā un izdzēs tos pēc pirmā cikla beigām), palaid ar <b>F6</b> un <code>README.md</code> pieraksti, kāpēc sarakstu nedrīkst mainīt <code>foreach</code> laikā.</li>
+<li>Faila <code>Scripts/EnemyListDemo.cs</code> metodē <code>_Ready()</code> (zem 1. uzdevuma cikla) <b>izņem</b> otro ienaidnieku ar <code class="language-csharp">enemies.RemoveAt(1);</code> (indekss <code>1</code> ir otrais elements, jo numerācija sākas ar <code>0</code>) un izdrukā jauno <code>enemies.Count</code>.</li>
+<li class="step-test">Tajā pašā metodē <code>_Ready()</code> uz brīdi <b>izmēģini</b> tiešu piekļuvi neesošam indeksam <code class="language-csharp">GD.Print(enemies[10].EnemyName);</code> un palaid ar <b>F6</b>. </li>
+<li class="step-think"><b>Izlasi</b> cilnē <b>Debugger → Errors</b> kļūdu (<code>ArgumentOutOfRangeException</code>) un pieraksti to failā <code>README.md</code>.</li>
+<li>Failā <code>Scripts/EnemyListDemo.cs</code> <b>aizstāj</b> kļūdaino rindu ar drošu robežu pārbaudi: <code class="language-csharp">int index = 10; if (index &gt;= 0 &amp;&amp; index &lt; enemies.Count) GD.Print(enemies[index].EnemyName);</code>.</li>
+<li class="step-test">Zem tās uz brīdi <b>izmēģini</b> dzēšanu tieši <code>foreach</code> cikla iekšienē: <code class="language-csharp">foreach (Enemy enemy in enemies) { if (enemy.EnemyName == "Skauts") enemies.Remove(enemy); }</code> un palaid ar <b>F6</b>, lai redzētu kļūdu <code>InvalidOperationException: Collection was modified</code>.</li>
+<li><b>Aizstāj</b> kļūdaino ciklu failā <code>Scripts/EnemyListDemo.cs</code> ar drošu divu posmu dzēšanu pēc parauga zemāk (vispirms savāc dzēšamos <code>toRemove</code> sarakstā un izdzēs tos pēc pirmā cikla beigām).</li>
+<li class="step-test"><b>Palaid</b> ar <b>F6</b>.</li>
+<li class="step-think"><b>Pieraksti</b> failā <code>README.md</code>, kāpēc sarakstu nedrīkst mainīt <code>foreach</code> laikā.</li>
 </ol>
 <pre><code class="language-csharp">// Scripts/EnemyListDemo.cs metodē _Ready() — droša dzēšana divos posmos:
 enemies.RemoveAt(1);
@@ -202,11 +207,15 @@ GD.Print("Skaits pēc drošas dzēšanas: ", enemies.Count);</code></pre>
 
 <p>Beigās tu zināsi, kad lietot C# <code>List&lt;T&gt;</code> un kad — <code>Godot.Collections.Array</code>.</p>
 <ol class="step-list">
-<li>Faila <code>Scripts/EnemyListDemo.cs</code> metodes <code>_Ready()</code> beigās izveido Godot universālo sarakstu <code class="language-csharp">Godot.Collections.Array bullets = new();</code>.</li>
-<li>Tajā pašā <code>bullets</code> sarakstā pievieno gan veselu skaitli, gan tekstu (<code class="language-csharp">bullets.Add(12); bullets.Add("plazma");</code>) un izdrukā <code class="language-csharp">bullets.Count</code>.</li>
-<li>Zem tā metodē <code>_Ready()</code> izveido tipdrošu C# sarakstu <code class="language-csharp">List&lt;int&gt; ammoCounts = new();</code>, pievieno <code class="language-csharp">ammoCounts.Add(12);</code> un uz brīdi pamēģini pievienot tekstu <code class="language-csharp">ammoCounts.Add("plazma");</code>. Nospied <b>Build</b>, izlasi kompilatora kļūdu un pēc tam rindu ar <code>"plazma"</code> izdzēs.</li>
-<li>Faila <code>Scripts/EnemyListDemo.cs</code> klases laukos (virs <code>_Ready()</code>) pievieno eksportētu Godot sarakstu <code class="language-csharp">[Export] public Godot.Collections.Array&lt;string&gt; WaveNames = new();</code>, nospied <b>Build</b>, atlasi <code>EnemyListDemo</code> mezglu un pārliecinies, ka <b>Wave Names</b> parādās <b>Inspector</b> panelī.</li>
-<li>Failā <code>README.md</code> pieraksti: kurš saraksts pieļauj dažādus datu tipus vienā kolekcijā, kurš ir vajadzīgs datu nodošanai Godot <b>Inspector</b> panelim un kāpēc ienaidnieku sarakstam C# kodā izvēlamies <code>List&lt;Enemy&gt;</code>.</li>
+<li>Faila <code>Scripts/EnemyListDemo.cs</code> metodes <code>_Ready()</code> beigās <b>izveido</b> Godot universālo sarakstu <code class="language-csharp">Godot.Collections.Array bullets = new();</code>.</li>
+<li>Tajā pašā <code>bullets</code> sarakstā <b>pievieno</b> gan veselu skaitli, gan tekstu (<code class="language-csharp">bullets.Add(12); bullets.Add("plazma");</code>) un izdrukā <code class="language-csharp">bullets.Count</code>.</li>
+<li>Zem tā metodē <code>_Ready()</code> <b>izveido</b> tipdrošu C# sarakstu <code class="language-csharp">List&lt;int&gt; ammoCounts = new();</code>, pievieno <code class="language-csharp">ammoCounts.Add(12);</code>.</li>
+<li class="step-test"><b>Pamēģini</b> uz brīdi pievienot tekstu <code class="language-csharp">ammoCounts.Add("plazma");</code> un nospied <b>Build</b>.</li>
+<li class="step-think"><b>Izlasi</b> kompilatora kļūdu.</li>
+<li><b>Izdzēs</b> rindu ar <code>"plazma"</code>.</li>
+<li>Faila <code>Scripts/EnemyListDemo.cs</code> klases laukos (virs <code>_Ready()</code>) <b>pievieno</b> eksportētu Godot sarakstu <code class="language-csharp">[Export] public Godot.Collections.Array&lt;string&gt; WaveNames = new();</code>.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b>, atlasi <code>EnemyListDemo</code> mezglu un pārliecinies, ka <b>Wave Names</b> parādās <b>Inspector</b> panelī.</li>
+<li class="step-think">Failā <code>README.md</code> <b>pieraksti</b>: kurš saraksts pieļauj dažādus datu tipus vienā kolekcijā, kurš ir vajadzīgs datu nodošanai Godot <b>Inspector</b> panelim un kāpēc ienaidnieku sarakstam C# kodā izvēlamies <code>List&lt;Enemy&gt;</code>.</li>
 </ol>
 <pre><code class="language-csharp">// Scripts/EnemyListDemo.cs metodē _Ready():
 Godot.Collections.Array bullets = new();
@@ -226,10 +235,10 @@ GD.Print("List&lt;int&gt; skaits: ", ammoCounts.Count);</code></pre>
 
 <p>Ja pamatdarbs ir gatavs, izmanto <code>List&lt;Enemy&gt;</code> sarakstu tuvākā mērķa atrašanai šaušanas spēlei.</p>
 <ol class="step-list">
-<li>Faila <code>Scripts/EnemyListDemo.cs</code> klasei (ārpus <code>_Ready()</code>) pievieno metodi <code class="language-csharp">private Enemy FindClosestEnemy(Vector2 playerPos)</code>.</li>
-<li>Metodes iekšienē izveido divus mainīgos: <code class="language-csharp">Enemy closest = null;</code> un <code class="language-csharp">float minDistance = float.MaxValue;</code>.</li>
-<li>Ar <code>foreach (Enemy enemy in enemies)</code> aprēķini attālumu <code class="language-csharp">float dist = playerPos.DistanceTo(enemy.Position);</code> un, ja <code>dist &lt; minDistance</code>, saglabā gan jauno mazāko attālumu, gan <code>closest = enemy;</code>.</li>
-<li>Metodē <code>_Ready()</code> piešķir saraksta ienaidniekiem dažādas <code>Position</code> koordinātas, izsauc <code>FindClosestEnemy(new Vector2(200, 360))</code> un izdrukā atrastā tuvākā ienaidnieka <code>EnemyName</code>.</li>
+<li>Faila <code>Scripts/EnemyListDemo.cs</code> klasei (ārpus <code>_Ready()</code>) <b>pievieno</b> metodi <code class="language-csharp">private Enemy FindClosestEnemy(Vector2 playerPos)</code>.</li>
+<li>Metodes iekšienē <b>izveido</b> divus mainīgos: <code class="language-csharp">Enemy closest = null;</code> un <code class="language-csharp">float minDistance = float.MaxValue;</code>.</li>
+<li>Ar <code>foreach (Enemy enemy in enemies)</code> <b>aprēķini</b> attālumu <code class="language-csharp">float dist = playerPos.DistanceTo(enemy.Position);</code> un, ja <code>dist &lt; minDistance</code>, saglabā gan jauno mazāko attālumu, gan <code>closest = enemy;</code>.</li>
+<li>Metodē <code>_Ready()</code> <b>piešķir</b> saraksta ienaidniekiem dažādas <code>Position</code> koordinātas, izsauc <code>FindClosestEnemy(new Vector2(200, 360))</code> un izdrukā atrastā tuvākā ienaidnieka <code>EnemyName</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> metode atgriež un izdrukā tieši to ienaidnieku, kura pozīcija ir vistuvāk spēlētājam.</p>
 </details>

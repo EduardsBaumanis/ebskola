@@ -148,8 +148,10 @@ public partial class Obstacle : Node
 <li><b>Pievieno</b> turpat privātu lauku <code class="language-csharp">private int penalty = 20;</code> un eksportētu īpašību <code>Penalty</code> ar <code>[Export(PropertyHint.Range, "1,50,1")]</code>, kur <code>set</code> daļa ar <code class="language-csharp">penalty = Math.Max(1, value);</code> neļauj saglabāt sodu, kas mazāks par <code>1</code>.</li>
 <li><b>Pievieno</b> metodi <code>_Ready()</code>, kas izdrukā šķēršļa nosaukumu un sodu:
 <code class="language-csharp">GD.Print(ObstacleName, ": sods ", Penalty);</code>.</li>
-<li><b>Nospied</b> <b>Build</b>, <b>Scene</b> kokā atlasi mezglu <code>PrinterQueue</code> un pārliecinies, ka labās puses <b>Inspector</b> panelī ir parādījušies lauki <b>Obstacle Name</b> un <b>Penalty</b>.</li>
-<li><b>Pārbaudi</b> <code>set</code> aizsardzību: metodē <code>_Ready()</code> pirms <code>GD.Print</code> uz vienu palaišanu ieraksti pagaidu rindu <code class="language-csharp">Penalty = -5;</code>, palaid scēnu ar <b>F6</b> un pārliecinies, ka <b>Output</b> izdrukā <code>1</code> (nevis <code>-5</code>). Pēc pārbaudes rindu <code>Penalty = -5;</code> <b>izdzēs</b>!</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b>, <b>Scene</b> kokā atlasi mezglu <code>PrinterQueue</code> un pārliecinies, ka labās puses <b>Inspector</b> panelī ir parādījušies lauki <b>Obstacle Name</b> un <b>Penalty</b>.</li>
+<li><b>Ieraksti</b> <code>set</code> aizsardzības pārbaudei metodē <code>_Ready()</code> pirms <code>GD.Print</code> pagaidu rindu <code class="language-csharp">Penalty = -5;</code>.</li>
+<li class="step-test"><b>Palaid</b> scēnu ar <b>F6</b> un pārliecinies, ka <b>Output</b> izdrukā <code>1</code> (nevis <code>-5</code>).</li>
+<li><b>Izdzēs</b> pagaidu rindu <code>Penalty = -5;</code>!</li>
 </ol>
 <pre><code class="language-csharp">// Fails: Scripts/Obstacle.cs (2. uzdevuma kods)
 using Godot;
@@ -181,9 +183,11 @@ public partial class Obstacle : Node
 <ol class="step-list">
 <li><b>Atver</b> scēnu <code>Scenes/ObstacleDemo.tscn</code> un zem saknes <code>ObstacleDemo</code> pievieno vēl divus <code>Obstacle</code> bērna mezglus, lai kopā būtu trīs mezgli ar precīziem <b>Scene</b> koka nosaukumiem: <code>PrinterQueue</code>, <code>WifiDrop</code> un <code>MissingMarker</code>.</li>
 <li><b>Atlasi</b> katru no trim mezgliem <b>Scene</b> kokā un labās puses <b>Inspector</b> panelī iestati tā <b>Obstacle Name</b> un <b>Penalty</b> vērtības pēc tabulas zemāk. Saglabā scēnu (<b>Ctrl+S</b>).</li>
-<li><b>Palaid</b> scēnu <code>Scenes/ObstacleDemo.tscn</code> ar <b>F6</b> un pārbaudi, ka <b>Output</b> panelī parādās trīs dažādas izdrukas (ar sodiem <code>20</code>, <code>12</code> un <code>8</code>).</li>
-<li><b>Atlasi</b> tikai mezglu <code>PrinterQueue</code>, <b>Inspector</b> panelī nomaini tā <b>Penalty</b> uz <code>25</code>, saglabā un palaid ar <b>F6</b> vēlreiz — pēc tam atgriez <code>PrinterQueue</code> sodu atpakaļ uz <code>20</code>.</li>
-<li><b>Pieraksti</b> failā <code>README.md</code>: (a) kāpēc izmainījās tikai <code>PrinterQueue</code> izdruka, bet pārējie divi mezgli saglabāja savus skaitļus; (b) kāpēc scēnā saglabātā <b>Inspector</b> vērtība ir noteicošā pār C# kodā ierakstīto sākuma vērtību <code>penalty = 20</code>.</li>
+<li class="step-test"><b>Palaid</b> scēnu <code>Scenes/ObstacleDemo.tscn</code> ar <b>F6</b> un pārbaudi, ka <b>Output</b> panelī parādās trīs dažādas izdrukas (ar sodiem <code>20</code>, <code>12</code> un <code>8</code>).</li>
+<li><b>Atlasi</b> tikai mezglu <code>PrinterQueue</code>, <b>Inspector</b> panelī nomaini tā <b>Penalty</b> uz <code>25</code> un saglabā.</li>
+<li class="step-test"><b>Palaid</b> ar <b>F6</b> vēlreiz.</li>
+<li><b>Atgriez</b> <code>PrinterQueue</code> sodu atpakaļ uz <code>20</code>.</li>
+<li class="step-think"><b>Pieraksti</b> failā <code>README.md</code>: (a) kāpēc izmainījās tikai <code>PrinterQueue</code> izdruka, bet pārējie divi mezgli saglabāja savus skaitļus; (b) kāpēc scēnā saglabātā <b>Inspector</b> vērtība ir noteicošā pār C# kodā ierakstīto sākuma vērtību <code>penalty = 20</code>.</li>
 </ol>
 <div class="table-scroll" role="region" aria-label="Trīs šķēršļu iestatījumi" tabindex="0"><table><thead><tr><th scope="col">Mezgla Name scēnas kokā</th><th scope="col">Obstacle Name Inspector panelī</th><th scope="col">Penalty Inspector panelī</th></tr></thead><tbody>
 <tr><td><code>PrinterQueue</code></td><td>Rinda pie printera</td><td>20</td></tr>
@@ -197,7 +201,9 @@ public partial class Obstacle : Node
 <ol class="step-list">
 <li><b>Pievieno</b> failā <code>Scripts/Obstacle.cs</code> īpašību <code class="language-csharp">[Export] public string Description { get; set; } = "Kavē sagatavošanos kārtai";</code>.</li>
 <li><b>Papildini</b> metodi <code>_Ready()</code>, lai tā izdrukātu arī <code>Description</code> vērtību.</li>
-<li><b>Nospied</b> <b>Build</b>, scēnā <code>Scenes/ObstacleDemo.tscn</code> katram no trim šķēršļiem <b>Inspector</b> panelī ieraksti savu <b>Description</b> tekstu un pārbaudi izdruku ar <b>F6</b>.</li>
+<li><b>Nospied</b> <b>Build</b>.</li>
+<li class="step-personal"><b>Ieraksti</b> scēnā <code>Scenes/ObstacleDemo.tscn</code> katram no trim šķēršļiem <b>Inspector</b> panelī savu <b>Description</b> tekstu.</li>
+<li class="step-test"><b>Pārbaudi</b> izdruku ar <b>F6</b>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> jaunā īpašība <code>Description</code> parādās <b>Inspector</b> panelī un katrs mezgls izdrukā savu aprakstu.</p></details>
 <details class="course-help" id="pilnais-piemers"><summary>Pilnie faili salīdzināšanai — gatavs 3.4. stundas risinājums</summary><p>Katru piemēru liec norādītajā failā. Aizstāj iepriekšējo tās pašas klases versiju; divas vienādi nosauktas klases vienā projektā neveido.</p><h3>Fails: <code>Scripts/Obstacle.cs</code> (piesaistīts mezgliem <code>PrinterQueue</code>, <code>WifiDrop</code> un <code>MissingMarker</code>)</h3>

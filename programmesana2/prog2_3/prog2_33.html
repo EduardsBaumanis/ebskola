@@ -141,7 +141,7 @@ pievieno augšgalā <code class="language-csharp">using Godot;</code> un <code c
 <li><b>Atver</b> failus <code>Scripts/Captain.cs</code> un <code>Scripts/Presenter.cs</code> (un <code>Scripts/TimeKeeper.cs</code>, ja tāds ir): katrā pievieno atslēgvārdu <code>partial</code> (<code class="language-csharp">public partial class Captain : Participant</code>) un <b>izdzēs</b> vecos konstruktorus ar <code>: base(...)</code>, atstājot tikai <code>ApplyPenalty</code> metodes.</li>
 <li><b>Atver</b> failu <code>Scripts/LessonDemo.cs</code> un izdzēs no <code>_Ready()</code> iekšienes 3.2. stundas testa rindas (atstājot tukšu <code>public override void _Ready() { }</code>), lai vecie konstruktora izsaukumi netraucētu projekta kompilēšanai.</li>
 <li><b>Izveido</b> jaunu scēnu ar <code>Node</code> sakni <code>Tournament</code>, pievieno tai divus <code>Node</code> bērna mezglus ar precīziem nosaukumiem <code>Anna</code> un <code>Janis</code>, abiem bērniem piesaisti skriptu <code>Scripts/Participant.cs</code> un saglabā scēnu kā <code>res://Scenes/Tournament.tscn</code>.</li>
-<li><b>Nospied</b> <b>Build</b>, <b>Scene</b> kokā atlasi mezglu <code>Anna</code> un labās puses cilnē <b>Node -&gt; Signals</b> pārliecinies, ka sarakstā ir parādījies tavs signāls <code>Finished(participantName: String)</code>.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b>, <b>Scene</b> kokā atlasi mezglu <code>Anna</code> un labās puses cilnē <b>Node -&gt; Signals</b> pārliecinies, ka sarakstā ir parādījies tavs signāls <code>Finished(participantName: String)</code>.</li>
 </ol>
 <pre><code class="language-csharp">// 1. Fails: Scripts/Participant.cs (pilna 3.3. stundas versija)
 using Godot;
@@ -182,7 +182,7 @@ public partial class Participant : Node
 <li><b>Pieslēdz</b> metodē <code>_Ready()</code> abiem dalībniekiem klausītāju <b>pirms</b> sodu piemērošanas:
 <code class="language-csharp">anna.Finished += OnParticipantFinished;</code> un <code class="language-csharp">janis.Finished += OnParticipantFinished;</code>.</li>
 <li><b>Izsauc</b> pēc pieslēgšanas sodus: <code>anna.ApplyPenalty(10);</code>, <code>anna.ApplyPenalty(20);</code>, <code>anna.ApplyPenalty(5);</code> un <code>janis.ApplyPenalty(20);</code>.</li>
-<li><b>Nospied</b> <b>Build</b> un palaid scēnu <code>Scenes/Tournament.tscn</code> ar <b>F6</b> — salīdzini <b>Output</b> izdruku ar tabulu zemāk un pārliecinies, ka pēc trešā soda Annai (<code>ApplyPenalty(5)</code>) otrs izstāšanās paziņojums neparādās.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid scēnu <code>Scenes/Tournament.tscn</code> ar <b>F6</b> — salīdzini <b>Output</b> izdruku ar tabulu zemāk un pārliecinies, ka pēc trešā soda Annai (<code>ApplyPenalty(5)</code>) otrs izstāšanās paziņojums neparādās.</li>
 </ol>
 <pre><code class="language-csharp">// Fails: Scripts/TournamentManager.cs
 using Godot;
@@ -223,9 +223,10 @@ public partial class TournamentManager : Node
 <li><b>Atver</b> failu <code>Scripts/TournamentManager.cs</code> un metodē <code>_Ready()</code> tūlīt aiz <code>+=</code> pieslēgšanas rindām (pirms sodu izsaukumiem) pievieno atvienošanas rindu:
 <code class="language-csharp">anna.Finished -= OnParticipantFinished;</code>.</li>
 <li><b>Pievieno</b> metodes <code>_Ready()</code> beigās kontroles izdruku <code class="language-csharp">GD.Print("Annas enerģija beigās: ", anna.GetEnergy());</code>.</li>
-<li><b>Nospied</b> <b>Build</b> un palaid scēnu <code>Scenes/Tournament.tscn</code> (<b>F6</b>): pārliecinies, ka Annas enerģija joprojām kļūst <code>0</code>, taču izstāšanās paziņojumu <code>Output</code> panelī izdrukā tikai Jānis.</li>
-<li><b>Izdzēs</b> pagaidu atvienošanas rindu <code>anna.Finished -= OnParticipantFinished;</code> un pārbaudi ar <b>F6</b>, ka atkal parādās abi paziņojumi.</li>
-<li><b>Pieraksti</b> failā <code>README.md</code>: (a) kādā secībā jāizpilda <code>Setup</code>, <code>+=</code> un <code>ApplyPenalty</code>; (b) kāpēc pēc <code>-=</code> atvienošanas Annas enerģija tik un tā samazinājās līdz <code>0</code>; (c) kura klase šajā pārī pazīst otru un kura tikai izziņo notikumu.</li>
+<li class="step-test"><b>Nospied</b> <b>Build</b> un palaid scēnu <code>Scenes/Tournament.tscn</code> (<b>F6</b>): pārliecinies, ka Annas enerģija joprojām kļūst <code>0</code>, taču izstāšanās paziņojumu <code>Output</code> panelī izdrukā tikai Jānis.</li>
+<li><b>Izdzēs</b> pagaidu atvienošanas rindu <code>anna.Finished -= OnParticipantFinished;</code>.</li>
+<li class="step-test"><b>Pārbaudi</b> ar <b>F6</b>, ka atkal parādās abi paziņojumi.</li>
+<li class="step-think"><b>Pieraksti</b> failā <code>README.md</code>: (a) kādā secībā jāizpilda <code>Setup</code>, <code>+=</code> un <code>ApplyPenalty</code>; (b) kāpēc pēc <code>-=</code> atvienošanas Annas enerģija tik un tā samazinājās līdz <code>0</code>; (c) kura klase šajā pārī pazīst otru un kura tikai izziņo notikumu.</li>
 </ol><p class="done-when"><b>Gatavs, kad:</b> esi pārbaudījis <code>-=</code> darbību, atjaunojis abus signālu pieslēgumus un pierakstījis secinājumus <code>README.md</code>.</p></section>
 <details class="course-help extra-task"><summary>Papildu uzdevums - Paziņo arī par katru sodu ar signālu <code>PenaltyApplied</code></summary>
 <p class="task-files"><b>Kur strādāt:</b> Signālu <code>PenaltyAppliedEventHandler</code> un tā izsaukšanu pievieno failā <code>Scripts/Participant.cs</code>. Klausītāja metodi un <code>+=</code> pieslēgumu pievieno failā <code>Scripts/TournamentManager.cs</code>.</p>
@@ -233,7 +234,8 @@ public partial class TournamentManager : Node
 <ol class="step-list">
 <li><b>Pievieno</b> failā <code>Scripts/Participant.cs</code> signālu <code class="language-csharp">[Signal] public delegate void PenaltyAppliedEventHandler(string participantName, int lostPoints);</code>.</li>
 <li><b>Metodē</b> <code>ApplyPenalty(int amount)</code> pirms atņemšanas saglabā <code class="language-csharp">int before = energy;</code>, pēc atņemšanas aprēķini faktisko zudumu <code class="language-csharp">int lost = before - energy;</code> un izsauc <code class="language-csharp">EmitSignal(SignalName.PenaltyApplied, ParticipantName, lost);</code>.</li>
-<li><b>Pieslēdz</b> failā <code>Scripts/TournamentManager.cs</code> šim signālam klausītāja metodi un pārbaudi, ka pie atlikušiem <code>5</code> punktiem un soda <code>20</code> signāls paziņo par faktiski zaudētiem <code>5</code> punktiem.</li>
+<li><b>Pieslēdz</b> failā <code>Scripts/TournamentManager.cs</code> šim signālam klausītāja metodi.</li>
+<li class="step-test"><b>Pārbaudi</b>, ka pie atlikušiem <code>5</code> punktiem un soda <code>20</code> signāls paziņo par faktiski zaudētiem <code>5</code> punktiem.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> katrs derīgs sods izraida <code>PenaltyApplied</code> ar faktiski zaudēto enerģijas daudzumu.</p></details>
 <details class="course-help" id="pilnais-piemers"><summary>Pilnie faili salīdzināšanai — gatavs 3.3. stundas risinājums</summary><p>Katru piemēru liec norādītajā failā. Aizstāj iepriekšējo tās pašas klases versiju; divas vienādi nosauktas klases vienā projektā neveido.</p><h3>1. fails: <code>Scripts/Participant.cs</code> (piesaistīts mezgliem <code>Anna</code> un <code>Janis</code> scēnā <code>Scenes/Tournament.tscn</code>)</h3>
