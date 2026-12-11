@@ -100,7 +100,7 @@ CREATE TABLE speletaji (
 <ol class="step-list">
 <li><b>Lejupielādē instalētāju:</b> atver pārlūkā <code>postgresql.org/download/windows</code>, nospied saiti <b>Download the installer</b> un izvēlies jaunāko versiju slejā <b>Windows x86-64</b>.</li>
 <li><b>Palaid</b> lejupielādēto failu un spied <b>Next</b>, līdz parādās komponentu saraksts. Atstāj ieķeksētus <b>PostgreSQL Server</b>, <b>pgAdmin 4</b> un <b>Command Line Tools</b>.</li>
-<li><b>Izdomā paroli</b> lietotājam <code>postgres</code>, kad instalētājs to prasa, un pieraksti to. Šo paroli vajadzēs visā 13. tēmā, un vēlāk to nekur nevar apskatīt.</li>
+<li class="step-personal"><b>Izdomā paroli</b> lietotājam <code>postgres</code>, kad instalētājs to prasa, un pieraksti to. Šo paroli vajadzēs visā 13. tēmā, un vēlāk to nekur nevar apskatīt.</li>
 <li><b>Atstāj</b> portu <code>5432</code> un pārējos iestatījumus nemainītus un spied <b>Next</b> līdz <b>Finish</b>. Ja beigās piedāvā palaist <b>Stack Builder</b>, noņem ķeksi — to nevajag.</li>
 <li><b>Atver</b> Start izvēlnē programmu <b>SQL Shell (psql)</b>.</li>
 <li><b>Nospied Enter</b> četras reizes (Server, Database, Port, Username — der iekavās piedāvātās vērtības), tad ieraksti savu paroli un nospied Enter. Kamēr raksti paroli, ekrānā nekas neparādās — tas ir normāli.</li>
@@ -119,9 +119,9 @@ CREATE TABLE speletaji (
 <li><b>Atver</b> <b>SQL Shell (psql)</b> un pieslēdzies, kā aprakstīts sadaļā "Pirms sāc" — rindas sākumā jābūt <code>postgres=#</code>.</li>
 <li><b>Izpildi</b> <code class="language-sql">CREATE DATABASE spele;</code>.</li>
 <li><b>Pieslēdzies</b> tai ar <code class="language-bash">\c spele</code> — rindas sākums nomainās uz <code>spele=#</code>.</li>
-<li><b>Izpildi</b> <code class="language-sql">SELECT version();</code>.</li>
-<li><b>Pieraksti</b>, kāda PostgreSQL versija tev uzstādīta.</li>
-<li><b>Pieraksti</b>, ar kādu lietotājvārdu tu pieslēdzies.</li>
+<li class="step-test"><b>Izpildi</b> <code class="language-sql">SELECT version();</code>.</li>
+<li class="step-think"><b>Pieraksti</b>, kāda PostgreSQL versija tev uzstādīta.</li>
+<li class="step-think"><b>Pieraksti</b>, ar kādu lietotājvārdu tu pieslēdzies.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> <code>SELECT version();</code> atgriež versijas tekstu, nevis kļūdu par pieslēgumu.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
@@ -133,7 +133,7 @@ CREATE TABLE speletaji (
 <li><b>Pievieno</b> lauku <code class="language-sql">id SERIAL PRIMARY KEY</code>.</li>
 <li><b>Pievieno</b> lauku <code class="language-sql">vards TEXT NOT NULL UNIQUE</code>.</li>
 <li><b>Pievieno</b> laukus <code class="language-sql">punkti INTEGER DEFAULT 0</code> un <code class="language-sql">izveidots TIMESTAMP DEFAULT NOW()</code>.</li>
-<li><b>Izpildi</b> skriptu un pārbaudi tabulu ar <code class="language-sql">\d speletaji</code>.</li>
+<li class="step-test"><b>Izpildi</b> skriptu un pārbaudi tabulu ar <code class="language-sql">\d speletaji</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> tabula <code>speletaji</code> eksistē un tajā ir visi četri lauki ar pareiziem tipiem.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
@@ -141,12 +141,15 @@ CREATE TABLE speletaji (
 <p>Beigās tu redzēsi, ka datubāze pati neļauj ievadīt sliktus datus.</p>
 <ol class="step-list">
 <li><b>Ievadi</b> vienu spēlētāju ar <code class="language-sql">INSERT INTO speletaji (vards) VALUES ('Anna');</code>.</li>
-<li><b>Izpildi</b> to pašu komandu vēlreiz un izlasi kļūdu.</li>
-<li><b>Pieraksti</b>, kurš ierobežojums to neļāva.</li>
-<li><b>Mēģini</b> ievadīt spēlētāju bez vārda un pieraksti kļūdu.</li>
-<li><b>Mēģini</b> ievadīt punktus kā tekstu <code>'daudz'</code> un pieraksti kļūdu.</li>
-<li><b>Izpildi</b> <code class="language-sql">SELECT * FROM speletaji;</code> un pārbaudi, cik rindu ir.</li>
-<li><b>Pieraksti</b> vienu secinājumu: ar ko datubāze šeit ir labāka par CSV failu.</li>
+<li class="step-test"><b>Izpildi</b> to pašu komandu vēlreiz.</li>
+<li class="step-think"><b>Izlasi</b> kļūdu.</li>
+<li class="step-think"><b>Pieraksti</b>, kurš ierobežojums to neļāva.</li>
+<li class="step-test"><b>Mēģini</b> ievadīt spēlētāju bez vārda.</li>
+<li class="step-think"><b>Pieraksti</b> kļūdu.</li>
+<li class="step-test"><b>Mēģini</b> ievadīt punktus kā tekstu <code>'daudz'</code>.</li>
+<li class="step-think"><b>Pieraksti</b> kļūdu.</li>
+<li class="step-test"><b>Izpildi</b> <code class="language-sql">SELECT * FROM speletaji;</code> un pārbaudi, cik rindu ir.</li>
+<li class="step-think"><b>Pieraksti</b> vienu secinājumu: ar ko datubāze šeit ir labāka par CSV failu.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> datubāze noraidīja trīs nederīgus ierakstus, un tabulā ir tikai viena derīga rinda.</p>
 </section><details class="course-help extra-task">
@@ -154,10 +157,10 @@ CREATE TABLE speletaji (
 <p>Ja pamatdarbs ir gatavs, neļauj ievadīt negatīvus punktus.</p>
 <ol class="step-list">
 <li><b>Izpildi</b> <code class="language-sql">ALTER TABLE speletaji ADD CONSTRAINT punkti_pozitivi CHECK (punkti &gt;= 0);</code>.</li>
-<li><b>Mēģini</b> ievadīt spēlētāju ar punktiem <code>-10</code>.</li>
-<li><b>Pieraksti</b> kļūdas nosaukumu.</li>
-<li><b>Ievadi</b> spēlētāju ar punktiem <code>50</code> un pārbaudi, ka tas izdodas.</li>
-<li><b>Pieraksti</b>, kāpēc šādu pārbaudi labāk likt datubāzē, nevis Python kodā.</li>
+<li class="step-test"><b>Mēģini</b> ievadīt spēlētāju ar punktiem <code>-10</code>.</li>
+<li class="step-think"><b>Pieraksti</b> kļūdas nosaukumu.</li>
+<li class="step-test"><b>Ievadi</b> spēlētāju ar punktiem <code>50</code> un pārbaudi, ka tas izdodas.</li>
+<li class="step-think"><b>Pieraksti</b>, kāpēc šādu pārbaudi labāk likt datubāzē, nevis Python kodā.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> negatīvi punkti tiek noraidīti pašā datubāzē, arī tad, ja Python kods to nepārbauda.</p>
 </details><section>

@@ -2,7 +2,7 @@
 
 // 4.5 piemērs: skaitļu minētāja shēma un uzdevumi/45.py.
 // Shēmas figūras ir pogas: klikšķis iekrāso atbilstošās koda rindas. Figūras, kurām
-// izvēlētajā versijā nav koda, ir sarkanas (3. uzdevuma 6. solis).
+// izvēlētajā versijā nav koda, ir sarkanas (3. uzdevuma 7. solis).
 // Terminālis (python, py, type, cls, help) palaiž izvēlēto versiju; kad programma
 // gaida minējumu, ievadītais teksts aiziet programmai.
 const p45Form = document.getElementById("p45-terminal-form");

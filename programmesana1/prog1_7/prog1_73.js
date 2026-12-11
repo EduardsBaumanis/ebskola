@@ -23,7 +23,7 @@ if (p73Doc) {
 
   const state = {
     parvietota: false,   // Kārtošana ir virs Prakses mape
-    jaunsAttels: false,  // 3. uzdevuma 4. soļa attēls nodaļā Problēma
+    jaunsAttels: false,  // 3. uzdevuma 5. soļa attēls nodaļā Problēma
     rokam: "ne",         // ja: paraksti un mijnorāde ierakstīti ar roku, nevis kā lauki
     enojums: "ja",       // lauku ēnojums: noklikšķināti lauki kļūst pelēki
     stils: "zils",       // papildu uzdevums: Virsraksts 1 izskats
