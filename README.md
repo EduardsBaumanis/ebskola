@@ -51,10 +51,11 @@ python3 programmesana2/prog2_2/parbaudes/check.py --godot /cels/uz/Godot.NET --d
 ├── index.html                  # Galvenā sākumlapa un kursu/tēmu indekss
 ├── style.css                   # Globālais dizains, krāsu sistēma un sākumlapas/pārskatu stili
 ├── lesson.css                  # Kopīgais nodarbību izkārtojums (.course-lesson), SLA tabulas un drukas stili
-├── lesson.js                   # Sākuma koda kopēšana ([data-copy]) un soļu progress (localStorage)
+├── lesson.js                   # Sākuma koda kopēšana ([data-copy]), soļu progress (localStorage) un neskaidro soļu atzīmes
 ├── test.css                    # Atkārtojuma testu lapu (*_test.html) stili
 ├── test.js                     # Atkārtojuma testu vērtēšana un rezultāta nosūtīšana uz /api/tests
 ├── functions/api/tests.js      # Cloudflare Pages funkcija: ieraksta testa rezultātu Google Sheets tabulā
+├── functions/api/steps.js      # Cloudflare Pages funkcija: ieraksta neskaidra soļa atzīmi lapā „Soļu atsauksmes”
 ├── paligm.html                 # Programmēšanas špikeris un EN→LV terminu vārdnīca
 ├── sasnRez.html                # Izglītības standarta sasniedzamo rezultātu saraksts
 ├── _redirects                  # Kanonisko bezpaplašinājuma URL un pāradresāciju noteikumi
@@ -135,6 +136,18 @@ Tests `datorika9/dat9_{T}/testi/dat9_{T}{S}_test.html`, `programmesana1/prog1_{T
 - **Google Sheets pieslēgums (vienreiz):** Google Cloud projektā ieslēdz *Google Sheets API*, servisa kontam izveido JSON atslēgu, tabulu kopīgo ar servisa konta e-pastu kā redaktoram un Cloudflare Pages iestatījumos pievieno noslēpumu `GOOGLE_SERVICE_ACCOUNT_JSON` ar visu JSON faila saturu. Atslēgas failu repozitorijā neglabā. Pārbaude: `https://ebskola.lv/api/tests` atbild `{"ok":true,"sheet":"connected","header":"current","tabs":{"dat9":"current","prog1":"current","prog2":"current"}}` (`"empty"` — lapā vēl nav neviena rezultāta, `"missing"` — tabulā nav tik daudz lapu).
 - **Tabula bez kolonnas „Uzvārds”:** ja pārbaude atbild `"header":"old"`, tabula izveidota pirms vārda un uzvārda sadalīšanas, un rezultāti tiek rakstīti ar pilnu vārdu kolonnā „Vārds”. Ar peles labo pogu uzklikšķini uz kolonnas E („Punkti”) burta → *Insert 1 column left* un šūnā E1 ieraksti `Uzvārds`. Turpmākie rezultāti uzvārdu rakstīs atsevišķi; vecās rindas paliek ar pilnu vārdu kolonnā „Vārds”.
 - Funkcija darbojas tikai publicētajā vietnē. Lokālā priekšskatījumā tests novērtē atbildes, bet rezultātu nenosūta.
+
+## Neskaidro soļu atzīmes
+
+Katra uzdevuma soļa beigās (`.lesson-task > .step-list > li` un papildu uzdevumā `.extra-task > .step-list > li`) `lesson.js` pievieno pelēku īkšķi uz leju. Ar to skolēns **anonīmi** atzīmē, ka solis bija neskaidrs vai grūts; vārds un klase netiek sūtīti. Pēc klikšķa skolēns var ierakstīt īsu komentāru (līdz 300 zīmēm), un atkārtots klikšķis atzīmi atsauc. Pārlūks atceras savas atzīmes (`localStorage`), tāpēc pēc lapas atjaunošanas īkšķis paliek nospiests.
+
+`lesson.js` sūta atzīmi uz `/api/steps`, un `functions/api/steps.js` to ieraksta tajā pašā Google Sheets tabulā kā testu rezultātus, lapā **„Soļu atsauksmes”**. Ja tādas lapas nav, funkcija to izveido pati pie pirmās atzīmes. Atsevišķa iestatīšana nav vajadzīga, jo tiek izmantots tas pats noslēpums `GOOGLE_SERVICE_ACCOUNT_JSON`.
+
+- **Kolonnas:** Laiks, Kurss, Nodarbība (`dat9_11`), Uzdevums, Solis, Soļa teksts (soļa sākums, lai rindu var saprast arī pēc soļu pārnumurēšanas), Komentārs, Saite (uz uzdevumu lapā), ID. Kolonnas funkcija atrod pēc virsraksta 1. rindā, tāpēc tās drīkst pārvietot vai paslēpt un var pievienot savas (piemēram, „Izlabots”), bet virsrakstus nepārsauc. Kolonnu „ID” nedzēš: pēc tās skolēna pārlūks atrod savu rindu komentāram un atsaukšanai.
+- **Lapas nosaukums:** lapu atrod pēc nosaukuma, nevis kārtas, tāpēc to var pārvietot, bet pārsaukta lapa nākamajā atzīmē tiks izveidota no jauna.
+- **Pārskats:** grūtākos soļus redz ar *Insert → Pivot table* (rindas: Nodarbība, Uzdevums, Solis; vērtības: ID → COUNTA).
+- **Pārbaude:** `https://ebskola.lv/api/steps` atbild `{"ok":true,"sheet":"connected","tab":"ready"}` (`"missing"` — lapa vēl nav izveidota, jo nav nevienas atzīmes).
+- Funkcija darbojas tikai publicētajā vietnē. Lokālā priekšskatījumā īkšķis parāda kļūdas paziņojumu.
 
 ## Licence
 
