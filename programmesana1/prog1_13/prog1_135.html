@@ -112,9 +112,10 @@ conn.close()</code></pre>
 <p class="task-number">1. uzdevums - </p><h2>Pieslēdzies datubāzei no Python</h2>
 <p>Beigās Python varēs lasīt tavu datubāzi.</p>
 <ol class="step-list">
-<li><b>Uzstādi</b> bibliotēku: VS Code terminālī izpildi <code class="language-bash">pip install psycopg2-binary</code>. Ja projektā lieto 11.1 stundas virtuālo vidi, vispirms aktivizē to ar <code class="language-bash">venv\Scripts\activate</code>. Pēc tam ar <code class="language-bash">pip list</code> pārbaudi, ka sarakstā ir <code>psycopg2-binary</code>.</li>
+<li><b>Uzstādi</b> bibliotēku: VS Code terminālī izpildi <code class="language-bash">pip install psycopg2-binary</code>. Ja projektā lieto 11.1 stundas virtuālo vidi, vispirms aktivizē to ar <code class="language-bash">venv\Scripts\activate</code>.</li>
+<li class="step-test"><b>Pārbaudi</b> ar <code class="language-bash">pip list</code>, ka sarakstā ir <code>psycopg2-binary</code>.</li>
 <li><b>Izveido</b> failu <code>135.py</code> un ieraksti <code class="language-python">import psycopg2</code>.</li>
-<li><b>Izveido paroles failu:</b> tajā pašā mapē izveido failu <code>parole_135.py</code> ar vienu rindu un ieraksti tajā paroli, ko izdomāji 13.1 stundā, instalējot PostgreSQL:
+<li class="step-personal"><b>Izveido paroles failu:</b> tajā pašā mapē izveido failu <code>parole_135.py</code> ar vienu rindu un ieraksti tajā paroli, ko izdomāji 13.1 stundā, instalējot PostgreSQL:
 <pre><code class="language-python">PAROLE = "tava_parole"</code></pre>
 </li>
 <li><b>Izveido savienojumu</b> failā <code>135.py</code> zem rindas <code>import psycopg2</code>:
@@ -136,10 +137,10 @@ conn = psycopg2.connect(host="localhost", database="spele",
 <li><b>Uzraksti</b> funkciju <code class="language-python">def pievieno_speletaju(vards, punkti):</code>.</li>
 <li><b>Izpildi</b> tajā <code class="language-python">cur.execute("INSERT INTO speletaji (vards, punkti) VALUES (%s, %s)", (vards, punkti))</code>.</li>
 <li><b>Pievieno</b> <code class="language-python">conn.commit()</code> pēc ievades.</li>
-<li><b>Izsauc</b> funkciju ar jaunu spēlētāju.</li>
-<li><b>Pārbaudi</b> SQL Shell logā ar <code class="language-sql">SELECT * FROM speletaji;</code>, vai rinda tiešām parādījās.</li>
-<li><b>Izņem</b> <code>commit()</code> un mēģini vēlreiz ar citu vārdu.</li>
-<li><b>Pieraksti</b>, kāpēc bez <code>commit()</code> dati nesaglabājas.</li>
+<li class="step-test"><b>Izsauc</b> funkciju ar jaunu spēlētāju.</li>
+<li class="step-test"><b>Pārbaudi</b> SQL Shell logā ar <code class="language-sql">SELECT * FROM speletaji;</code>, vai rinda tiešām parādījās.</li>
+<li class="step-test"><b>Izņem</b> <code>commit()</code> un mēģini vēlreiz ar citu vārdu.</li>
+<li class="step-think"><b>Pieraksti</b>, kāpēc bez <code>commit()</code> dati nesaglabājas.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> ar <code>commit()</code> rinda parādās datubāzē, bez tā - pazūd pēc programmas beigām.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
@@ -147,12 +148,12 @@ conn = psycopg2.connect(host="localhost", database="spele",
 <p>Beigās tu sapratīsi, kā slikti uzrakstīts vaicājums var izdzēst tabulu.</p>
 <ol class="step-list">
 <li><b>Uzraksti</b> apzināti nedrošu variantu ar <code class="language-python">f"SELECT * FROM speletaji WHERE vards = '{vards}'"</code>.</li>
-<li><b>Izsauc</b> to ar parastu vārdu un pārbaudi, ka strādā.</li>
-<li><b>Izsauc</b> to ar vārdu <code>' OR '1'='1</code>.</li>
-<li><b>Pieraksti</b>, cik rindu atgriezās un kāpēc.</li>
+<li class="step-test"><b>Izsauc</b> to ar parastu vārdu un pārbaudi, ka strādā.</li>
+<li class="step-test"><b>Izsauc</b> to ar vārdu <code>' OR '1'='1</code>.</li>
+<li class="step-think"><b>Pieraksti</b>, cik rindu atgriezās un kāpēc.</li>
 <li><b>Pārraksti</b> vaicājumu ar <code>%s</code> vietturi.</li>
-<li><b>Izsauc</b> to ar to pašu ļauno vārdu vēlreiz.</li>
-<li><b>Pieraksti</b> vienu secinājumu: kāpēc <code>%s</code> nav tas pats, kas f-string.</li>
+<li class="step-test"><b>Izsauc</b> to ar to pašu ļauno vārdu vēlreiz.</li>
+<li class="step-think"><b>Pieraksti</b> vienu secinājumu: kāpēc <code>%s</code> nav tas pats, kas f-string.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> ar f-string ļaunais vārds atgriež visas rindas, bet ar <code>%s</code> tas tiek meklēts kā parasts teksts.</p>
 </section><details class="course-help extra-task">
@@ -162,7 +163,7 @@ conn = psycopg2.connect(host="localhost", database="spele",
 <li><b>Pārraksti</b> savienojumu ar <code class="language-python">with psycopg2.connect(...) as conn:</code>.</li>
 <li><b>Pievieno</b> <code class="language-python">with conn.cursor(cursor_factory=RealDictCursor) as cur:</code>.</li>
 <li><b>Izpildi</b> <code>SELECT</code> un izdrukā vienu rindu.</li>
-<li><b>Pieraksti</b>, ar ko rezultāts tagad atšķiras no parasta kursora.</li>
+<li class="step-think"><b>Pieraksti</b>, ar ko rezultāts tagad atšķiras no parasta kursora.</li>
 <li><b>Piekļūsti</b> laukam pēc nosaukuma, nevis pēc numura.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> rindas dati pieejami pēc kolonnas nosaukuma, piemēram <code>rinda["vards"]</code>.</p>

@@ -240,7 +240,7 @@ if (p91Form) {
 
   // ---------- 3. daļa: gatavais modeli_91.py ----------
   const state = {
-    versija: "u3",   // u2: 2. uzdevums; u3s1, u3s2: 3. uzdevuma 1. un 2. solis; u3: 3. uzdevums; papild: input()
+    versija: "u3",   // u2: 2. uzdevums; u3s1, u3s2: 3. uzdevuma 1. un 3. solis; u3: 3. uzdevums; papild: input()
     parbaude: "ne",  // ja: 2. uzdevuma 7. solis, print(ieteikt(False, "zems", "īss")) faila beigās
     kluda: "nav"     // nav, return (cikla iekšā), punkti (punkti = 0 virs for), eq (== nevis >)
   };

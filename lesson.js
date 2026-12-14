@@ -80,3 +80,162 @@ if (taskSteps.length) {
   });
   update();
 }
+
+// Gray thumbs-down at the end of each task step: an anonymous signal to the teacher that the step
+// was unclear or hard. /api/steps (functions/api/steps.js) writes it to the "Soļu atsauksmes" tab
+// of the teacher's Google Sheet. After the click the student may add a short comment; a second
+// click takes the thumbs-down back. Nothing about the student is sent.
+const flagSteps = Array.from(document.querySelectorAll(".lesson-task > .step-list > li, .extra-task > .step-list > li"));
+if (flagSteps.length) {
+  const lesson = location.pathname.replace(/\/$/, "").replace(/\.html$/, "");
+  const flagKey = "ebskola-neskaidri-v1:" + lesson;
+  // Step position on the page -> id of its row in the sheet, so the thumbs-down stays pressed
+  // after a reload and can still be taken back.
+  let flags = {};
+  try {
+    const value = JSON.parse(localStorage.getItem(flagKey) || "{}");
+    if (value && typeof value === "object" && !Array.isArray(value)) flags = value;
+  } catch (_) { /* Thumbs-down also works when storage is unavailable. */ }
+  const saveFlags = function () {
+    try { localStorage.setItem(flagKey, JSON.stringify(flags)); } catch (_) { /* Optional. */ }
+  };
+
+  const tidy = function (text) { return text.replace(/\s+/g, " ").trim(); };
+  const thumb = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' +
+    '<path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>';
+
+  const post = async function (body) {
+    const response = await fetch("/api/steps", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(20000),
+    });
+    const reply = await response.json().catch(function () { return {}; });
+    if (!response.ok || !reply.ok) throw new Error(reply.detail || reply.error || "HTTP " + response.status);
+    return reply;
+  };
+
+  // "1. uzdevums: Sagatavo darba mapi" or "Papildu uzdevums: Pievieno otru noteikumu".
+  const taskName = function (task) {
+    if (task.matches(".extra-task")) return tidy(task.querySelector("summary").textContent);
+    const number = task.querySelector(".task-number");
+    const title = task.querySelector("h2");
+    const short = number ? tidy(number.textContent).split(" · ")[0].replace(/\s*[-–—:]$/, "") : "Uzdevums";
+    return title ? short + ": " + tidy(title.textContent) : short;
+  };
+
+  const stepText = function (step) {
+    const copy = step.cloneNode(true);
+    copy.querySelectorAll(".step-check, .step-flag, .step-flag-note").forEach(function (node) { node.remove(); });
+    return tidy(copy.textContent).slice(0, 300);
+  };
+
+  flagSteps.forEach(function (step, index) {
+    const task = step.parentElement.parentElement;
+    const number = Array.from(step.parentElement.children).indexOf(step) + 1;
+    const name = taskName(task);
+    const short = name.split(":")[0];
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "step-flag";
+    button.innerHTML = thumb;
+    button.setAttribute("aria-label", short + ", " + number + ". solis: neskaidrs vai grūts");
+    let note = null;
+
+    const setPressed = function (pressed) {
+      button.setAttribute("aria-pressed", String(pressed));
+      button.title = pressed
+        ? "Skolotājs redz, ka šis solis bija grūts. Nospied vēlreiz, lai atsauktu."
+        : "Šis solis bija neskaidrs vai grūts";
+    };
+    const say = function (text, failed) {
+      if (!note) {
+        note = document.createElement("div");
+        note.className = "step-flag-note";
+        const status = document.createElement("p");
+        status.className = "step-flag-status";
+        status.setAttribute("role", "status");
+        note.append(status);
+        step.append(note);
+      }
+      const status = note.querySelector(".step-flag-status");
+      status.textContent = text;
+      status.classList.toggle("is-failed", Boolean(failed));
+    };
+    const closeNote = function () {
+      if (note) note.remove();
+      note = null;
+    };
+
+    const askComment = function (id) {
+      const form = document.createElement("form");
+      form.className = "step-flag-form";
+      const label = document.createElement("label");
+      label.textContent = "Kas nebija skaidrs? (nav obligāti)";
+      const field = document.createElement("textarea");
+      field.rows = 2;
+      field.maxLength = 300;
+      label.append(field);
+      const send = document.createElement("button");
+      send.type = "submit";
+      send.textContent = "Sūtīt komentāru";
+      form.append(label, send);
+      note.append(form);
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const comment = tidy(field.value);
+        if (!comment) {
+          field.focus();
+          return;
+        }
+        send.disabled = true;
+        try {
+          await post({ action: "comment", id: id, comment: comment });
+          form.remove();
+          say("Komentārs nosūtīts. Paldies!");
+        } catch (error) {
+          console.error("Komentārs nav nosūtīts:", error);
+          say("Komentāru neizdevās nosūtīt. Pārbaudi interneta savienojumu un mēģini vēlreiz.", true);
+          send.disabled = false;
+        }
+      });
+    };
+
+    setPressed(Boolean(flags[index]));
+    button.addEventListener("click", async function () {
+      if (button.getAttribute("aria-busy") === "true") return;
+      button.setAttribute("aria-busy", "true");
+      try {
+        if (flags[index]) {
+          await post({ action: "undo", id: flags[index] });
+          delete flags[index];
+          saveFlags();
+          setPressed(false);
+          closeNote();
+        } else {
+          const reply = await post({
+            action: "flag",
+            lesson: lesson,
+            anchor: task.id || "",
+            task: name,
+            step: number,
+            text: stepText(step),
+          });
+          flags[index] = reply.id;
+          saveFlags();
+          setPressed(true);
+          closeNote();
+          say("Paldies! Skolotājs redzēs, ka šis solis bija grūts.");
+          askComment(reply.id);
+        }
+      } catch (error) {
+        console.error("Soļa atzīme nav nosūtīta:", error);
+        say("Neizdevās nosūtīt. Pārbaudi interneta savienojumu un mēģini vēlreiz.", true);
+      }
+      button.removeAttribute("aria-busy");
+    });
+    step.append(" ", button);
+  });
+}

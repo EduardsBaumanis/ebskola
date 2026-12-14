@@ -274,7 +274,7 @@ if (p75Sheet) {
     return [now.getHours(), now.getMinutes(), now.getSeconds()].map(function (n) { return String(n).padStart(2, "0"); }).join(":");
   }
 
-  // Skripts jau ir atļauts (2. uzdevuma 4. solis), tāpēc palaišana notiek uzreiz.
+  // Skripts jau ir atļauts (2. uzdevuma 5. solis), tāpēc palaišana notiek uzreiz.
   function run(fromEditor) {
     if (fromEditor) { addLog(time() + "  Notice  Execution started", "duel-terminal-note"); }
     apkopot();

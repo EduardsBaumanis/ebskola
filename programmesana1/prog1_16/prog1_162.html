@@ -122,13 +122,13 @@ if __name__ == "__main__":
 <p>Beigās tavs Python kods atbildēs pārlūkam.</p>
 <ol class="step-list">
 <li><b>Uzstādi</b> Flask: VS Code terminālī izpildi <code class="language-bash">pip install flask</code>. Ja projektā lieto 11.1 stundas virtuālo vidi, vispirms aktivizē to ar <code class="language-bash">venv\Scripts\activate</code>.</li>
-<li><b>Pārbaudi</b> ar <code class="language-bash">flask --version</code>, ka terminālis atbild ar Flask versijas numuru.</li>
+<li class="step-test"><b>Pārbaudi</b> ar <code class="language-bash">flask --version</code>, ka terminālis atbild ar Flask versijas numuru.</li>
 <li><b>Izveido</b> failu <code>162.py</code> un ieraksti <code class="language-python">from flask import Flask</code>.</li>
 <li><b>Ieraksti</b> <code class="language-python">app = Flask(__name__)</code>.</li>
 <li><b>Pievieno</b> dekoratoru <code class="language-python">@app.route("/")</code>.</li>
 <li><b>Uzraksti</b> zem tā funkciju, kas atgriež <code class="language-python">"&lt;h1&gt;Sveiks!&lt;/h1&gt;"</code>.</li>
 <li><b>Pievieno</b> faila beigās <code class="language-python">app.run(debug=True)</code>.</li>
-<li><b>Palaid</b> ar <code>python 162.py</code> un atver pārlūkā <code>http://localhost:5000</code>.</li>
+<li class="step-test"><b>Palaid</b> ar <code>python 162.py</code> un atver pārlūkā <code>http://localhost:5000</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> pārlūkā redzams liels uzraksts <code>Sveiks!</code>, un terminālī parādās ieraksts par pieprasījumu.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
@@ -138,10 +138,11 @@ if __name__ == "__main__":
 <li><b>Importē</b> <code class="language-python">jsonify</code> no Flask.</li>
 <li><b>Pievieno</b> maršrutu <code class="language-python">@app.route("/api/speletaji")</code>.</li>
 <li><b>Atgriez</b> tajā <code class="language-python">jsonify([{"vards": "Anna", "punkti": 120}])</code>.</li>
-<li><b>Atver</b> pārlūkā <code>/api/speletaji</code> un apskati rezultātu.</li>
-<li><b>Atgriez</b> to pašu bez <code>jsonify</code> un pieraksti, kas notiek.</li>
+<li class="step-test"><b>Atver</b> pārlūkā <code>/api/speletaji</code> un apskati rezultātu.</li>
+<li class="step-test"><b>Atgriez</b> to pašu bez <code>jsonify</code> un atver adresi vēlreiz.</li>
+<li class="step-think"><b>Pieraksti</b>, kas notiek.</li>
 <li><b>Ieliec</b> <code>jsonify</code> atpakaļ.</li>
-<li><b>Pārbaudi</b> F12 Network cilnē, kāds ir atbildes <code>Content-Type</code>.</li>
+<li class="step-test"><b>Pārbaudi</b> F12 Network cilnē, kāds ir atbildes <code>Content-Type</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> atbildes <code>Content-Type</code> ir <code>application/json</code>, nevis <code>text/html</code>.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
@@ -152,16 +153,16 @@ if __name__ == "__main__":
 <li><b>Pievieno</b> maršrutu ar <code class="language-python">methods=["POST"]</code>.</li>
 <li><b>Nolasi</b> tajā <code class="language-python">dati = request.json</code>.</li>
 <li><b>Pievieno</b> datus sarakstam un atgriez tos ar statusa kodu 201.</li>
-<li><b>Izmēģini POST ar Python klientu.</b> Atstāj serveri strādājam. Tajā pašā mapē izveido failu <code>162_klients.py</code> (bibliotēka <code>requests</code> ir uzstādīta 11.1 stundā):
+<li><b>Izveido Python klientu.</b> Atstāj serveri strādājam. Tajā pašā mapē izveido failu <code>162_klients.py</code> (bibliotēka <code>requests</code> ir uzstādīta 11.1 stundā):
 <pre><code class="language-python">import requests
 
 r = requests.post(&quot;http://localhost:5000/api/speletaji&quot;, json={&quot;vards&quot;: &quot;Jānis&quot;})
-print(r.status_code, r.json())</code></pre>
-Atver jaunu termināli (<b>Terminal → New Terminal</b>), ja vajag, aktivizē vidi ar <code class="language-bash">venv\Scripts\activate</code> un izpildi <code class="language-bash">python 162_klients.py</code>. Terminālī jāparādās:
+print(r.status_code, r.json())</code></pre></li>
+<li class="step-test"><b>Palaid klientu.</b> Atver jaunu termināli (<b>Terminal → New Terminal</b>), ja vajag, aktivizē vidi ar <code class="language-bash">venv\Scripts\activate</code> un izpildi <code class="language-bash">python 162_klients.py</code>. Terminālī jāparādās:
 <pre><code class="language-none">201 {'vards': 'Jānis'}</code></pre>
 </li>
-<li><b>Atver</b> GET maršrutu un pārbaudi, ka jaunais ieraksts tur ir.</li>
-<li><b>Pieraksti</b> vienu secinājumu: kāpēc dati pazūd, kad serveri restartē.</li>
+<li class="step-test"><b>Atver</b> GET maršrutu un pārbaudi, ka jaunais ieraksts tur ir.</li>
+<li class="step-think"><b>Pieraksti</b> vienu secinājumu: kāpēc dati pazūd, kad serveri restartē.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> pēc POST pieprasījuma GET maršruts rāda jauno spēlētāju, bet pēc servera restarta saraksts atkal ir tukšs.</p>
 </section><details class="course-help extra-task">
@@ -172,7 +173,7 @@ Atver jaunu termināli (<b>Terminal → New Terminal</b>), ja vajag, aktivizē v
 <li><b>Atrodi</b> sarakstā spēlētāju ar šo <code>id</code>.</li>
 <li><b>Atgriez</b> to kā JSON.</li>
 <li><b>Atgriez</b> statusa kodu 404, ja spēlētājs nav atrasts.</li>
-<li><b>Pārbaudi</b> abus gadījumus pārlūkā.</li>
+<li class="step-test"><b>Pārbaudi</b> abus gadījumus pārlūkā.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> esošs <code>id</code> atgriež spēlētāju, bet neesošs - kodu 404, nevis servera kļūdu.</p>
 </details><section>

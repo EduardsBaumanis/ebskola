@@ -164,7 +164,7 @@ if (p85Form) {
   const state = {
     pulkstenis: "perf", // time.perf_counter() vai time.time()
     mekletais: "beigas",// n - 1, 0 vai -1
-    kluda: "ne"         // 1. uzdevuma 7. solis: print(vardi_kopa[0])
+    kluda: "ne"         // 1. uzdevuma 8. solis: print(vardi_kopa[0])
   };
   const TARGETS = { beigas: "n - 1", sakums: "0", nav: "-1" };
 

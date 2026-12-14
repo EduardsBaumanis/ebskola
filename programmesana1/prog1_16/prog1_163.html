@@ -113,7 +113,7 @@
 <li><b>Uzraksti</b> otru funkciju tai pašai adresei ar <code class="language-python">methods=["POST"]</code>.</li>
 <li><b>Piešķir</b> katram jaunam ierakstam <code>id</code>.</li>
 <li><b>Atgriez</b> pēc izveides statusa kodu 201.</li>
-<li><b>Pārbaudi</b> GET pārlūkā, atverot <code>http://localhost:5000/api/rezultati</code>, bet POST — ar 16.2 stundas klientu <code>162_klients.py</code>, kurā adresi nomaini uz <code>http://localhost:5000/api/rezultati</code>.</li>
+<li class="step-test"><b>Pārbaudi</b> GET pārlūkā, atverot <code>http://localhost:5000/api/rezultati</code>, bet POST — ar 16.2 stundas klientu <code>162_klients.py</code>, kurā adresi nomaini uz <code>http://localhost:5000/api/rezultati</code>.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> viena adrese ar GET atgriež sarakstu, bet ar POST pievieno ierakstu un atgriež 201.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
@@ -123,10 +123,10 @@
 <li><b>Pārbaudi</b>, vai <code class="language-python">request.json</code> satur atslēgu <code>vards</code>.</li>
 <li><b>Atgriez</b> statusa kodu 400 ar paskaidrojumu, ja tās nav.</li>
 <li><b>Pārbaudi</b>, vai <code>punkti</code> ir skaitlis un nav negatīvs.</li>
-<li><b>Nosūti</b> ar klientu POST pieprasījumu bez vārda, piemēram <code class="language-python">json={"punkti": 50}</code>, un pieraksti atbildi.</li>
-<li><b>Nosūti</b> pieprasījumu ar negatīviem punktiem, piemēram <code class="language-python">json={"vards": "Anna", "punkti": -5}</code>, un pieraksti atbildi.</li>
-<li><b>Nosūti</b> derīgu pieprasījumu, piemēram <code class="language-python">json={"vards": "Anna", "punkti": 120}</code>, un pārbaudi, ka tas izdodas.</li>
-<li><b>Pieraksti</b> vienu secinājumu: kāpēc validācija jāveic serverī, nevis pārlūkā.</li>
+<li class="step-test"><b>Nosūti</b> ar klientu POST pieprasījumu bez vārda, piemēram <code class="language-python">json={"punkti": 50}</code>, un pieraksti atbildi.</li>
+<li class="step-test"><b>Nosūti</b> pieprasījumu ar negatīviem punktiem, piemēram <code class="language-python">json={"vards": "Anna", "punkti": -5}</code>, un pieraksti atbildi.</li>
+<li class="step-test"><b>Nosūti</b> derīgu pieprasījumu, piemēram <code class="language-python">json={"vards": "Anna", "punkti": 120}</code>, un pārbaudi, ka tas izdodas.</li>
+<li class="step-think"><b>Pieraksti</b> vienu secinājumu: kāpēc validācija jāveic serverī, nevis pārlūkā.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> trūkstoši vai nederīgi dati atgriež 400 ar paskaidrojumu, bet derīgi - 201.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
@@ -136,10 +136,10 @@
 <li><b>Nolasi</b> parametru ar <code class="language-python">request.args.get("limit", 100, type=int)</code>.</li>
 <li><b>Sakārto</b> rezultātus pēc punktiem dilstoši.</li>
 <li><b>Atgriez</b> tikai pirmos <code>limit</code> ierakstus.</li>
-<li><b>Atver</b> pārlūkā <code>/api/rezultati?limit=5</code>.</li>
-<li><b>Atver</b> to pašu bez parametra un salīdzini.</li>
-<li><b>Ievadi</b> parametru <code>limit=abc</code> un pieraksti, kas notiek.</li>
-<li><b>Pieraksti</b>, ko dara <code>type=int</code> šajā izsaukumā.</li>
+<li class="step-test"><b>Atver</b> pārlūkā <code>/api/rezultati?limit=5</code>.</li>
+<li class="step-test"><b>Atver</b> to pašu bez parametra un salīdzini.</li>
+<li class="step-test"><b>Ievadi</b> parametru <code>limit=abc</code> un pieraksti, kas notiek.</li>
+<li class="step-think"><b>Pieraksti</b>, ko dara <code>type=int</code> šajā izsaukumā.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> ar <code>?limit=5</code> atgriežas tieši pieci ieraksti, un nederīgs parametrs neizraisa 500 kļūdu.</p>
 </section><details class="course-help extra-task">
@@ -149,11 +149,12 @@
 <li><b>Uzraksti</b> <code class="language-python">@app.route("/api/rezultati/&lt;int:id&gt;", methods=["DELETE"])</code>.</li>
 <li><b>Atrodi</b> ierakstu pēc <code>id</code> un izdzēs to.</li>
 <li><b>Atgriez</b> statusa kodu 404, ja ieraksta nav.</li>
-<li><b>Pārbaudi</b> ar klientu: aizstāj tajā <code>requests.post(...)</code> rindu ar šo un palaid:
+<li><b>Aizstāj</b> klientā <code>requests.post(...)</code> rindu ar šo:
 <pre><code class="language-python">r = requests.delete("http://localhost:5000/api/rezultati/1")
-print(r.status_code)</code></pre>
+print(r.status_code)</code></pre></li>
+<li class="step-test"><b>Palaid</b> klientu.
 </li>
-<li><b>Pārbaudi</b>, ka GET vairs šo ierakstu nerāda.</li>
+<li class="step-test"><b>Pārbaudi</b>, ka GET vairs šo ierakstu nerāda.</li>
 </ol>
 <p class="done-when"><b>Gatavs, kad:</b> esošs ieraksts tiek izdzēsts, bet neesoša dzēšana atgriež 404.</p>
 </details><section>
