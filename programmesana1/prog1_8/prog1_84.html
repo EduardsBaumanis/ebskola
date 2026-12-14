@@ -36,6 +36,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-python.min.js"></script>
 <script defer src="../../lesson.js"></script>
+<script defer src="prog1_84.js"></script>
 </head>
 <body class="page-reference course-lesson has-sidebar">
 <a class="skip-link" href="#saturs">Uz mācību saturu</a><header class="topbar">
@@ -93,16 +94,56 @@
 <li><b>Zelta likums:</b> Vienmēr izmanto iebūvētās funkcijas datu meklēšanai un kārtošanai, ja vien nav nepieciešama ļoti specifiska (nestandarta) spēles loģika.</li>
 </ul>
 </div>
-</section><section class="lesson-prep" id="pirms-sac">
-<h2>Pirms sāc</h2>
-<ol class="step-list">
-<li><b>Atver GitHub Desktop</b> un pārbaudi, vai augšā kreisajā stūrī pie <b>Current repository</b> (pašreizējā krātuve) ir <code>programmesana-pamatkurss</code>.</li>
-<li><b>Nospied Fetch origin</b> (pārbaudīt jaunumus). Ja poga pārvēršas par <b>Pull origin</b> (saņemt izmaiņas), nospied arī to.</li>
-<li><b>Izvēlies Repository → Open in Visual Studio Code.</b> Atveras VS Code ar tavu krātuvi.</li>
-<li><b>Atrodi mapi <code>tema08</code></b> VS Code kreisajā pusē — šīs stundas faili būs tajā. Ja tādas mapes vēl nav, ar peles labo pogu noklikšķini tukšā vietā zem failu saraksta, izvēlies <b>New Folder</b> (jauna mape) un nosauc to <code>tema08</code>.</li>
-<li><b>Izveido failu:</b> ar peles labo pogu noklikšķini uz mapes <code>tema08</code>, izvēlies <b>New File</b> (jauns fails) un nosauc to <code>84.py</code>.</li>
-</ol>
-</section><section>
+</section>
+<section id="piemers" aria-labelledby="piemera-virsraksts">
+<h2 id="piemera-virsraksts">Gatavā darba piemērs</h2>
+<p>Augšā ātruma sacīkste starp pašrakstītu ciklu un iebūvēto funkciju: laiki ir izmērīti īstā datorā, bet sacīkste rāda tos palēninātus. Lejā gatavais <code>tema08/84.py</code>, kad visi uzdevumi un papildu uzdevums ir vienā failā. Tas ir <b>piemērs</b>: tavi laiki būs citi, un katra palaišana dod nedaudz atšķirīgus laikus.</p>
+<div class="duel-terminal">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><span>Ātruma sacīkste</span></div>
+<div class="duel-terminal-body">
+<div class="terminal-chips">
+<button type="button" data-p84-race="min" aria-pressed="false">min()</button>
+<button type="button" data-p84-race="sum" aria-pressed="true">sum()</button>
+<button type="button" data-p84-race="rev" aria-pressed="false">kārtošana: 3000 apgriezti</button>
+<button type="button" data-p84-race="rnd" aria-pressed="false">kārtošana: 3000 nejauši</button>
+<button type="button" data-p84-race="big" aria-pressed="false">kārtošana: 1 000 000</button>
+</div>
+<div id="p84-race" aria-live="polite"></div>
+<div class="terminal-chips">
+<button type="button" data-p84-go>Sākt sacīksti</button>
+</div>
+</div>
+</div>
+<div class="duel-terminal history-demo">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><span>Terminal — programmesana-pamatkurss</span></div>
+<div class="duel-terminal-body">
+<p class="duel-terminal-note"># Komandas:</p>
+<div class="terminal-chips">
+<button type="button" data-p84-command="python tema08/84.py">python tema08/84.py</button>
+<button type="button" data-p84-command="type tema08/84.py">type tema08/84.py</button>
+<button type="button" data-p84-command="cls">cls</button>
+</div>
+<p class="duel-terminal-note"># Pulkstenis laika mērīšanai</p>
+<div class="terminal-chips">
+<button type="button" data-p84-set="pulkstenis=perf" aria-pressed="true">time.perf_counter()</button>
+<button type="button" data-p84-set="pulkstenis=time" aria-pressed="false">time.time() (Python 3.12, Windows)</button>
+</div>
+<p class="duel-terminal-note"># Papildu uzdevums: dati kārtošanai</p>
+<div class="terminal-chips">
+<button type="button" data-p84-set="dati=apgriezts" aria-pressed="true">apgriezta secība</button>
+<button type="button" data-p84-set="dati=nejauss" aria-pressed="false">nejauša secība</button>
+</div>
+<div class="duel-terminal-output terminal-scroll" id="p84-terminal-output" aria-live="polite"></div>
+<form class="duel-terminal-form" id="p84-terminal-form">
+<label for="p84-terminal-input" id="p84-terminal-prompt">PS ...\programmesana-pamatkurss&gt;</label>
+<input id="p84-terminal-input" type="text" maxlength="60" autocomplete="off" spellcheck="false">
+<button type="submit">Enter</button>
+</form>
+</div>
+</div>
+<p class="demo-note"><code>min()</code> šajā datorā ir ap 2 reizēm ātrāks par savu ciklu, <code>sum()</code> ap 4 reizēm: abi ir O(n), tāpēc atšķirība ir tikai dažas reizes. <code>sorted()</code> pret <code>bubble_sort</code> ir tūkstošiem reižu ātrāks, jo te atšķiras pat Big O. Apgrieztu sarakstu <code>sorted()</code> sakārto vēl ātrāk nekā nejaušu: Timsort pamana, ka viss saraksts ir viena dilstoša virkne, un to vienkārši apgriež. Tāpēc papildu uzdevumā laiku drukā ar <code>:.6f</code>: ar <code>:.4f</code> tas izskatītos kā <code>0.0000</code> s. Pārslēdz uz <code>time.time()</code>: Windows datorā ar Python 3.12 šis pulkstenis mainās tikai ik pēc ~16 ms, tāpēc <code>sum()</code> un <code>sorted()</code> bieži izmēra kā 0 s, un dalīšana ar nulli aptur programmu.</p>
+</section>
+<section>
 <h2>Praktiskie uzdevumi</h2>
 
 
@@ -112,6 +153,8 @@
 <p class="task-number">1. uzdevums - </p><h2>Atrodi min un max ar iebūvētajām funkcijām</h2>
 <p>Beigās viena rinda aizstās veselu ciklu.</p>
 <ol class="step-list">
+<li><b>Atver krātuvi:</b> GitHub Desktop nospied <b>Fetch origin</b> (ja parādās <b>Pull origin</b>, nospied arī to), tad <b>Repository → Open in Visual Studio Code</b>.</li>
+<li><b>Izveido failu:</b> VS Code ar peles labo pogu uz mapes <code>tema08</code> izvēlies <b>New File</b> un nosauc to <code>84.py</code>. Ja mapes nav, izveido to krātuves saknē (<b>New Folder</b>, <code>tema08</code>).</li>
 <li><b>Izveido</b> sarakstu <code class="language-python">ienaidnieku_hp</code> ar 10 dažādām vērtībām.</li>
 <li><b>Ieraksti</b> <code class="language-python">vajakais = min(ienaidnieku_hp)</code>.</li>
 <li><b>Ieraksti</b> <code class="language-python">stiprakais = max(ienaidnieku_hp)</code>.</li>
@@ -119,7 +162,7 @@
 <li><b>Uzraksti</b> pats ciklu, kas atrod mazāko vērtību bez <code>min()</code>.</li>
 <li><b>Salīdzini</b> sava cikla rezultātu ar <code>min()</code> rezultātu.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> tavs cikls un <code>min()</code> dod vienu un to pašu skaitli.</p>
+<p class="done-when"><b>Gatavs, kad:</b> tavs cikls un <code>min()</code> dod vienu un to pašu skaitli, tāpat kā <a href="#piemers">piemērā</a>.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
 <p class="task-number">2. uzdevums - </p><h2>Salīdzini iebūvēto sum() ar savu ciklu</h2>
 <p>Beigās tu redzēsi, ka abi dara vienu darbu, bet ne vienādi ātri.</p>
@@ -131,20 +174,20 @@
 <li><b>Pieraksti</b>, cik rindu garas ir abas funkcijas.</li>
 <li><b>Pieraksti</b>, kura ir vieglāk salasāma.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> abas funkcijas dod vienādu summu, bet <code>sum()</code> variants ir īsāks.</p>
+<p class="done-when"><b>Gatavs, kad:</b> abas funkcijas dod vienādu summu, bet <code>sum()</code> variants ir īsāks. Salīdzini ar <a href="#piemers">piemēru</a>.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
 <p class="task-number">3. uzdevums - </p><h2>Izmēri abus ar time un izdari secinājumu</h2>
 <p>Beigās tev būs skaitļos pierādīts, kura versija ir ātrāka.</p>
 <ol class="step-list">
 <li><b>Ieraksti</b> <code class="language-python">import time</code>.</li>
-<li><b>Izmēri</b> sava cikla laiku ar <code>time.time()</code> pirms un pēc.</li>
+<li><b>Izmēri</b> sava cikla laiku ar <code>time.perf_counter()</code> pirms un pēc, tāpat kā 8.3 stundā.</li>
 <li><b>Izmēri</b> tāpat <code>sum()</code> laiku.</li>
 <li><b>Izdrukā</b> abus laikus ar <code>:.4f</code> formatējumu.</li>
 <li><b>Izrēķini</b>, cik reižu ātrāka bija iebūvētā funkcija.</li>
 <li><b>Palaid</b> mērījumu vēlreiz un pārbaudi, vai attiecība ir līdzīga.</li>
 <li><b>Pieraksti</b> vienu secinājumu: kāpēc abas ir O(n), bet viena tomēr ātrāka.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> abi rezultāti ir vienādi, bet <code>sum()</code> ir vairākas reizes ātrāks, un tu vari paskaidrot, kāpēc.</p>
+<p class="done-when"><b>Gatavs, kad:</b> abi rezultāti ir vienādi, bet <code>sum()</code> ir vairākas reizes ātrāks, un tu vari paskaidrot, kāpēc. Ja laiks ir <code>0.0000</code>, skaties <a href="#piemers">piemērā</a>, kāpēc.</p>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Salīdzini sorted() ar savu bubble_sort</summary>
 <p>Ja pamatdarbs ir gatavs, izmēri, cik lēna ir pašrakstīta kārtošana salīdzinājumā ar iebūvēto.</p>
@@ -160,12 +203,12 @@
 <pre><code class="language-python">dati1 = list(range(3000, 0, -1))
 dati2 = list(range(3000, 0, -1))</code></pre>
 </li>
-<li><b>Izmēri</b> ar <code>time.time()</code>, cik ilgi strādā <code class="language-python">bubble_sort(dati1)</code>.</li>
+<li><b>Izmēri</b> ar <code>time.perf_counter()</code>, cik ilgi strādā <code class="language-python">bubble_sort(dati1)</code>.</li>
 <li><b>Izmēri</b> tāpat <code class="language-python">sorted(dati2)</code> laiku.</li>
-<li><b>Izdrukā</b> abus laikus ar <code>:.4f</code>.</li>
+<li><b>Izdrukā</b> abus laikus ar <code>:.6f</code>: <code>sorted()</code> ir tik ātrs, ka ar <code>:.4f</code> tas izskatītos kā <code>0.0000</code>.</li>
 <li><b>Pieraksti</b>, cik reižu ātrāks bija <code>sorted()</code>.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> abi saraksti sakārtojas vienādi, bet <code>sorted()</code> to izdara daudzkārt ātrāk par tavu ciklu.</p>
+<p class="done-when"><b>Gatavs, kad:</b> abi saraksti sakārtojas vienādi, bet <code>sorted()</code> to izdara daudzkārt ātrāk par tavu ciklu. Salīdzini ar <a href="#piemers">piemēru</a>.</p>
 </details><section>
 <h2>Koda piemērs (pašrakstīts cikls pret iebūvēto - grūtākā daļa)</h2>
 <div class="code-example">
@@ -178,17 +221,17 @@ dati2 = list(range(3000, 0, -1))</code></pre>
 lieli_dati = list(range(5000000))
 
 # 1. Pašrakstīts cikls
-sakums = time.time()
+sakums = time.perf_counter()
 lielakais_savs = lieli_dati[0]
 for skaitlis in lieli_dati:
     if skaitlis &gt; lielakais_savs:
         lielakais_savs = skaitlis
-laiks_savs = time.time() - sakums
+laiks_savs = time.perf_counter() - sakums
 
 # 2. Iebūvētā funkcija
-sakums = time.time()
+sakums = time.perf_counter()
 lielakais_ieb = max(lieli_dati)
-laiks_ieb = time.time() - sakums
+laiks_ieb = time.perf_counter() - sakums
 
 print(f"Pašrakstīts: {lielakais_savs}  ({laiks_savs:.4f} s)")
 print(f"Iebūvētais:  {lielakais_ieb}  ({laiks_ieb:.4f} s)")

@@ -36,6 +36,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-python.min.js"></script>
 <script defer src="../../lesson.js"></script>
+<script defer src="prog1_83.js"></script>
 </head>
 <body class="page-reference course-lesson has-sidebar">
 <a class="skip-link" href="#saturs">Uz mācību saturu</a><header class="topbar">
@@ -87,16 +88,64 @@
 </li>
 </ul>
 </div>
-</section><section class="lesson-prep" id="pirms-sac">
-<h2>Pirms sāc</h2>
-<ol class="step-list">
-<li><b>Atver GitHub Desktop</b> un pārbaudi, vai augšā kreisajā stūrī pie <b>Current repository</b> (pašreizējā krātuve) ir <code>programmesana-pamatkurss</code>.</li>
-<li><b>Nospied Fetch origin</b> (pārbaudīt jaunumus). Ja poga pārvēršas par <b>Pull origin</b> (saņemt izmaiņas), nospied arī to.</li>
-<li><b>Izvēlies Repository → Open in Visual Studio Code.</b> Atveras VS Code ar tavu krātuvi.</li>
-<li><b>Atrodi mapi <code>tema08</code></b> VS Code kreisajā pusē — šīs stundas faili būs tajā. Ja tādas mapes vēl nav, ar peles labo pogu noklikšķini tukšā vietā zem failu saraksta, izvēlies <b>New Folder</b> (jauna mape) un nosauc to <code>tema08</code>.</li>
-<li><b>Izveido failu:</b> ar peles labo pogu noklikšķini uz mapes <code>tema08</code>, izvēlies <b>New File</b> (jauns fails) un nosauc to <code>83.py</code>.</li>
-</ol>
-</section><section>
+</section>
+<section id="piemers" aria-labelledby="piemera-virsraksts">
+<h2 id="piemera-virsraksts">Gatavā darba piemērs</h2>
+<p>Vispirms pamēģini 3. uzdevuma domāšanu: izvēlies katrai funkcijai Big O un pārbaudi ar operāciju skaitītāju. Tad apskaties, cik ilgi katra klase strādātu ar lieliem datiem. Lejā gatavais <code>tema08/83.py</code>, kad visi uzdevumi un papildu uzdevums ir vienā failā. Tas ir <b>piemērs</b>: tavi laiki būs citi, un katra palaišana dod nedaudz atšķirīgus laikus.</p>
+<div class="duel-terminal">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><span>Nosaki sarežģītību</span></div>
+<div class="duel-terminal-body">
+<div id="p83-quiz" aria-live="polite"></div>
+<div class="terminal-chips">
+<button type="button" data-p83-quiz="check">Pārbaudīt ar skaitītāju</button>
+<button type="button" data-p83-quiz="reset">No sākuma</button>
+</div>
+</div>
+</div>
+<div class="duel-terminal">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><span>Cik soļu un cik ilgi?</span></div>
+<div class="duel-terminal-body">
+<div class="terminal-chips">
+<button type="button" data-p83-n="10" aria-pressed="false">n = 10</button>
+<button type="button" data-p83-n="100" aria-pressed="false">n = 100</button>
+<button type="button" data-p83-n="1000" aria-pressed="true">n = 1000</button>
+<button type="button" data-p83-n="1000000" aria-pressed="false">n = 1 000 000</button>
+<button type="button" data-p83-n="10000000" aria-pressed="false">n = 10 000 000</button>
+</div>
+<div id="p83-growth" aria-live="polite"></div>
+</div>
+</div>
+<div class="duel-terminal history-demo">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><span>Terminal — programmesana-pamatkurss</span></div>
+<div class="duel-terminal-body">
+<p class="duel-terminal-note"># Komandas:</p>
+<div class="terminal-chips">
+<button type="button" data-p83-command="python tema08/83.py">python tema08/83.py</button>
+<button type="button" data-p83-command="type tema08/83.py">type tema08/83.py</button>
+<button type="button" data-p83-command="cls">cls</button>
+</div>
+<p class="duel-terminal-note"># Pulkstenis laika mērīšanai</p>
+<div class="terminal-chips">
+<button type="button" data-p83-set="pulkstenis=perf" aria-pressed="true">time.perf_counter()</button>
+<button type="button" data-p83-set="pulkstenis=time" aria-pressed="false">time.time() (Python 3.12, Windows)</button>
+</div>
+<p class="duel-terminal-note"># Papildu uzdevums: ko meklēt</p>
+<div class="terminal-chips">
+<button type="button" data-p83-set="mekletais=beigas" aria-pressed="true">dati[-1]</button>
+<button type="button" data-p83-set="mekletais=vidus" aria-pressed="false">dati[n // 2]</button>
+<button type="button" data-p83-set="mekletais=nav" aria-pressed="false">-1 (nav sarakstā)</button>
+</div>
+<div class="duel-terminal-output terminal-scroll" id="p83-terminal-output" aria-live="polite"></div>
+<form class="duel-terminal-form" id="p83-terminal-form">
+<label for="p83-terminal-input" id="p83-terminal-prompt">PS ...\programmesana-pamatkurss&gt;</label>
+<input id="p83-terminal-input" type="text" maxlength="60" autocomplete="off" spellcheck="false">
+<button type="submit">Enter</button>
+</form>
+</div>
+</div>
+<p class="demo-note"><code>iegut_pirmo</code> ar 10 un ar 1 000 000 elementiem aizņem gandrīz vienu un to pašu laiku. Ja dati ir 10 reizes vairāk, ligzdotā cikla laiks aug ap 100 reizēm. Viena cikla laiks aug mazliet mazāk nekā 10 reizes, jo pats funkcijas izsaukums arī prasa laiku. Skaitītāji 3. uzdevumā vienmēr dod tos pašus skaitļus, laiki nē. Pārslēdz uz <code>time.time()</code>: Windows datorā ar Python 3.12 šis pulkstenis mainās tikai ik pēc ~16 ms, tāpēc ātri darbi izskatās kā <code>0.0</code> µs, un dalīšana ar nulli aptur programmu. Ar Python 3.13 <code>time.time()</code> ir precīzs, bet laika mērīšanai drošāk lietot <code>time.perf_counter()</code>.</p>
+</section>
+<section>
 <h2>Praktiskie uzdevumi</h2>
 
 
@@ -106,14 +155,16 @@
 <p class="task-number">1. uzdevums - </p><h2>Izmēri O(1) darbību</h2>
 <p>Beigās tu redzēsi, ka daži darbi neatkarīgi no datu apjoma aizņem vienādu laiku.</p>
 <ol class="step-list">
+<li><b>Atver krātuvi:</b> GitHub Desktop nospied <b>Fetch origin</b> (ja parādās <b>Pull origin</b>, nospied arī to), tad <b>Repository → Open in Visual Studio Code</b>.</li>
+<li><b>Izveido failu:</b> VS Code ar peles labo pogu uz mapes <code>tema08</code> izvēlies <b>New File</b> un nosauc to <code>83.py</code>. Ja mapes nav, izveido to krātuves saknē (<b>New Folder</b>, <code>tema08</code>).</li>
 <li><b>Ieraksti</b> <code class="language-python">import time</code>.</li>
 <li><b>Uzraksti</b> funkciju <code class="language-python">def iegut_pirmo(dati):</code>, kas atgriež <code class="language-python">dati[0]</code>.</li>
 <li><b>Izveido</b> sarakstu ar 10 elementiem un otru ar 1 000 000 elementiem.</li>
-<li><b>Izmēri</b> laiku ar <code class="language-python">sakums = time.time()</code> pirms un pēc izsaukuma.</li>
+<li><b>Izmēri</b> laiku ar <code class="language-python">sakums = time.perf_counter()</code> pirms un pēc izsaukuma. Lieto <code>time.perf_counter()</code>, nevis <code>time.time()</code>: Windows datorā <code>time.time()</code> mainās tikai ik pēc ~16 ms, tāpēc tik ātrs darbs izskatītos kā <code>0.0</code>.</li>
 <li><b>Izdrukā</b> abus laikus.</li>
 <li><b>Pieraksti</b>, vai lielākais saraksts prasīja manāmi vairāk laika.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> abi laiki ir gandrīz vienādi, lai gan viens saraksts ir 100 000 reižu lielāks.</p>
+<p class="done-when"><b>Gatavs, kad:</b> abi laiki ir gandrīz vienādi, lai gan viens saraksts ir 100 000 reižu lielāks. Salīdzini ar <a href="#piemers">piemēru</a>.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
 <p class="task-number">2. uzdevums - </p><h2>Salīdzini O(n) ar O(n kvadrātā)</h2>
 <p>Beigās tu redzēsi, cik strauji aug ligzdota cikla laiks.</p>
@@ -125,7 +176,7 @@
 <li><b>Izrēķini</b>, cik reižu pieauga katras funkcijas laiks.</li>
 <li><b>Pieraksti</b>, kura funkcija palēninājās vairāk.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> palielinot datus 10 reizes, viena cikla laiks aug ~10 reizes, bet ligzdotā - ~100 reizes.</p>
+<p class="done-when"><b>Gatavs, kad:</b> palielinot datus 10 reizes, viena cikla laiks aug ~10 reizes, bet ligzdotā - ~100 reizes. Ja laiks ir <code>0.0</code>, skaties <a href="#piemers">piemērā</a>, kāpēc.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
 <p class="task-number">3. uzdevums - </p><h2>Nosaki sarežģītību svešam kodam</h2>
 <p>Beigās tu pratīsi paskatīties uz kodu un pateikt tā Big O.</p>
@@ -138,7 +189,7 @@
 <li><b>Izlabo</b> minējumu, ja skaitļi to neapstiprina.</li>
 <li><b>Pieraksti</b> vienu secinājumu: kāpēc Big O nemēra sekundēs.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> visiem trim gadījumiem tavs minējums sakrīt ar izmērīto operāciju skaita pieaugumu.</p>
+<p class="done-when"><b>Gatavs, kad:</b> visiem trim gadījumiem tavs minējums sakrīt ar izmērīto operāciju skaita pieaugumu. Pamēģini arī <a href="#piemers">piemēra</a> funkcijas D un E.</p>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Atrodi O(log n)</summary>
 <p>Ja pamatdarbs ir gatavs, izmēri bināro meklēšanu no 8.1 stundas.</p>
@@ -149,7 +200,7 @@
 <li><b>Pieraksti</b> soļu skaitu katrā gadījumā.</li>
 <li><b>Pieraksti</b>, par cik soļiem pieauga rezultāts, kad dati pieauga 10 reizes.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> dati pieaugot 10 reizes, soļu skaits pieaug tikai par dažiem - tā izskatās O(log n).</p>
+<p class="done-when"><b>Gatavs, kad:</b> dati pieaugot 10 reizes, soļu skaits pieaug tikai par dažiem - tā izskatās O(log n). Salīdzini ar <a href="#piemers">piemēru</a>.</p>
 </details><section>
 <h2>Koda piemērs (O(n) pret O(n²) mērījums - grūtākā daļa)</h2>
 <div class="code-example">
@@ -174,10 +225,10 @@ def divi_cikli(dati):           # O(n kvadrātā)
 for n in (100, 1000):
     dati = list(range(n))
 
-    t0 = time.time(); viens_cikls(dati); t1 = time.time()
-    t2 = time.time(); divi_cikli(dati);  t3 = time.time()
+    t0 = time.perf_counter(); viens_cikls(dati); t1 = time.perf_counter()
+    t2 = time.perf_counter(); divi_cikli(dati);  t3 = time.perf_counter()
 
-    print(f"n={n:5}  O(n)={t1-t0:.5f}s   O(n^2)={t3-t2:.5f}s")</code></pre>
+    print(f"n={n:5}  O(n)={t1-t0:.6f}s   O(n^2)={t3-t2:.6f}s")</code></pre>
 <div class="result">
             Palielinot n no 100 uz 1000 (10 reizes), O(n) funkcijas laiks pieaug aptuveni 10 reizes, bet O(n²) funkcijas laiks - aptuveni 100 reizes. Tieši šī attiecība, nevis pati sekunžu vērtība, ir Big O jēga.
         </div>

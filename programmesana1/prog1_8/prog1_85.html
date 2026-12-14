@@ -36,6 +36,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-python.min.js"></script>
 <script defer src="../../lesson.js"></script>
+<script defer src="prog1_85.js"></script>
 </head>
 <body class="page-reference course-lesson has-sidebar">
 <a class="skip-link" href="#saturs">Uz mācību saturu</a><header class="topbar">
@@ -94,16 +95,71 @@ print(len(vardi), len(unikalie))   # izdrukā: 3 2</code></pre>
 <p>Miljonā elementu atšķirība starp O(n) un O(1) nav dažas reizes, bet tūkstošiem reižu. Tomēr kopa neder visur: tā neglabā secību un izmet dublikātus, tāpēc, piemēram, TOP 5 rezultātiem vajag sarakstu.</p>
 <details class="course-help"><summary>Pašpārbaude: kāpēc <code>x in kopa</code> ir ātrāks nekā <code>x in saraksts</code>?</summary><p>Saraksts pārbauda elementus pēc kārtas, līdz atrod. Kopa elementa vietu aprēķina uzreiz, tāpēc tai nav jāapskata citi elementi.</p></details>
 </div>
-</section><section class="lesson-prep" id="pirms-sac">
-<h2>Pirms sāc</h2>
-<ol class="step-list">
-<li><b>Atver GitHub Desktop</b> un pārbaudi, vai augšā kreisajā stūrī pie <b>Current repository</b> (pašreizējā krātuve) ir <code>programmesana-pamatkurss</code>.</li>
-<li><b>Nospied Fetch origin</b> (pārbaudīt jaunumus). Ja poga pārvēršas par <b>Pull origin</b> (saņemt izmaiņas), nospied arī to.</li>
-<li><b>Izvēlies Repository → Open in Visual Studio Code.</b> Atveras VS Code ar tavu krātuvi.</li>
-<li><b>Atrodi mapi <code>tema08</code></b> VS Code kreisajā pusē — šīs stundas faili būs tajā. Ja tādas mapes vēl nav, ar peles labo pogu noklikšķini tukšā vietā zem failu saraksta, izvēlies <b>New Folder</b> (jauna mape) un nosauc to <code>tema08</code>.</li>
-<li><b>Izveido failu:</b> ar peles labo pogu noklikšķini uz mapes <code>tema08</code>, izvēlies <b>New File</b> (jauns fails) un nosauc to <code>85.py</code>.</li>
-</ol>
-</section><section>
+</section>
+<section id="piemers" aria-labelledby="piemera-virsraksts">
+<h2 id="piemera-virsraksts">Gatavā darba piemērs</h2>
+<p>Vispirms apskaties, kā <code>x in</code> strādā sarakstā un kopā. Tad izvēlies struktūru sešiem uzdevumiem, kā 3. uzdevumā. Lejā gatavais <code>tema08/85.py</code>, kad visi uzdevumi un papildu uzdevums ir vienā failā. Tas ir <b>piemērs</b>: tavi laiki būs citi, un kopas izdrukas secība var mainīties katrā palaišanā.</p>
+<div class="duel-terminal">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><span>Kā strādā x in</span></div>
+<div class="duel-terminal-body">
+<p class="duel-terminal-note"># Ko meklēt:</p>
+<div class="terminal-chips">
+<button type="button" data-p85-x="26" aria-pressed="true">26</button>
+<button type="button" data-p85-x="12" aria-pressed="false">12</button>
+<button type="button" data-p85-x="44" aria-pressed="false">44 (vieta aizņemta)</button>
+<button type="button" data-p85-x="30" aria-pressed="false">30 (nav)</button>
+<button type="button" data-p85-x="28" aria-pressed="false">28 (nav, vieta aizņemta)</button>
+</div>
+<div id="p85-lookup" aria-live="polite"></div>
+<p class="duel-terminal-note"># Vienkāršots: šai kopai ir 16 vietas, un skaitļa vieta ir atlikums, dalot ar 16. Īstā Python kopa vietu aprēķina līdzīgi, ar funkciju hash().</p>
+</div>
+</div>
+<div class="duel-terminal">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><span>Izvēlies struktūru</span></div>
+<div class="duel-terminal-body">
+<div id="p85-quiz" aria-live="polite"></div>
+<div class="terminal-chips">
+<button type="button" data-p85-quiz="check">Pārbaudīt</button>
+<button type="button" data-p85-quiz="reset">No sākuma</button>
+</div>
+</div>
+</div>
+<div class="duel-terminal history-demo">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><span>Terminal — programmesana-pamatkurss</span></div>
+<div class="duel-terminal-body">
+<p class="duel-terminal-note"># Komandas:</p>
+<div class="terminal-chips">
+<button type="button" data-p85-command="python tema08/85.py">python tema08/85.py</button>
+<button type="button" data-p85-command="type tema08/85.py">type tema08/85.py</button>
+<button type="button" data-p85-command="cls">cls</button>
+</div>
+<p class="duel-terminal-note"># 1. uzdevums, 7. solis</p>
+<div class="terminal-chips">
+<button type="button" data-p85-set="kluda=ne" aria-pressed="true">bez vardi_kopa[0]</button>
+<button type="button" data-p85-set="kluda=ja" aria-pressed="false">print(vardi_kopa[0])</button>
+</div>
+<p class="duel-terminal-note"># 2. uzdevums: ko meklēt</p>
+<div class="terminal-chips">
+<button type="button" data-p85-set="mekletais=beigas" aria-pressed="true">n - 1 (pēdējais)</button>
+<button type="button" data-p85-set="mekletais=sakums" aria-pressed="false">0 (pirmais)</button>
+<button type="button" data-p85-set="mekletais=nav" aria-pressed="false">-1 (nav)</button>
+</div>
+<p class="duel-terminal-note"># Pulkstenis laika mērīšanai</p>
+<div class="terminal-chips">
+<button type="button" data-p85-set="pulkstenis=perf" aria-pressed="true">time.perf_counter()</button>
+<button type="button" data-p85-set="pulkstenis=time" aria-pressed="false">time.time() (Python 3.12, Windows)</button>
+</div>
+<div class="duel-terminal-output terminal-scroll" id="p85-terminal-output" aria-live="polite"></div>
+<form class="duel-terminal-form" id="p85-terminal-form">
+<label for="p85-terminal-input" id="p85-terminal-prompt">PS ...\programmesana-pamatkurss&gt;</label>
+<input id="p85-terminal-input" type="text" maxlength="60" autocomplete="off" spellcheck="false">
+<button type="submit">Enter</button>
+</form>
+</div>
+</div>
+<p class="demo-note">Palaid vairākas reizes: <code>{'Anna', 'Eva'}</code> dažreiz izdrukājas kā <code>{'Eva', 'Anna'}</code>, jo kopa secību neglabā. Ar <code>n - 1</code> saraksts meklē ap 1,5 ms, kopa un vārdnīca mazāk par mikrosekundi, tāpēc ar <code>:.6f</code> to laiks izskatās kā <code>0.000000</code> s, bet attiecība ir tūkstošos reižu. Ar <code>0</code> saraksts atrod skaitli pirmajā solī, un atšķirības gandrīz nav: O(n) ir sliktākais gadījums. Pārslēdz uz <code>time.time()</code>: Windows datorā ar Python 3.12 šis pulkstenis mainās tikai ik pēc ~16 ms, tāpēc kopas laiks vienmēr ir <code>0.0</code>, un dalīšana ar nulli aptur programmu.</p>
+</section>
+<section>
 <h2>Praktiskie uzdevumi</h2>
 
 
@@ -113,6 +169,8 @@ print(len(vardi), len(unikalie))   # izdrukā: 3 2</code></pre>
 <p class="task-number">1. uzdevums - </p><h2>Salīdzini sarakstu, kopu un vārdnīcu</h2>
 <p>Beigās tu redzēsi, ko katra struktūra dara ar tiem pašiem vārdiem.</p>
 <ol class="step-list">
+<li><b>Atver krātuvi:</b> GitHub Desktop nospied <b>Fetch origin</b> (ja parādās <b>Pull origin</b>, nospied arī to), tad <b>Repository → Open in Visual Studio Code</b>.</li>
+<li><b>Izveido failu:</b> VS Code ar peles labo pogu uz mapes <code>tema08</code> izvēlies <b>New File</b> un nosauc to <code>85.py</code>. Ja mapes nav, izveido to krātuves saknē (<b>New Folder</b>, <code>tema08</code>).</li>
 <li><b>Ieraksti</b> failā <code>85.py</code> šīs trīs rindas:
 <pre><code class="language-python">vardi_saraksts = ["Anna", "Eva", "Anna"]
 vardi_kopa = set(vardi_saraksts)
@@ -134,11 +192,11 @@ print(punkti["Eva"])</code></pre>
 </li>
 <li><b>Izdzēs</b> pēdējo rindu <code>print(vardi_kopa[0])</code>, lai kods atkal strādātu.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> saraksts izdrukā <code>Anna</code> divas reizes, kopa — vienu reizi, un <code>vardi_kopa[0]</code> dod <code>TypeError</code>.</p>
+<p class="done-when"><b>Gatavs, kad:</b> saraksts izdrukā <code>Anna</code> divas reizes, kopa — vienu reizi, un <code>vardi_kopa[0]</code> dod <code>TypeError</code>, tāpat kā <a href="#piemers">piemērā</a>.</p>
 <details class="course-help"><summary>Iestrēgi?</summary>
 <ul>
-<li><b>3. solis: <code>KeyError: 'Eva'</code>.</b> Atslēga vārdnīcā un izdrukā jāraksta vienādi, ar to pašu lielo burtu.</li>
-<li><b>5. solis: tā arī jābūt.</b> Kopai nav secības, tāpēc tai nav arī numuru. Ja vajag „pirmo” vai „trešo” elementu, vajag sarakstu.</li>
+<li><b>5. solis: <code>KeyError: 'Eva'</code>.</b> Atslēga vārdnīcā un izdrukā jāraksta vienādi, ar to pašu lielo burtu.</li>
+<li><b>7. solis: tā arī jābūt.</b> Kopai nav secības, tāpēc tai nav arī numuru. Ja vajag „pirmo” vai „trešo” elementu, vajag sarakstu.</li>
 </ul>
 </details>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
@@ -147,13 +205,13 @@ print(punkti["Eva"])</code></pre>
 <ol class="step-list">
 <li><b>Izveido</b> sarakstu <code class="language-python">dati_saraksts = list(range(200000))</code>.</li>
 <li><b>Izveido</b> kopu <code class="language-python">dati_kopa = set(dati_saraksts)</code>.</li>
-<li><b>Izmēri</b> laiku pārbaudei <code class="language-python">199999 in dati_saraksts</code>.</li>
+<li><b>Izmēri</b> laiku pārbaudei <code class="language-python">199999 in dati_saraksts</code> ar <code>time.perf_counter()</code> pirms un pēc (faila sākumā vajag <code class="language-python">import time</code>).</li>
 <li><b>Izmēri</b> laiku pārbaudei <code class="language-python">199999 in dati_kopa</code>.</li>
 <li><b>Izdrukā</b> abus laikus ar <code>:.6f</code>.</li>
 <li><b>Izrēķini</b>, cik reižu kopa bija ātrāka.</li>
 <li><b>Pieraksti</b>, kāpēc te vairs nepietiek teikt, ka abas ir O(n).</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> kopa atbild gandrīz uzreiz, bet saraksts prasa manāmi ilgāk, un attiecība ir vismaz simtos reižu.</p>
+<p class="done-when"><b>Gatavs, kad:</b> kopa atbild gandrīz uzreiz, bet saraksts prasa manāmi ilgāk, un attiecība ir vismaz simtos reižu. Ja kopas laiks ir <code>0.0</code>, skaties <a href="#piemers">piemērā</a>, kāpēc.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
 <p class="task-number">3. uzdevums - </p><h2>Izvēlies pareizo struktūru un pamato izvēli</h2>
 <p>Beigās tu pratīsi izvēlēties struktūru pēc uzdevuma, nevis pēc ieraduma.</p>
@@ -166,7 +224,7 @@ print(punkti["Eva"])</code></pre>
 <li><b>Izlabo</b> savu izvēli, ja secība vai dublikāti to izjauc.</li>
 <li><b>Pieraksti</b> vienu secinājumu: kāpēc TOP 5 sarakstam kopa neder.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> katram no trim uzdevumiem tev ir izvēlēta struktūra un viens teikums, kāpēc tieši tā.</p>
+<p class="done-when"><b>Gatavs, kad:</b> katram no trim uzdevumiem tev ir izvēlēta struktūra un viens teikums, kāpēc tieši tā. Pārbaudi sevi <a href="#piemers">piemērā</a>.</p>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Pārbaudi arī vārdnīcu</summary>
 <p>Ja pamatdarbs ir gatavs, izmēri arī atslēgas meklēšanu vārdnīcā.</p>
@@ -177,7 +235,7 @@ print(punkti["Eva"])</code></pre>
 <li><b>Pieraksti</b>, kura no trim struktūrām bija lēnākā.</li>
 <li><b>Pieraksti</b>, ko vārdnīca dod papildus salīdzinājumā ar kopu.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> vārdnīcas un kopas laiki ir līdzīgi, bet abi krasi atšķiras no saraksta.</p>
+<p class="done-when"><b>Gatavs, kad:</b> vārdnīcas un kopas laiki ir līdzīgi, bet abi krasi atšķiras no saraksta. Salīdzini ar <a href="#piemers">piemēru</a>.</p>
 </details><section>
 <h2>Koda piemērs (saraksts pret kopu - grūtākā daļa)</h2>
 <div class="code-example">
@@ -192,13 +250,13 @@ dati_kopa = set(dati_saraksts)     # tie paši dati, cita struktūra
 
 mekletais = n - 1                  # sliktākais gadījums: pats pēdējais
 
-sakums = time.time()
+sakums = time.perf_counter()
 atrasts_sarakstā = mekletais in dati_saraksts     # O(n) - iet pēc kārtas
-laiks_saraksts = time.time() - sakums
+laiks_saraksts = time.perf_counter() - sakums
 
-sakums = time.time()
+sakums = time.perf_counter()
 atrasts_kopā = mekletais in dati_kopa             # O(1) - aprēķina vietu uzreiz
-laiks_kopa = time.time() - sakums
+laiks_kopa = time.perf_counter() - sakums
 
 print(f"Sarakstā: {atrasts_sarakstā}  ({laiks_saraksts:.6f} s)")
 print(f"Kopā:     {atrasts_kopā}  ({laiks_kopa:.6f} s)")

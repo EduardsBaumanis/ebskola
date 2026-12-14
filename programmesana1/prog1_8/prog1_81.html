@@ -36,6 +36,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-python.min.js"></script>
 <script defer src="../../lesson.js"></script>
+<script defer src="prog1_81.js"></script>
 </head>
 <body class="page-reference course-lesson has-sidebar">
 <a class="skip-link" href="#saturs">Uz mācību saturu</a><header class="topbar">
@@ -111,16 +112,77 @@ def binary(saraksts, mērķis):
         else: hi = mid - 1
     return -1</code></pre>
 </div>
-</section><section class="lesson-prep" id="pirms-sac">
-<h2>Pirms sāc</h2>
-<ol class="step-list">
-<li><b>Atver GitHub Desktop</b> un pārbaudi, vai augšā kreisajā stūrī pie <b>Current repository</b> (pašreizējā krātuve) ir <code>programmesana-pamatkurss</code>.</li>
-<li><b>Nospied Fetch origin</b> (pārbaudīt jaunumus). Ja poga pārvēršas par <b>Pull origin</b> (saņemt izmaiņas), nospied arī to.</li>
-<li><b>Izvēlies Repository → Open in Visual Studio Code.</b> Atveras VS Code ar tavu krātuvi.</li>
-<li><b>Atrodi mapi <code>tema08</code></b> VS Code kreisajā pusē — šīs stundas faili būs tajā. Ja tādas mapes vēl nav, ar peles labo pogu noklikšķini tukšā vietā zem failu saraksta, izvēlies <b>New Folder</b> (jauna mape) un nosauc to <code>tema08</code>.</li>
-<li><b>Izveido failu:</b> ar peles labo pogu noklikšķini uz mapes <code>tema08</code>, izvēlies <b>New File</b> (jauns fails) un nosauc to <code>81.py</code>.</li>
-</ol>
-</section><section>
+</section>
+<section id="piemers" aria-labelledby="piemera-virsraksts">
+<h2 id="piemera-virsraksts">Gatavā darba piemērs</h2>
+<p>Augšā abas meklēšanas soli pa solim stundas koda piemēra sarakstā. Lejā gatavais <code>tema08/81.py</code>, kad visi uzdevumi un papildu uzdevums ir vienā failā. Tas ir <b>piemērs</b>: tavā sarakstā būs citi nejauši skaitļi, un katra palaišana izveido jaunu sarakstu.</p>
+<div class="duel-terminal">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><span>Meklēšana soli pa solim</span></div>
+<div class="duel-terminal-body">
+<p class="duel-terminal-note"># Ko meklēt:</p>
+<div class="terminal-chips">
+<button type="button" data-p81-target="42" aria-pressed="true">42</button>
+<button type="button" data-p81-target="100" aria-pressed="false">100</button>
+<button type="button" data-p81-target="1" aria-pressed="false">1</button>
+<button type="button" data-p81-target="7" aria-pressed="false">7 (nav sarakstā)</button>
+<label class="search-target"><span>vai ieraksti:</span> <input id="p81-target-input" type="number" value="42" step="1"></label>
+</div>
+<div class="terminal-chips">
+<button type="button" data-p81-order="sorted" aria-pressed="true">sakārtots saraksts</button>
+<button type="button" data-p81-order="unsorted" aria-pressed="false">nesakārtots saraksts</button>
+</div>
+<div class="terminal-chips">
+<button type="button" data-p81-step="linear">Lineārā: nākamais solis</button>
+<button type="button" data-p81-step="binary">Binārā: nākamais solis</button>
+<button type="button" data-p81-step="both">Abām: nākamais solis</button>
+<button type="button" data-p81-step="all">Līdz beigām</button>
+<button type="button" data-p81-step="reset">No sākuma</button>
+</div>
+<div id="p81-viz" aria-live="polite"></div>
+</div>
+</div>
+<div class="duel-terminal history-demo">
+<div class="duel-terminal-bar"><span class="duel-terminal-dots" aria-hidden="true"></span><span>Terminal — programmesana-pamatkurss</span></div>
+<div class="duel-terminal-body">
+<p class="duel-terminal-note"># Komandas:</p>
+<div class="terminal-chips">
+<button type="button" data-p81-command="python tema08/81.py">python tema08/81.py</button>
+<button type="button" data-p81-command="type tema08/81.py">type tema08/81.py</button>
+<button type="button" data-p81-command="cls">cls</button>
+</div>
+<p class="duel-terminal-note"># 3. uzdevums: saraksta garums</p>
+<div class="terminal-chips">
+<button type="button" data-p81-set="n=20" aria-pressed="true">N = 20</button>
+<button type="button" data-p81-set="n=1000" aria-pressed="false">N = 1000</button>
+</div>
+<p class="duel-terminal-note"># 2. uzdevums: kārtošana</p>
+<div class="terminal-chips">
+<button type="button" data-p81-set="sort=ja" aria-pressed="true">ids.sort()</button>
+<button type="button" data-p81-set="sort=ne" aria-pressed="false">bez sort()</button>
+</div>
+<p class="duel-terminal-note"># Meklētais skaitlis</p>
+<div class="terminal-chips">
+<button type="button" data-p81-set="mekletais=sakums" aria-pressed="false">ids[0]</button>
+<button type="button" data-p81-set="mekletais=vidus" aria-pressed="false">ids[N // 2]</button>
+<button type="button" data-p81-set="mekletais=beigas" aria-pressed="true">ids[-1]</button>
+<button type="button" data-p81-set="mekletais=nav" aria-pressed="false">0 (nav sarakstā)</button>
+</div>
+<p class="duel-terminal-note"># Papildu uzdevums: index()</p>
+<div class="terminal-chips">
+<button type="button" data-p81-set="tryblok=ja" aria-pressed="true">try / except ValueError</button>
+<button type="button" data-p81-set="tryblok=ne" aria-pressed="false">bez try</button>
+</div>
+<div class="duel-terminal-output terminal-scroll" id="p81-terminal-output" aria-live="polite"></div>
+<form class="duel-terminal-form" id="p81-terminal-form">
+<label for="p81-terminal-input" id="p81-terminal-prompt">PS ...\programmesana-pamatkurss&gt;</label>
+<input id="p81-terminal-input" type="text" maxlength="60" autocomplete="off" spellcheck="false">
+<button type="submit">Enter</button>
+</form>
+</div>
+</div>
+<p class="demo-note">Skaitlis <code>42</code> binārajai meklēšanai vajag 3 soļus, lineārajai 10. Ar nesakārtotu sarakstu binārā meklēšana atmet nepareizo pusi un skaitli <code>100</code> neatrod, lai gan tas ir sarakstā. Terminālī salīdzini <code>N = 20</code> un <code>N = 1000</code> ar <code>ids[-1]</code>: lineārās meklēšanas soļi aug 50 reizes (no 20 uz 1000), bet binārās tikai no 5 uz 10. Ar <code>0</code> abas funkcijas atgriež <code>-1</code>, bet <code>index()</code> bez <code>try</code> apstādina programmu ar <code>ValueError</code>.</p>
+</section>
+<section>
 <h2>Praktiskie uzdevumi</h2>
 
 
@@ -130,14 +192,16 @@ def binary(saraksts, mērķis):
 <p class="task-number">1. uzdevums - </p><h2>Uzraksti lineāro meklēšanu</h2>
 <p>Beigās funkcija pateiks, kurā vietā sarakstā atrodas meklētais ID.</p>
 <ol class="step-list">
-<li><b>Izveido</b> sarakstu ar 20 nejaušiem ID numuriem, izmantojot <code class="language-python">random.randint</code>.</li>
+<li><b>Atver krātuvi:</b> GitHub Desktop nospied <b>Fetch origin</b> (ja parādās <b>Pull origin</b>, nospied arī to), tad <b>Repository → Open in Visual Studio Code</b>.</li>
+<li><b>Izveido failu:</b> VS Code ar peles labo pogu uz mapes <code>tema08</code> izvēlies <b>New File</b> un nosauc to <code>81.py</code>. Ja mapes nav, izveido to krātuves saknē (<b>New Folder</b>, <code>tema08</code>).</li>
+<li><b>Ieraksti</b> faila sākumā <code class="language-python">import random</code> un <b>izveido</b> sarakstu ar 20 nejaušiem ID numuriem, izmantojot <code class="language-python">random.randint</code>.</li>
 <li><b>Uzraksti</b> funkciju <code class="language-python">def linear_search(saraksts, mekletais):</code>.</li>
 <li><b>Izmanto</b> funkcijā ciklu <code class="language-python">for i, elements in enumerate(saraksts):</code>.</li>
 <li><b>Atgriez</b> indeksu <code>i</code>, tiklīdz elements sakrīt ar meklēto.</li>
 <li><b>Atgriez</b> funkcijas beigās <code class="language-python">-1</code>, ja nekas netika atrasts.</li>
 <li><b>Izsauc</b> funkciju gan ar esošu, gan neesošu numuru.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> ar esošu numuru funkcija atgriež indeksu, ar neesošu - <code>-1</code>, nevis kļūdu.</p>
+<p class="done-when"><b>Gatavs, kad:</b> ar esošu numuru funkcija atgriež indeksu, ar neesošu - <code>-1</code>, nevis kļūdu. Salīdzini ar <a href="#piemers">piemēru</a>.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-2">
 <p class="task-number">2. uzdevums - </p><h2>Uzraksti bināro meklēšanu sakārtotā sarakstā</h2>
 <p>Beigās meklēšana atmetīs pusi saraksta katrā solī.</p>
@@ -150,7 +214,7 @@ def binary(saraksts, mērķis):
 <li><b>Pārbīdi</b> <code>apaksa</code> vai <code>augsa</code> atkarībā no salīdzinājuma.</li>
 <li><b>Izsauc</b> abas funkcijas ar to pašu skaitli un salīdzini rezultātus.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> abas funkcijas atrod vienu un to pašu skaitli, un binārā strādā tikai pēc <code>sort()</code>.</p>
+<p class="done-when"><b>Gatavs, kad:</b> abas funkcijas atrod vienu un to pašu skaitli, un binārā strādā tikai pēc <code>sort()</code>. Izmēģini nesakārtotu sarakstu <a href="#piemers">piemērā</a>.</p>
 </section><section class="logic-box lesson-task" id="uzdevums-3">
 <p class="task-number">3. uzdevums - </p><h2>Saskaiti soļus abiem un salīdzini</h2>
 <p>Beigās tu skaitļos redzēsi, cik lielā mērā binārā meklēšana ir ātrāka.</p>
@@ -163,7 +227,7 @@ def binary(saraksts, mērķis):
 <li><b>Pieraksti</b>, cik reižu pieauga soļu skaits katrai metodei.</li>
 <li><b>Pieraksti</b> vienu secinājumu: kāpēc binārajai meklēšanai vajag sakārtotu sarakstu.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> palielinot sarakstu 50 reizes, lineārās meklēšanas soļi aug ļoti strauji, bet binārās - tikai par dažiem.</p>
+<p class="done-when"><b>Gatavs, kad:</b> palielinot sarakstu 50 reizes, lineārās meklēšanas soļi aug ļoti strauji, bet binārās - tikai par dažiem. Salīdzini ar <a href="#piemers">piemēru</a>.</p>
 </section><details class="course-help extra-task">
 <summary>Papildu uzdevums - Izmēģini iebūvēto index()</summary>
 <p>Ja pamatdarbs ir gatavs, salīdzini savu kodu ar Python gatavo risinājumu.</p>
@@ -174,7 +238,7 @@ def binary(saraksts, mērķis):
 <li><b>Ieliec</b> to <code>try/except ValueError</code> blokā.</li>
 <li><b>Pieraksti</b>, ar ko <code>index()</code> uzvedība atšķiras no tavas funkcijas.</li>
 </ol>
-<p class="done-when"><b>Gatavs, kad:</b> <code>index()</code> ar neesošu skaitli met <code>ValueError</code>, bet tava funkcija atgriež <code>-1</code>.</p>
+<p class="done-when"><b>Gatavs, kad:</b> <code>index()</code> ar neesošu skaitli met <code>ValueError</code>, bet tava funkcija atgriež <code>-1</code>, tāpat kā <a href="#piemers">piemērā</a>.</p>
 </details><section>
 <h2>Koda piemērs (binārās meklēšanas robežas - grūtākā daļa)</h2>
 <div class="code-example">
@@ -204,7 +268,7 @@ dati = sorted([42, 15, 8, 99, 23, 4, 16, 81, 100, 5, 1, 33, 50, 60, 11])
 vieta, soli = binary_search(dati, 42)
 print(f"Atrasts indeksā {vieta}, izmantojot {soli} soļus.")</code></pre>
 <div class="result">
-            15 elementu sarakstā skaitlis tiek atrasts 3-4 soļos, nevis 10. Ja aizmirsti <code>+1</code> vai <code>-1</code>, cikls nekad nebeidzas - tieši tur iestrēgst lielākā daļa skolēnu.
+            15 elementu sarakstā skaitlis tiek atrasts 3-4 soļos, nevis 10. Ja aizmirsti <code>+1</code> vai <code>-1</code>, cikls var griezties mūžīgi - tieši tur iestrēgst lielākā daļa skolēnu.
         </div>
 </div>
 </section><nav aria-label="Nodarbību navigācija" class="stundas-navigacija">
